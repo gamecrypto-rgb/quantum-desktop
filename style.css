@@ -497,3 +497,29 @@ button { color: inherit; }
   .tray-date { font-size: 8px; }
   .system-tray { gap: 6px; padding-left: 5px; }
 }
+@media (max-width: 600px) {
+  .desktop[data-layout="mobile"] .desktop-console {
+    top: 18%;
+    left: 5%;
+    width: 90%;
+    min-height: 550px;
+    padding: 18px;
+  }
+  .desktop[data-layout="mobile"] .console-hero {
+    margin: 100px 0 0 3%;
+  }
+  .desktop[data-layout="mobile"] .console-hero h1 {
+    font-size: clamp(30px, 8vw, 38px);
+    line-height: 1;
+  }
+  .desktop[data-layout="mobile"] .console-copy {
+    max-width: 100%;
+    font-size: 10px;
+  }
+  .desktop[data-layout="mobile"] .console-bottom {
+    right: 14px;
+    bottom: 28px;
+    left: 14px;
+  }
+  .desktop[data-layout="mobile"] .desktop-input-hint { display: none; }
+}

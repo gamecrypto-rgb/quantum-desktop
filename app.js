@@ -1,9 +1,9 @@
 const localeRows = [
   ["Quantum Desktop", "Quantum Desktop", "量子桌面", "양자 데스크톱", "量子デスクトップ"],
-  ["POST-QUANTUM SECURITY READINESS", "POST-QUANTUM SECURITY READINESS", "后量子安全准备", "양자내성 보안 준비", "ポスト量子セキュリティへの備え"],
-  ["Prepare for", "Prepare for", "提前准备", "미리 준비하세요", "備えよう"],
-  ["what's next.", "what's next.", "未来。", "다가올 미래.", "次の時代へ。"],
-  ["Pelajari langkah defensif untuk membantu menyiapkan crypto, layanan keuangan, dan data menghadapi era pascakuantum.", "Learn defensive steps to help prepare crypto, financial services, and data for the post-quantum era.", "学习防御措施，帮助加密资产、金融服务和数据为后量子时代做好准备。", "암호화폐, 금융 서비스 및 데이터가 양자내성 시대를 준비하도록 돕는 방어 조치를 알아보세요.", "暗号資産、金融サービス、データをポスト量子時代に備えるための防御策を学びます。"],
+  ["KESIAPAN KEAMANAN PASCAKUANTUM", "POST-QUANTUM SECURITY READINESS", "后量子安全准备", "양자내성 보안 준비", "ポスト量子セキュリティへの備え"],
+  ["Persiapkan diri", "Prepare for", "提前准备", "미리 준비하세요", "備えよう"],
+  ["untuk masa depan.", "what's next.", "未来。", "다가올 미래.", "次の時代へ。"],
+  ["Pelajari langkah defensif untuk membantu melindungi mata uang kripto, layanan keuangan, dan data dalam menghadapi era pascakuantum.", "Learn defensive steps to help protect cryptocurrency, financial services, and data for the post-quantum era.", "学习防御措施，帮助加密资产、金融服务和数据为后量子时代做好准备。", "암호화폐, 금융 서비스 및 데이터가 양자내성 시대를 준비하도록 돕는 방어 조치를 알아보세요.", "暗号資産、金融サービス、データをポスト量子時代に備えるための防御策を学びます。"],
   ["Buka Security Center", "Open Security Center", "打开安全中心", "보안 센터 열기", "セキュリティセンターを開く"],
   ["Quantum Lab", "Quantum Lab", "量子实验室", "양자 실험실", "量子ラボ"],
   ["Chrome", "Chrome", "Chrome", "Chrome", "Chrome"],
@@ -841,7 +841,7 @@ notesArea.addEventListener("input", () => {
 });
 
 function updateClock() {
-  document.querySelector("#tray-date").textContent = new Intl.DateTimeFormat(activeLocale, { day: "2-digit", month: "short", year: "numeric" }).format(new Date());
+  document.querySelector("#tray-date").textContent = new Intl.DateTimeFormat(activeLocale, { weekday: "long", day: "2-digit", month: "short", year: "numeric" }).format(new Date());
   document.querySelector("#tray-time").textContent = new Intl.DateTimeFormat(activeLocale, { hour: "2-digit", minute: "2-digit" }).format(new Date());
 }
 updateClock();

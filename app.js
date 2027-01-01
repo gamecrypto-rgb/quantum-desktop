@@ -1,8 +1,10 @@
 const appDetails = {
   quantum: { title: "Quantum Lab", icon: "✦", iconClass: "quantum-icon" },
   crypto: { title: "Kalkulator Crypto", icon: "₿", iconClass: "crypto-icon" },
+  security: { title: "Crypto Security Lab", icon: "⌑", iconClass: "security-icon" },
+  browser: { title: "Quantum Browser", icon: "◎", iconClass: "browser-icon" },
   notes: { title: "Catatan", icon: "▤", iconClass: "notes-icon" },
-  about: { title: "Tentang", icon: "◉", iconClass: "about-icon" },
+  specs: { title: "Spesifikasi QPU", icon: "▧", iconClass: "specs-icon" },
 };
 
 const windows = [...document.querySelectorAll(".window")];
@@ -264,3 +266,163 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 30_000);
+
+const browserForm = document.querySelector("#browser-form");
+const browserAddress = document.querySelector("#browser-address-input");
+const browserMessage = document.querySelector("#browser-message");
+
+function openExternalSite(rawAddress) {
+  const value = rawAddress.trim();
+  if (!value) {
+    browserMessage.textContent = "Masukkan alamat situs atau kata pencarian terlebih dahulu.";
+    return;
+  }
+  const looksLikeDomain = /^[\w-]+(\.[\w-]+)+([/:?#].*)?$/.test(value);
+  const address = /^[a-z][a-z\d+.-]*:/i.test(value)
+    ? value
+    : looksLikeDomain
+      ? `https://${value}`
+      : `https://www.google.com/search?q=${encodeURIComponent(value)}`;
+  let destination;
+  try {
+    destination = new URL(address);
+  } catch {
+    browserMessage.textContent = "Alamat tidak valid. Gunakan alamat web atau kata pencarian.";
+    return;
+  }
+  if (!["http:", "https:"].includes(destination.protocol)) {
+    browserMessage.textContent = "Demi keamanan, hanya alamat web HTTP dan HTTPS yang dapat dibuka.";
+    return;
+  }
+  window.open(destination.href, "_blank", "noopener,noreferrer");
+  browserMessage.textContent = `Membuka ${destination.hostname} di tab baru. Navigasi halaman dilakukan di browser utama.`;
+}
+
+browserForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  openExternalSite(browserAddress.value);
+});
+document.querySelectorAll(".browser-shortcuts [data-url]").forEach((button) => {
+  button.addEventListener("click", () => {
+    browserAddress.value = button.dataset.url;
+    openExternalSite(button.dataset.url);
+  });
+});
+document.querySelector("#browser-home").addEventListener("click", () => {
+  browserAddress.value = "https://www.google.com";
+  browserMessage.textContent = "Masukkan alamat situs atau kata pencarian. Halaman akan dibuka di tab baru.";
+});
+["#browser-back", "#browser-forward"].forEach((selector) => {
+  document.querySelector(selector).disabled = true;
+});
+
+const encoder = new TextEncoder();
+const signatureResult = document.querySelector("#signature-result");
+let signingKeyPair = null;
+let demoSignature = null;
+let signedPayload = null;
+
+function setResult(element, message, state = "") {
+  element.textContent = message;
+  element.className = `verification-result ${state}`.trim();
+}
+
+document.querySelector("#sign-message").addEventListener("click", async () => {
+  const message = document.querySelector("#signed-message").value;
+  if (!message.trim()) {
+    setResult(signatureResult, "Isi pesan demo terlebih dahulu.", "warning");
+    return;
+  }
+  try {
+    signingKeyPair = await globalThis.crypto.subtle.generateKey(
+      { name: "ECDSA", namedCurve: "P-256" },
+      false,
+      ["sign", "verify"],
+    );
+    signedPayload = encoder.encode(message);
+    demoSignature = await globalThis.crypto.subtle.sign(
+      { name: "ECDSA", hash: "SHA-256" },
+      signingKeyPair.privateKey,
+      signedPayload,
+    );
+    const signatureHex = [...new Uint8Array(demoSignature)]
+      .slice(0, 12)
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+    setResult(signatureResult, `Ditandatangani dengan kunci demo sementara · ${signatureHex}… · ubah pesan untuk menguji deteksi.`, "success");
+  } catch (error) {
+    setResult(signatureResult, `Web Crypto API tidak tersedia: ${error.message}`, "error");
+  }
+});
+
+async function verifyDemoSignature() {
+  if (!signingKeyPair || !demoSignature || !signedPayload) {
+    setResult(signatureResult, "Buat tanda tangan demo terlebih dahulu.", "warning");
+    return;
+  }
+  const currentPayload = encoder.encode(document.querySelector("#signed-message").value);
+  try {
+    const valid = await globalThis.crypto.subtle.verify(
+      { name: "ECDSA", hash: "SHA-256" },
+      signingKeyPair.publicKey,
+      demoSignature,
+      currentPayload,
+    );
+    setResult(
+      signatureResult,
+      valid
+        ? "Tanda tangan valid untuk pesan ini. Identitas kunci tetap hanya kunci demo lokal."
+        : "TANDA TANGAN TIDAK VALID — isi pesan berbeda dari pesan yang ditandatangani.",
+      valid ? "success" : "error",
+    );
+  } catch (error) {
+    setResult(signatureResult, `Verifikasi gagal: ${error.message}`, "error");
+  }
+}
+
+document.querySelector("#tamper-message").addEventListener("click", async () => {
+  const message = document.querySelector("#signed-message");
+  message.value += "\n[PERUBAHAN DEMO]";
+  await verifyDemoSignature();
+});
+document.querySelector("#signed-message").addEventListener("input", () => {
+  if (demoSignature) verifyDemoSignature();
+});
+
+document.querySelector("#encrypt-message").addEventListener("click", async () => {
+  const output = document.querySelector("#encryption-result");
+  const message = document.querySelector("#plain-message").value;
+  if (!message.trim()) {
+    setResult(output, "Isi pesan demo terlebih dahulu.", "warning");
+    return;
+  }
+  try {
+    const key = await globalThis.crypto.subtle.generateKey(
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["encrypt", "decrypt"],
+    );
+    const nonce = globalThis.crypto.getRandomValues(new Uint8Array(12));
+    const ciphertext = await globalThis.crypto.subtle.encrypt(
+      { name: "AES-GCM", iv: nonce },
+      key,
+      encoder.encode(message),
+    );
+    const plaintext = await globalThis.crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: nonce },
+      key,
+      ciphertext,
+    );
+    const cipherPreview = [...new Uint8Array(ciphertext)]
+      .slice(0, 16)
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+    setResult(
+      output,
+      `AES-GCM berhasil · ciphertext ${cipherPreview}… · uji buka kembali: "${new TextDecoder().decode(plaintext)}". Kunci sementara tidak disimpan.`,
+      "success",
+    );
+  } catch (error) {
+    setResult(output, `Enkripsi lokal gagal: ${error.message}`, "error");
+  }
+});

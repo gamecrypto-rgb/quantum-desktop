@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#071a27" />
+    <meta name="theme-color" content="#030a12" />
     <meta
       name="description"
-      content="Jelajahi desktop Quantum interaktif dengan kalkulator crypto dan aplikasi lainnya."
+      content="Quantum computer interface dengan simulator qubit, crypto security lab, kalkulator, dan browser."
     />
     <title>Quantum Desktop</title>
     <link rel="stylesheet" href="style.css" />
@@ -23,24 +23,42 @@
           <span class="icon-art crypto-icon" aria-hidden="true">₿</span>
           <span>Kalkulator Crypto</span>
         </button>
+        <button class="desktop-icon" data-open="security">
+          <span class="icon-art security-icon" aria-hidden="true">⌑</span>
+          <span>Crypto Security Lab</span>
+        </button>
+        <button class="desktop-icon" data-open="browser">
+          <span class="icon-art browser-icon" aria-hidden="true">◎</span>
+          <span>Quantum Browser</span>
+        </button>
         <button class="desktop-icon" data-open="notes">
           <span class="icon-art notes-icon" aria-hidden="true">▤</span>
           <span>Catatan</span>
         </button>
-        <button class="desktop-icon" data-open="about">
-          <span class="icon-art about-icon" aria-hidden="true">◉</span>
-          <span>Tentang</span>
+        <button class="desktop-icon" data-open="specs">
+          <span class="icon-art specs-icon" aria-hidden="true">▧</span>
+          <span>Spesifikasi QPU</span>
         </button>
       </div>
 
-      <aside class="desktop-widget">
-        <div class="widget-orbit" aria-hidden="true"><span></span></div>
-        <p class="widget-kicker">QUANTUM SYSTEM</p>
-        <p class="widget-title">Masa depan<br />ada di sini.</p>
-        <div class="widget-divider"></div>
-        <div class="widget-row"><span>Status sistem</span><strong><i></i> Online</strong></div>
-        <div class="widget-row"><span>Mode</span><strong>Interaktif</strong></div>
-      </aside>
+      <section class="desktop-console" aria-label="Status Quantum Computer">
+        <div class="console-topline"><span>Q//OS <b>01</b></span><span class="console-live"><i></i> SIMULATION ONLINE</span></div>
+        <div class="console-hero">
+          <p class="widget-kicker">QUANTUM COMPUTING INTERFACE</p>
+          <h1>Beyond<br /><span>classical.</span></h1>
+          <p class="console-copy">Eksplorasi komputasi kuantum dalam ruang simulasi interaktif.</p>
+          <button class="console-launch" data-open="quantum">Buka Quantum Lab <span>↗</span></button>
+        </div>
+        <div class="console-bottom">
+          <div class="atom-graphic" aria-hidden="true"><span class="atom-orbit orbit-a"></span><span class="atom-orbit orbit-b"></span><span class="atom-orbit orbit-c"></span><i></i></div>
+          <div class="console-metrics">
+            <div><span>QUBIT REGISTER</span><strong>01 <small>QUBIT</small></strong></div>
+            <div><span>COMPUTE MODE</span><strong>STATE VECTOR</strong></div>
+            <div><span>PROCESSING</span><strong>LOCAL SIM</strong></div>
+          </div>
+        </div>
+        <div class="console-watermark">QUANTUM<br />SYSTEM</div>
+      </section>
 
       <section class="window" id="window-quantum" data-app="quantum" aria-label="Quantum Lab" hidden>
         <header class="window-titlebar">
@@ -119,6 +137,87 @@
         </div>
       </section>
 
+      <section class="window security-window" id="window-security" data-app="security" aria-label="Crypto Security Lab" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon security-icon">⌑</span>
+          <span class="window-title">Crypto Security Lab</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content security-content">
+          <div class="crypto-heading">
+            <div>
+              <p class="eyebrow">LOCAL CRYPTOGRAPHY DEMO</p>
+              <h1>Crypto Security Lab</h1>
+              <p>Pelajari tanda tangan digital dan enkripsi dalam sandbox lokal.</p>
+            </div>
+            <span class="lab-lock">⌑ &nbsp; OFFLINE LAB</span>
+          </div>
+          <div class="security-notice"><span>◇</span><p><strong>Simulasi edukasi, bukan alat untuk meretas.</strong> Tidak terhubung ke wallet atau jaringan Bitcoin. Tidak pernah masukkan seed phrase atau private key.</p></div>
+          <div class="security-grid">
+            <article class="security-card">
+              <div class="security-card-heading"><span class="security-number">01</span><div><h2>Tanda tangan digital</h2><p>ECDSA P-256 · Web Crypto API</p></div></div>
+              <label class="field-label" for="signed-message">PESAN TRANSAKSI CONTOH</label>
+              <textarea id="signed-message" class="security-input" maxlength="240">Demo: Alice mengirim 0.01 BTC kepada Bob.</textarea>
+              <div class="security-actions">
+                <button class="primary-button" id="sign-message">Buat tanda tangan demo</button>
+                <button class="secondary-button" id="tamper-message">Simulasikan perubahan</button>
+              </div>
+              <div class="verification-result" id="signature-result" role="status">Buat kunci sementara untuk mulai. Kunci hilang saat halaman ditutup.</div>
+            </article>
+            <article class="security-card">
+              <div class="security-card-heading"><span class="security-number">02</span><div><h2>Enkripsi pesan</h2><p>AES-GCM 256-bit · kunci sementara</p></div></div>
+              <label class="field-label" for="plain-message">PESAN LOKAL</label>
+              <textarea id="plain-message" class="security-input short-input" maxlength="240">Pesan demo privat untuk sandbox quantum.</textarea>
+              <div class="security-actions">
+                <button class="primary-button" id="encrypt-message">Enkripsi &amp; buka kembali</button>
+              </div>
+              <div class="verification-result" id="encryption-result" role="status">Pesan hanya diproses di browser ini.</div>
+            </article>
+          </div>
+          <div class="identity-note"><span class="identity-mark">◎</span><p><strong>Identitas Satoshi Nakamoto tidak diverifikasi di sini.</strong> Tanda tangan hanya membuktikan bahwa pesan ditandatangani oleh kunci demo sementara—bukan membuktikan identitas seseorang atau melindungi wallet Bitcoin.</p></div>
+        </div>
+      </section>
+
+      <section class="window browser-window" id="window-browser" data-app="browser" aria-label="Quantum Browser" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon browser-icon">◎</span>
+          <span class="window-title">Quantum Browser</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="browser-toolbar">
+          <button class="browser-nav" id="browser-back" aria-label="Kembali">←</button>
+          <button class="browser-nav" id="browser-forward" aria-label="Maju">→</button>
+          <button class="browser-nav" id="browser-home" aria-label="Beranda">⌂</button>
+          <form id="browser-form" class="browser-address">
+            <span>⌑</span>
+            <input id="browser-address-input" type="text" value="https://www.google.com" aria-label="Alamat web atau pencarian" autocomplete="url" />
+            <button type="submit">Buka ↗</button>
+          </form>
+        </div>
+        <div class="window-content browser-content">
+          <div class="browser-start">
+            <div class="browser-emblem">◎</div>
+            <p class="eyebrow">QUANTUM BROWSER</p>
+            <h1>Jelajahi internet.</h1>
+            <p id="browser-message">Masukkan alamat situs atau kata pencarian. Halaman akan dibuka di tab baru.</p>
+            <div class="browser-shortcuts">
+              <button data-url="https://www.google.com">Google <span>↗</span></button>
+              <button data-url="https://wikipedia.org">Wikipedia <span>↗</span></button>
+              <button data-url="https://github.com">GitHub <span>↗</span></button>
+            </div>
+            <p class="browser-safety">Situs eksternal dibuka di tab baru dengan proteksi isolasi tab.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="window notes-window" id="window-notes" data-app="notes" aria-label="Catatan" hidden>
         <header class="window-titlebar">
           <span class="title-app-icon notes-icon">▤</span>
@@ -138,22 +237,27 @@
         </div>
       </section>
 
-      <section class="window about-window" id="window-about" data-app="about" aria-label="Tentang Quantum Desktop" hidden>
+      <section class="window about-window" id="window-specs" data-app="specs" aria-label="Spesifikasi komputer quantum" hidden>
         <header class="window-titlebar">
-          <span class="title-app-icon about-icon">◉</span>
-          <span class="window-title">Tentang Quantum Desktop</span>
+          <span class="title-app-icon specs-icon">▧</span>
+          <span class="window-title">Spesifikasi Quantum Computer</span>
           <div class="window-controls">
             <button class="window-control minimize" aria-label="Minimalkan">−</button>
             <button class="window-control maximize" aria-label="Perbesar">□</button>
             <button class="window-control close" aria-label="Tutup">×</button>
           </div>
         </header>
-        <div class="window-content about-content">
-          <div class="about-emblem">✦</div>
-          <p class="eyebrow">WELCOME TO THE FUTURE</p>
-          <h1>Quantum Desktop</h1>
-          <p>Desktop interaktif bertema komputer kuantum. Klik ikon di desktop atau menu Start untuk membuka aplikasi.</p>
-          <div class="about-pills"><span>Quantum Lab</span><span>Crypto Calculator</span><span>Catatan</span></div>
+        <div class="window-content specs-content">
+          <div class="specs-heading"><div class="specs-emblem">⌬</div><div><p class="eyebrow">SYSTEM PROFILE · SIMULATOR</p><h1>Spesifikasi Quantum Computer</h1><p>Konfigurasi simulasi yang sedang berjalan.</p></div></div>
+          <div class="specs-grid">
+            <div class="spec-item"><span>MODEL KOMPUTASI</span><strong>State-vector simulator</strong></div>
+            <div class="spec-item"><span>REGISTER QUBIT</span><strong>1 qubit · demonstrasi</strong></div>
+            <div class="spec-item"><span>OPERASI</span><strong>Hadamard · pengukuran · reset</strong></div>
+            <div class="spec-item"><span>PEMROSESAN</span><strong>JavaScript di browser</strong></div>
+            <div class="spec-item"><span>KRIPTOGRAFI DEMO</span><strong>Web Crypto API · ECDSA / AES-GCM</strong></div>
+            <div class="spec-item"><span>PERANGKAT KERAS QPU</span><strong>Tidak terhubung</strong></div>
+          </div>
+          <div class="specs-disclaimer">Ini adalah simulator edukasi berbasis perangkat lunak, bukan komputer kuantum fisik. Spesifikasi di atas menjelaskan konfigurasi demo—bukan klaim performa hardware.</div>
         </div>
       </section>
 
@@ -163,7 +267,9 @@
           <button data-open="quantum"><span class="start-icon quantum-icon">✦</span><span><strong>Quantum Lab</strong><small>Simulator qubit</small></span></button>
           <button data-open="crypto"><span class="start-icon crypto-icon">₿</span><span><strong>Kalkulator Crypto</strong><small>Konversi aset digital</small></span></button>
           <button data-open="notes"><span class="start-icon notes-icon">▤</span><span><strong>Catatan</strong><small>Simpan idemu</small></span></button>
-          <button data-open="about"><span class="start-icon about-icon">◉</span><span><strong>Tentang</strong><small>Quantum Desktop</small></span></button>
+          <button data-open="specs"><span class="start-icon specs-icon">▧</span><span><strong>Spesifikasi QPU</strong><small>Konfigurasi simulator</small></span></button>
+          <button data-open="browser"><span class="start-icon browser-icon">◎</span><span><strong>Quantum Browser</strong><small>Jelajahi situs web</small></span></button>
+          <button data-open="security"><span class="start-icon security-icon">⌑</span><span><strong>Crypto Security Lab</strong><small>Sandbox kriptografi lokal</small></span></button>
         </div>
         <div class="start-footer"><span>QUANTUM OS</span><span>v1.0</span></div>
       </div>

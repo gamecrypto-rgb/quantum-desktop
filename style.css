@@ -144,7 +144,14 @@ button { color: inherit; }
 .notes-hint { margin: 0 0 16px; font-size: 11px; }
 .notes-content textarea { width: 100%; height: 210px; resize: vertical; padding: 14px; border: 1px solid rgba(146,215,225,.16); border-radius: 9px; outline: 0; background: rgba(2,14,23,.4); color: #e4f1f5; font-size: 12px; line-height: 1.6; }
 .notes-content textarea:focus { border-color: rgba(112,230,225,.5); }
-.save-status { margin: 8px 0 0; text-align: right; font-size: 9px; }
+.notes-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.notes-download-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.notes-download-actions .secondary-button { min-height: 34px; }
+.save-status { margin: 0; text-align: right; font-size: 9px; }
+@media (max-width: 520px) {
+  .notes-footer { align-items: flex-start; flex-direction: column-reverse; }
+  .save-status { width: 100%; text-align: left; }
+}
 .about-window { width: min(480px, calc(100vw - 28px)); }
 .about-content { padding: 35px 36px; text-align: center; }
 .about-emblem { width: 70px; height: 70px; display: grid; place-items: center; margin: 0 auto 18px; border: 1px solid rgba(112,230,225,.4); border-radius: 22px; background: linear-gradient(145deg,rgba(99,220,219,.25),rgba(79,117,199,.15)); color: #a9f5ec; font-size: 34px; box-shadow: 0 0 32px rgba(88,215,210,.14); }

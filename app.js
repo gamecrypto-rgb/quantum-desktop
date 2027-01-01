@@ -78,6 +78,11 @@ const localeRows = [
   ["Quantum Security Center", "Quantum Security Center", "量子安全中心", "양자 보안 센터", "量子セキュリティセンター"],
   ["Quantum Browser", "Quantum Browser", "量子浏览器", "양자 브라우저", "量子ブラウザー"],
   ["Catatan", "Notes", "笔记", "메모", "ノート"],
+  ["Unduh Word (.docx)", "Download Word (.docx)", "下载 Word (.docx)", "Word (.docx) 다운로드", "Word (.docx)をダウンロード"],
+  ["Unduh PDF", "Download PDF", "下载 PDF", "PDF 다운로드", "PDFをダウンロード"],
+  ["Unduh catatan", "Download note", "下载笔记", "메모 다운로드", "メモをダウンロード"],
+  ["Catatan berhasil diunduh sebagai Word.", "Note downloaded as Word.", "笔记已下载为 Word 文件。", "메모를 Word로 다운로드했습니다.", "メモをWordとしてダウンロードしました。"],
+  ["Catatan berhasil diunduh sebagai PDF.", "Note downloaded as PDF.", "笔记已下载为 PDF 文件。", "메모를 PDF로 다운로드했습니다.", "メモをPDFとしてダウンロードしました。"],
   ["Spesifikasi QPU", "QPU Specifications", "量子处理器规格", "QPU 사양", "QPU仕様"],
   ["SIMULATION ONLINE", "SIMULATION ONLINE", "模拟运行中", "시뮬레이션 온라인", "シミュレーション稼働中"],
   ["QUANTUM COMPUTING INTERFACE", "QUANTUM COMPUTING INTERFACE", "量子计算界面", "양자 컴퓨팅 인터페이스", "量子コンピューティング・インターフェース"],
@@ -962,6 +967,242 @@ notesArea.addEventListener("input", () => {
     localStorage.setItem("quantum-desktop-notes", notesArea.value);
     setLocalizedText(document.querySelector("#save-status"), "Tersimpan di perangkat ini");
   }, 350);
+});
+
+function getNoteFilename(extension) {
+  const date = new Intl.DateTimeFormat("sv-SE").format(new Date());
+  return `Catatan-${date}.${extension}`;
+}
+
+function downloadBlob(filename, blob) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function saveNote() {
+  localStorage.setItem("quantum-desktop-notes", notesArea.value);
+  setLocalizedText(document.querySelector("#save-status"), "Tersimpan di perangkat ini");
+}
+
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc = (crc >>> 8) ^ crc32Table[(crc ^ byte) & 0xff];
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+const crc32Table = (() => {
+  const table = new Uint32Array(256);
+  for (let index = 0; index < 256; index++) {
+    let value = index;
+    for (let bit = 0; bit < 8; bit++) {
+      value = (value & 1) ? (0xedb88320 ^ (value >>> 1)) : (value >>> 1);
+    }
+    table[index] = value >>> 0;
+  }
+  return table;
+})();
+
+function concatBytes(parts) {
+  const length = parts.reduce((total, part) => total + part.length, 0);
+  const result = new Uint8Array(length);
+  let offset = 0;
+  for (const part of parts) {
+    result.set(part, offset);
+    offset += part.length;
+  }
+  return result;
+}
+
+function createZip(entries) {
+  const encoder = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let localOffset = 0;
+
+  for (const entry of entries) {
+    const name = encoder.encode(entry.name);
+    const data = typeof entry.data === "string" ? encoder.encode(entry.data) : entry.data;
+    const checksum = crc32(data);
+
+    const localHeader = new Uint8Array(30);
+    const localView = new DataView(localHeader.buffer);
+    localView.setUint32(0, 0x04034b50, true);
+    localView.setUint16(4, 20, true);
+    localView.setUint16(6, 0, true);
+    localView.setUint16(8, 0, true);
+    localView.setUint16(10, 0, true);
+    localView.setUint16(12, 0, true);
+    localView.setUint32(14, checksum, true);
+    localView.setUint32(18, data.length, true);
+    localView.setUint32(22, data.length, true);
+    localView.setUint16(26, name.length, true);
+    localView.setUint16(28, 0, true);
+
+    localParts.push(concatBytes([localHeader, name, data]));
+
+    const centralHeader = new Uint8Array(46);
+    const centralView = new DataView(centralHeader.buffer);
+    centralView.setUint32(0, 0x02014b50, true);
+    centralView.setUint16(4, 20, true);
+    centralView.setUint16(6, 20, true);
+    centralView.setUint16(8, 0, true);
+    centralView.setUint16(10, 0, true);
+    centralView.setUint16(12, 0, true);
+    centralView.setUint16(14, 0, true);
+    centralView.setUint32(16, checksum, true);
+    centralView.setUint32(20, data.length, true);
+    centralView.setUint32(24, data.length, true);
+    centralView.setUint16(28, name.length, true);
+    centralView.setUint16(30, 0, true);
+    centralView.setUint16(32, 0, true);
+    centralView.setUint16(34, 0, true);
+    centralView.setUint16(36, 0, true);
+    centralView.setUint32(38, 0, true);
+    centralView.setUint32(42, localOffset, true);
+    centralParts.push(concatBytes([centralHeader, name]));
+
+    localOffset += 30 + name.length + data.length;
+  }
+
+  const centralDirectory = concatBytes(centralParts);
+  const endRecord = new Uint8Array(22);
+  const endView = new DataView(endRecord.buffer);
+  endView.setUint32(0, 0x06054b50, true);
+  endView.setUint16(4, 0, true);
+  endView.setUint16(6, 0, true);
+  endView.setUint16(8, entries.length, true);
+  endView.setUint16(10, entries.length, true);
+  endView.setUint32(12, centralDirectory.length, true);
+  endView.setUint32(16, localOffset, true);
+  endView.setUint16(20, 0, true);
+
+  return concatBytes([...localParts, centralDirectory, endRecord]);
+}
+
+function xmlEscape(value) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll("\"", "&quot;");
+}
+
+function createDocx(text) {
+  const paragraphs = text.split(/\r?\n/).map((line) => (
+    `<w:p><w:r><w:t xml:space="preserve">${xmlEscape(line || " ")}</w:t></w:r></w:p>`
+  ));
+  const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>${paragraphs.join("")}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body>
+</w:document>`;
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`;
+  const relationships = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+  return createZip([
+    { name: "[Content_Types].xml", data: contentTypes },
+    { name: "_rels/.rels", data: relationships },
+    { name: "word/document.xml", data: documentXml },
+  ]);
+}
+
+function pdfEscape(value) {
+  return value
+    .replaceAll("\\", "\\\\")
+    .replaceAll("(", "\\(")
+    .replaceAll(")", "\\)")
+    .replace(/[^\x20-\x7e]/g, "?");
+}
+
+function wrapPdfLine(value, limit = 86) {
+  if (!value) return [""];
+  const asciiValue = value.replace(/[^\x20-\x7e]/g, "?");
+  const lines = [];
+  for (let offset = 0; offset < asciiValue.length; offset += limit) {
+    lines.push(asciiValue.slice(offset, offset + limit));
+  }
+  return lines;
+}
+
+function createPdf(text) {
+  const sourceLines = text ? text.replace(/\r/g, "").split("\n") : [""];
+  const wrappedLines = [];
+  for (const line of sourceLines) wrappedLines.push(...wrapPdfLine(line));
+
+  const pageSize = 48;
+  const pages = [];
+  for (let offset = 0; offset < wrappedLines.length; offset += pageSize) {
+    pages.push(wrappedLines.slice(offset, offset + pageSize));
+  }
+  if (!pages.length) pages.push([""]);
+
+  const objects = ["", "", "", ""];
+  objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  const pageObjectNumbers = [];
+  for (let index = 0; index < pages.length; index++) pageObjectNumbers.push(5 + index * 2);
+  objects[2] = `<< /Type /Pages /Kids [${pageObjectNumbers.map((number) => `${number} 0 R`).join(" ")}] /Count ${pages.length} >>`;
+  objects[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>";
+
+  for (let index = 0; index < pages.length; index++) {
+    const contentObjectNumber = 4 + index * 2;
+    const pageObjectNumber = 5 + index * 2;
+    const streamLines = ["BT", "/F1 11 Tf", "50 742 Td", "14 TL"];
+    pages[index].forEach((line, lineIndex) => {
+      streamLines.push(`(${pdfEscape(line)}) Tj`);
+      if (lineIndex < pages[index].length - 1) streamLines.push("T*");
+    });
+    streamLines.push("ET");
+    const stream = streamLines.join("\n");
+    objects[contentObjectNumber] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
+    objects[pageObjectNumber] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ${contentObjectNumber} 0 R >>`;
+  }
+
+  let pdf = "%PDF-1.4\n";
+  const offsets = [0];
+  for (let number = 1; number < objects.length; number++) {
+    offsets[number] = pdf.length;
+    pdf += `${number} 0 obj\n${objects[number]}\nendobj\n`;
+  }
+  const xrefOffset = pdf.length;
+  pdf += `xref\n0 ${objects.length}\n`;
+  pdf += "0000000000 65535 f \n";
+  for (let number = 1; number < objects.length; number++) {
+    pdf += `${String(offsets[number]).padStart(10, "0")} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+
+  return new TextEncoder().encode(pdf);
+}
+
+document.querySelector("#download-note-docx").addEventListener("click", () => {
+  saveNote();
+  const docx = createDocx(notesArea.value);
+  downloadBlob(getNoteFilename("docx"), new Blob([docx], {
+    type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  }));
+  setLocalizedText(document.querySelector("#save-status"), "Catatan berhasil diunduh sebagai Word.");
+});
+
+document.querySelector("#download-note-pdf").addEventListener("click", () => {
+  saveNote();
+  const pdf = createPdf(notesArea.value);
+  downloadBlob(getNoteFilename("pdf"), new Blob([pdf], { type: "application/pdf" }));
+  setLocalizedText(document.querySelector("#save-status"), "Catatan berhasil diunduh sebagai PDF.");
 });
 
 function updateClock() {

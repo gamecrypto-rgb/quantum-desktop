@@ -17,7 +17,7 @@ Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pu
 - **Konverter Satuan** — konversi panjang, berat, suhu, dan ukuran data tanpa koneksi API.
 - **Server Lokal** — jalankan situs dari PC dengan Node.js dan akses dari perangkat lain pada Wi-Fi yang sama; menampilkan RAM dan uptime host. Ini bukan penggabungan RAM antarperangkat atau VPS publik.
 - **Spesifikasi QPU** — menampilkan konfigurasi simulator perangkat lunak; aplikasi ini tidak tersambung ke perangkat keras quantum.
-- **Catatan** — catatan otomatis disimpan di penyimpanan lokal browser.
+- **Catatan** — catatan otomatis disimpan di penyimpanan lokal browser dan dapat diunduh sebagai Word (.docx) atau PDF.
 
 Pusat keamanan adalah alat edukasi, bukan layanan perlindungan atau sertifikasi. Standar pascakuantum yang disebutkan hanyalah referensi; transisi nyata memerlukan penilaian profesional, standar terkini, dan pengujian. Demo ECDSA adalah kriptografi klasik, bukan tanda tangan tahan-kuantum. Wallet QCOIN sepenuhnya fiktif dan transfer hanya mengubah angka di halaman. Jangan masukkan seed phrase, private key, kredensial, atau data sensitif.
 
@@ -43,4 +43,4 @@ Server akan mencetak alamat LAN PC host. Buka alamat tersebut di ponsel/PC lain 
 
 ## GitHub Pages
 
-Workflow pada `.github/workflows/pages.yml` menerbitkan situs secara otomatis setiap ada push ke branch `main`. Pastikan **Settings → Pages → Build and deployment → Source** diatur ke **GitHub Actions**. Situs tersedia di `https://bitcoinquantum-arch.github.io/quantum-desktop/` setelah workflow deployment pertama berhasil.
+Workflow pada `.github/workflows/pages.yml` menerbitkan situs secara otomatis setiap ada push ke branch `main`. **Settings → Pages → Build and deployment → Source** diatur ke **GitHub Actions**. Situs repository ini tersedia di `https://gamecrypto-rgb.github.io/quantum-desktop/`.

@@ -455,7 +455,13 @@
           <h1>Catatan</h1>
           <p class="notes-hint">Catatan tersimpan otomatis di perangkat ini.</p>
           <textarea id="notes-area" placeholder="Tulis ide atau catatanmu di sini..." aria-label="Isi catatan"></textarea>
-          <p class="save-status" id="save-status">Siap menulis</p>
+          <div class="notes-footer">
+            <div class="notes-download-actions" aria-label="Unduh catatan">
+              <button class="secondary-button" type="button" id="download-note-docx">Unduh Word (.docx)</button>
+              <button class="secondary-button" type="button" id="download-note-pdf">Unduh PDF</button>
+            </div>
+            <p class="save-status" id="save-status">Siap menulis</p>
+          </div>
         </div>
       </section>
 

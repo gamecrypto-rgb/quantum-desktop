@@ -523,3 +523,78 @@ button { color: inherit; }
   }
   .desktop[data-layout="mobile"] .desktop-input-hint { display: none; }
 }
+
+.tasks-icon { background: linear-gradient(145deg,#87e0ba,#338a75); color: #f1fff8; }
+.focus-icon { background: linear-gradient(145deg,#ffb781,#d96b58); color: #fff8f0; }
+.converter-icon { background: linear-gradient(145deg,#9cafff,#5662b5); color: #f7f8ff; }
+.utility-window { width: min(570px,calc(100vw - 28px)); }
+.focus-window { width: min(460px,calc(100vw - 28px)); }
+.utility-content { padding: 28px 30px; }
+.utility-content h1 { margin-bottom: 5px; }
+.utility-intro { margin: 0 0 20px; font-size: 10px; line-height: 1.55; }
+.todo-form { display: flex; gap: 8px; }
+.todo-form input, .unit-category, .unit-field input, .unit-field select {
+  min-width: 0;
+  border: 1px solid rgba(153,196,206,.16);
+  border-radius: 7px;
+  outline: 0;
+  background: rgba(1,11,18,.48);
+  color: #dcebee;
+}
+.todo-form input { flex: 1; padding: 0 11px; font-size: 10px; }
+.todo-form input:focus, .unit-category:focus, .unit-field:focus-within { border-color: rgba(98,228,203,.47); }
+.todo-form .primary-button { min-height: 37px; white-space: nowrap; }
+.todo-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 8px; }
+.todo-filters { display: flex; gap: 4px; }
+.todo-filters button { padding: 6px 9px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #8da6b0; font-size: 9px; cursor: pointer; }
+.todo-filters button[aria-pressed="true"] { border-color: rgba(97,217,197,.2); background: rgba(87,191,177,.1); color: #a7e8db; }
+.todo-summary { color: #8199a4; font-size: 8px; }
+.todo-list { display: grid; gap: 6px; max-height: min(330px,45vh); margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.todo-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 39px; padding: 6px 8px 6px 11px; border: 1px solid rgba(143,196,207,.13); border-radius: 7px; background: rgba(119,193,204,.035); }
+.todo-item label { display: flex; min-width: 0; align-items: center; gap: 9px; color: #d3e3e6; font-size: 10px; overflow-wrap: anywhere; cursor: pointer; }
+.todo-item input { width: 14px; height: 14px; flex: 0 0 auto; accent-color: #5dc9b0; }
+.todo-item.completed label span { color: #78919a; text-decoration: line-through; }
+.todo-delete { width: 25px; height: 25px; flex: 0 0 auto; border: 0; border-radius: 5px; background: transparent; color: #9aafb5; font-size: 16px; cursor: pointer; }
+.todo-delete:hover { background: rgba(227,112,110,.15); color: #f0a29c; }
+.todo-empty { margin: 12px 0 0; color: #829ba6; font-size: 10px; }
+.focus-content { text-align: center; }
+.focus-modes { display: flex; justify-content: center; gap: 7px; margin: 19px 0 15px; }
+.focus-modes button { padding: 8px 10px; border: 1px solid rgba(143,196,207,.13); border-radius: 7px; background: rgba(119,193,204,.035); color: #9ab0b7; font-size: 9px; cursor: pointer; }
+.focus-modes button[aria-pressed="true"] { border-color: rgba(97,217,197,.32); background: rgba(87,191,177,.1); color: #a7e8db; }
+.focus-clock { color: #e8f6f4; font: 500 clamp(58px,13vw,78px)/1 "Space Grotesk",sans-serif; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.focus-progress-track { height: 4px; margin: 18px 6px 0; overflow: hidden; border-radius: 9px; background: rgba(133,179,188,.13); }
+.focus-progress { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#58c9ae,#83e7c8); transition: width .3s linear; }
+.focus-status { min-height: 18px; margin: 13px 0; color: #91a9b5; font-size: 9px; }
+.focus-actions { display: flex; justify-content: center; gap: 8px; }
+.focus-actions button { min-width: 90px; }
+.focus-count { margin: 20px 0 0; color: #8da6b0; font-size: 9px; }
+.unit-category { width: 100%; margin: 0 0 18px; padding: 10px; font-size: 10px; }
+.unit-category option, .unit-field option { background: #102a38; }
+.unit-conversion { display: grid; grid-template-columns: minmax(0,1fr) 34px minmax(0,1fr); gap: 8px; align-items: end; }
+.unit-conversion > label { min-width: 0; }
+.unit-field { display: flex; min-width: 0; height: 48px; align-items: center; gap: 5px; padding: 0 7px; border: 1px solid rgba(153,196,206,.16); border-radius: 8px; background: rgba(1,11,18,.48); }
+.unit-field input, .unit-field output { width: 100%; border: 0; outline: 0; background: transparent; color: #effbfd; font: 500 14px "Space Grotesk",sans-serif; }
+.unit-field input::-webkit-inner-spin-button { appearance: none; }
+.unit-field output { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.unit-field select { max-width: 74px; padding: 7px 3px; background: #102a38; font-size: 9px; }
+.unit-swap { width: 32px; height: 32px; margin-bottom: 8px; border: 1px solid rgba(129,211,217,.26); border-radius: 8px; background: #112e3b; color: #86d7d5; cursor: pointer; }
+.unit-swap:hover { background: rgba(112,230,225,.14); }
+.unit-note { margin: 13px 0 0; color: #829ba6; font-size: 8px; }
+.desktop[data-layout="mobile"] .desktop-icons {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.desktop[data-layout="mobile"] .desktop-icons::-webkit-scrollbar { display: none; }
+.desktop[data-layout="mobile"] .desktop-icon { flex: 0 0 76px; }
+.console-hero h1 { font-size: clamp(40px,4.5vw,62px); line-height: .98; }
+.desktop[data-layout="mobile"] .console-hero h1 { font-size: clamp(29px,7.8vw,34px); }
+.start-menu { max-height: calc(100vh - 60px); overflow-y: auto; }
+@media (max-width: 480px) {
+  .utility-content { padding: 22px 17px; }
+  .todo-form { align-items: stretch; }
+  .todo-form .primary-button { padding: 0 9px; }
+  .unit-conversion { gap: 5px; }
+  .unit-field { gap: 2px; padding: 0 4px; }
+  .unit-field select { max-width: 58px; font-size: 8px; }
+}

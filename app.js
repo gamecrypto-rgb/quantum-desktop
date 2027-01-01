@@ -1,5 +1,48 @@
 const localeRows = [
   ["Quantum Desktop", "Quantum Desktop", "量子桌面", "양자 데스크톱", "量子デスクトップ"],
+  ["Daftar Tugas", "Task List", "任务清单", "할 일 목록", "タスクリスト"],
+  ["Timer Fokus", "Focus Timer", "专注计时器", "집중 타이머", "集中タイマー"],
+  ["Konverter Satuan", "Unit Converter", "单位换算器", "단위 변환기", "単位換算"],
+  ["Atur pekerjaanmu", "Organize your tasks", "整理待办事项", "할 일 정리", "タスクを整理"],
+  ["Pomodoro produktif", "Pomodoro timer", "番茄工作法计时器", "포모도로 타이머", "ポモドーロタイマー"],
+  ["Panjang, berat, suhu, data", "Length, mass, temperature, data", "长度、重量、温度、数据", "길이, 무게, 온도, 데이터", "長さ、重さ、温度、データ"],
+  ["PRODUKTIVITAS PERSONAL", "PERSONAL PRODUCTIVITY", "个人效率", "개인 생산성", "個人の生産性"],
+  ["Catat hal yang perlu dikerjakan. Daftar tersimpan di perangkat ini.", "Track what you need to do. Your list is saved on this device.", "记录待办事项。列表保存在此设备上。", "할 일을 기록하세요. 목록은 이 기기에 저장됩니다.", "やることを記録。リストはこのデバイスに保存されます。"],
+  ["Tulis tugas baru...", "Add a task...", "添加任务...", "새 할 일 입력...", "タスクを入力..."],
+  ["Tambah tugas", "Add task", "添加任务", "할 일 추가", "タスクを追加"],
+  ["Semua", "All", "全部", "전체", "すべて"],
+  ["Aktif", "Active", "进行中", "진행 중", "未完了"],
+  ["Selesai", "Completed", "已完成", "완료", "完了"],
+  ["Belum ada tugas. Tambahkan tugas di atas.", "No tasks yet. Add one above.", "还没有任务。在上方添加一项。", "아직 할 일이 없습니다. 위에서 추가하세요.", "タスクはありません。上から追加してください。"],
+  ["{completed} dari {total} tugas selesai", "{completed} of {total} tasks complete", "已完成 {completed}/{total} 项", "{total}개 중 {completed}개 완료", "{total}件中{completed}件完了"],
+  ["Hapus", "Delete", "删除", "삭제", "削除"],
+  ["Tandai tugas selesai", "Mark task complete", "标记任务完成", "할 일 완료로 표시", "タスクを完了にする"],
+  ["WAKTU UNTUK FOKUS", "TIME TO FOCUS", "专注时间", "집중할 시간", "集中する時間"],
+  ["Fokus · 25 menit", "Focus · 25 min", "专注 · 25分钟", "집중 · 25분", "集中 · 25分"],
+  ["Istirahat · 5 menit", "Break · 5 min", "休息 · 5分钟", "휴식 · 5분", "休憩 · 5分"],
+  ["Siap memulai sesi fokus.", "Ready to start a focus session.", "准备开始专注。", "집중 세션을 시작할 준비가 되었습니다.", "集中セッションを開始できます。"],
+  ["Mulai", "Start", "开始", "시작", "開始"],
+  ["Jeda", "Pause", "暂停", "일시 정지", "一時停止"],
+  ["Lanjutkan", "Resume", "继续", "계속", "再開"],
+  ["Sesi fokus selesai—waktunya istirahat.", "Focus session complete—time for a break.", "专注时段结束——休息一下吧。", "집중 세션이 끝났습니다. 휴식 시간입니다.", "集中セッションが終了しました。休憩しましょう。"],
+  ["Istirahat selesai—siap fokus kembali?", "Break is over—ready to focus again?", "休息结束——准备好重新专注了吗？", "휴식이 끝났습니다. 다시 집중할까요?", "休憩が終わりました。集中に戻りますか？"],
+  ["Sesi fokus selesai: {count}", "Focus sessions completed: {count}", "已完成专注时段：{count}", "완료한 집중 세션: {count}", "完了した集中セッション: {count}"],
+  ["menit", "minutes", "分钟", "분", "分"],
+  ["detik", "seconds", "秒", "초", "秒"],
+  ["Timer dijeda.", "Timer paused.", "计时器已暂停。", "타이머가 일시 정지되었습니다.", "タイマーを一時停止しました。"],
+  ["Timer berjalan. Kerjakan satu hal pada satu waktu.", "Timer is running. Work on one thing at a time.", "计时器正在运行。一次专注一件事。", "타이머가 실행 중입니다. 한 번에 한 가지에 집중하세요.", "タイマーが動作中です。一度に一つのことに集中しましょう。"],
+  ["Timer direset.", "Timer reset.", "计时器已重置。", "타이머가 초기화되었습니다.", "タイマーをリセットしました。"],
+  ["KONVERSI CEPAT · TANPA API", "QUICK CONVERSION · NO API", "快速换算 · 无需 API", "빠른 변환 · API 불필요", "クイック換算 · API不要"],
+  ["Konversi panjang, berat, suhu, dan ukuran data langsung di browser.", "Convert length, mass, temperature, and data sizes right in your browser.", "直接在浏览器中换算长度、重量、温度和数据大小。", "브라우저에서 길이, 무게, 온도 및 데이터 크기를 변환하세요.", "ブラウザーで長さ、重さ、温度、データ容量を換算します。"],
+  ["JENIS SATUAN", "CATEGORY", "类别", "종류", "種類"],
+  ["Panjang", "Length", "长度", "길이", "長さ"],
+  ["Berat", "Mass", "重量", "무게", "重さ"],
+  ["Suhu", "Temperature", "温度", "온도", "温度"],
+  ["Data digital", "Digital data", "数字数据", "디지털 데이터", "デジタルデータ"],
+  ["Jumlah asal", "Source amount", "原始数值", "원래 값", "変換元の値"],
+  ["Satuan asal", "Source unit", "原始单位", "원래 단위", "変換元の単位"],
+  ["Satuan tujuan", "Target unit", "目标单位", "변환할 단위", "変換先の単位"],
+  ["Konversi data memakai satuan desimal (1 KB = 1.000 byte).", "Data units use decimal convention (1 KB = 1,000 bytes).", "数据单位采用十进制（1 KB = 1,000 字节）。", "데이터 단위는 10진법입니다(1 KB = 1,000바이트).", "データ単位は10進法です（1 KB = 1,000バイト）。"],
   ["KESIAPAN KEAMANAN PASCAKUANTUM", "POST-QUANTUM SECURITY READINESS", "后量子安全准备", "양자내성 보안 준비", "ポスト量子セキュリティへの備え"],
   ["Persiapkan diri", "Prepare for", "提前准备", "미리 준비하세요", "備えよう"],
   ["untuk masa depan.", "what's next.", "未来。", "다가올 미래.", "次の時代へ。"],
@@ -414,6 +457,9 @@ const appDetails = {
   terminal: { title: "Terminal", icon: "›_", iconClass: "terminal-icon" },
   game: { title: "Games", icon: "✣", iconClass: "game-icon" },
   trading: { title: "Paper Trading", icon: "↗", iconClass: "trading-icon" },
+  tasks: { title: "Daftar Tugas", icon: "☑", iconClass: "tasks-icon" },
+  focus: { title: "Timer Fokus", icon: "◷", iconClass: "focus-icon" },
+  units: { title: "Konverter Satuan", icon: "⇄", iconClass: "converter-icon" },
   notes: { title: "Catatan", icon: "▤", iconClass: "notes-icon" },
   specs: { title: "Spesifikasi QPU", icon: "▧", iconClass: "specs-icon" },
 };
@@ -1348,4 +1394,278 @@ document.querySelector("#encrypt-message").addEventListener("click", async () =>
   } catch (error) {
     setResult(output, "Enkripsi lokal gagal: {error}", "error", { error: error.message });
   }
+});
+
+const todoForm = document.querySelector("#todo-form");
+const todoInput = document.querySelector("#todo-input");
+const todoList = document.querySelector("#todo-list");
+const todoEmpty = document.querySelector("#todo-empty");
+const todoSummary = document.querySelector("#todo-summary");
+const todoFilters = [...document.querySelectorAll("[data-todo-filter]")];
+let todoItems = JSON.parse(localStorage.getItem("quantum-desktop-tasks") || "[]");
+let activeTodoFilter = "all";
+
+function renderTodoList() {
+  const visibleItems = todoItems.filter((item) => (
+    activeTodoFilter === "all"
+    || (activeTodoFilter === "active" && !item.done)
+    || (activeTodoFilter === "done" && item.done)
+  ));
+  todoList.replaceChildren();
+  todoEmpty.hidden = visibleItems.length > 0;
+  setLocalizedText(
+    todoEmpty,
+    todoItems.length ? "Tidak ada tugas pada filter ini." : "Belum ada tugas. Tambahkan tugas di atas.",
+  );
+  todoFilters.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.todoFilter === activeTodoFilter));
+  });
+  visibleItems.forEach((item) => {
+    const row = document.createElement("li");
+    row.className = item.done ? "todo-item completed" : "todo-item";
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = item.done;
+    checkbox.setAttribute("aria-label", translate("Tandai tugas selesai"));
+    const text = document.createElement("span");
+    text.textContent = item.text;
+    label.append(checkbox, text);
+    checkbox.addEventListener("change", () => {
+      item.done = checkbox.checked;
+      saveTodoItems();
+    });
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "todo-delete";
+    removeButton.textContent = "×";
+    removeButton.setAttribute("aria-label", `${translate("Hapus")}: ${item.text}`);
+    removeButton.title = translate("Hapus");
+    removeButton.addEventListener("click", () => {
+      todoItems = todoItems.filter((task) => task.id !== item.id);
+      saveTodoItems();
+    });
+    row.append(label, removeButton);
+    todoList.append(row);
+  });
+  const completed = todoItems.filter((item) => item.done).length;
+  setLocalizedText(todoSummary, "{completed} dari {total} tugas selesai", {
+    completed,
+    total: todoItems.length,
+  });
+}
+
+function saveTodoItems() {
+  localStorage.setItem("quantum-desktop-tasks", JSON.stringify(todoItems));
+  renderTodoList();
+}
+
+todoForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = todoInput.value.trim();
+  if (!text) return;
+  todoItems.unshift({
+    id: globalThis.crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`,
+    text,
+    done: false,
+  });
+  todoInput.value = "";
+  saveTodoItems();
+  todoInput.focus();
+});
+todoFilters.forEach((button) => {
+  button.addEventListener("click", () => {
+    activeTodoFilter = button.dataset.todoFilter;
+    renderTodoList();
+  });
+});
+renderTodoList();
+
+const focusClock = document.querySelector("#focus-clock");
+const focusToggle = document.querySelector("#focus-toggle");
+const focusStatus = document.querySelector("#focus-status");
+const focusCountLabel = document.querySelector("#focus-count-label");
+const focusProgress = document.querySelector("#focus-progress");
+const focusModeButtons = [...document.querySelectorAll("[data-focus-mode]")];
+const focusDurations = { focus: 25 * 60, break: 5 * 60 };
+let currentFocusMode = "focus";
+let remainingFocusSeconds = focusDurations.focus;
+let completedFocusSessions = Number(localStorage.getItem("quantum-desktop-focus-count") || 0);
+let focusTimerId = null;
+let focusDeadline = null;
+
+function updateFocusView() {
+  const minutes = Math.floor(remainingFocusSeconds / 60).toString().padStart(2, "0");
+  const seconds = (remainingFocusSeconds % 60).toString().padStart(2, "0");
+  focusClock.textContent = `${minutes}:${seconds}`;
+  focusClock.setAttribute("aria-label", `${minutes} ${translate("menit")} ${seconds} ${translate("detik")}`);
+  const progress = 1 - remainingFocusSeconds / focusDurations[currentFocusMode];
+  focusProgress.style.width = `${Math.min(100, Math.max(0, progress * 100))}%`;
+  focusToggle.textContent = translate(focusTimerId === null ? (remainingFocusSeconds === focusDurations[currentFocusMode] ? "Mulai" : "Lanjutkan") : "Jeda");
+  focusModeButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.focusMode === currentFocusMode));
+  });
+  setLocalizedText(focusCountLabel, "Sesi fokus selesai: {count}", { count: completedFocusSessions });
+}
+
+function finishFocusTimer() {
+  clearInterval(focusTimerId);
+  focusTimerId = null;
+  focusDeadline = null;
+  if (currentFocusMode === "focus") {
+    completedFocusSessions += 1;
+    localStorage.setItem("quantum-desktop-focus-count", String(completedFocusSessions));
+    setLocalizedText(focusStatus, "Sesi fokus selesai—waktunya istirahat.");
+  } else {
+    setLocalizedText(focusStatus, "Istirahat selesai—siap fokus kembali?");
+  }
+  remainingFocusSeconds = 0;
+  updateFocusView();
+}
+
+focusToggle.addEventListener("click", () => {
+  if (focusTimerId !== null) {
+    remainingFocusSeconds = Math.max(0, Math.ceil((focusDeadline - Date.now()) / 1000));
+    clearInterval(focusTimerId);
+    focusTimerId = null;
+    focusDeadline = null;
+    setLocalizedText(focusStatus, "Timer dijeda.");
+    updateFocusView();
+    return;
+  }
+  if (remainingFocusSeconds <= 0) remainingFocusSeconds = focusDurations[currentFocusMode];
+  focusDeadline = Date.now() + remainingFocusSeconds * 1000;
+  setLocalizedText(focusStatus, "Timer berjalan. Kerjakan satu hal pada satu waktu.");
+  focusTimerId = setInterval(() => {
+    remainingFocusSeconds = Math.max(0, Math.ceil((focusDeadline - Date.now()) / 1000));
+    if (remainingFocusSeconds <= 0) finishFocusTimer();
+    else updateFocusView();
+  }, 1000);
+  updateFocusView();
+});
+
+focusModeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    clearInterval(focusTimerId);
+    focusTimerId = null;
+    focusDeadline = null;
+    currentFocusMode = button.dataset.focusMode;
+    remainingFocusSeconds = focusDurations[currentFocusMode];
+    setLocalizedText(focusStatus, "Siap memulai sesi fokus.");
+    updateFocusView();
+  });
+});
+
+document.querySelector("#focus-reset").addEventListener("click", () => {
+  clearInterval(focusTimerId);
+  focusTimerId = null;
+  focusDeadline = null;
+  remainingFocusSeconds = focusDurations[currentFocusMode];
+  setLocalizedText(focusStatus, "Timer direset.");
+  updateFocusView();
+});
+updateFocusView();
+
+const unitCategories = {
+  length: {
+    units: [
+      { id: "m", factor: 1 },
+      { id: "km", factor: 1000 },
+      { id: "cm", factor: 0.01 },
+      { id: "mm", factor: 0.001 },
+      { id: "mi", factor: 1609.344 },
+      { id: "ft", factor: 0.3048 },
+    ],
+  },
+  mass: {
+    units: [
+      { id: "kg", factor: 1 },
+      { id: "g", factor: 0.001 },
+      { id: "mg", factor: 0.000001 },
+      { id: "lb", factor: 0.45359237 },
+      { id: "oz", factor: 0.028349523125 },
+    ],
+  },
+  temperature: {
+    units: [{ id: "°C" }, { id: "°F" }, { id: "K" }],
+  },
+  data: {
+    units: [
+      { id: "B", factor: 1 },
+      { id: "KB", factor: 1000 },
+      { id: "MB", factor: 1000 ** 2 },
+      { id: "GB", factor: 1000 ** 3 },
+      { id: "TB", factor: 1000 ** 4 },
+    ],
+  },
+};
+const unitCategory = document.querySelector("#unit-category");
+const unitFrom = document.querySelector("#unit-from");
+const unitTo = document.querySelector("#unit-to");
+const unitAmount = document.querySelector("#unit-amount");
+const unitResult = document.querySelector("#unit-result");
+
+function setUnitOptions() {
+  const units = unitCategories[unitCategory.value].units;
+  unitFrom.replaceChildren();
+  unitTo.replaceChildren();
+  units.forEach((unit, index) => {
+    const fromOption = document.createElement("option");
+    fromOption.value = unit.id;
+    fromOption.textContent = unit.id;
+    unitFrom.append(fromOption);
+    const toOption = fromOption.cloneNode(true);
+    unitTo.append(toOption);
+    if (index === 0) fromOption.selected = true;
+    if (index === 1) toOption.selected = true;
+  });
+  updateUnitConversion();
+}
+
+function temperatureToCelsius(value, unit) {
+  if (unit === "°F") return (value - 32) * 5 / 9;
+  if (unit === "K") return value - 273.15;
+  return value;
+}
+
+function celsiusToTemperature(value, unit) {
+  if (unit === "°F") return value * 9 / 5 + 32;
+  if (unit === "K") return value + 273.15;
+  return value;
+}
+
+function updateUnitConversion() {
+  const amount = Number(unitAmount.value);
+  const category = unitCategories[unitCategory.value];
+  const from = category.units.find((unit) => unit.id === unitFrom.value);
+  const to = category.units.find((unit) => unit.id === unitTo.value);
+  if (!Number.isFinite(amount) || !from || !to) {
+    unitResult.textContent = "—";
+    return;
+  }
+  let converted;
+  if (unitCategory.value === "temperature") {
+    converted = celsiusToTemperature(temperatureToCelsius(amount, from.id), to.id);
+  } else {
+    converted = amount * from.factor / to.factor;
+  }
+  unitResult.textContent = new Intl.NumberFormat(activeLocale, { maximumFractionDigits: 6 }).format(converted);
+}
+
+unitCategory.addEventListener("change", setUnitOptions);
+unitFrom.addEventListener("change", updateUnitConversion);
+unitTo.addEventListener("change", updateUnitConversion);
+unitAmount.addEventListener("input", updateUnitConversion);
+document.querySelector("#unit-swap").addEventListener("click", () => {
+  const previousFrom = unitFrom.value;
+  unitFrom.value = unitTo.value;
+  unitTo.value = previousFrom;
+  updateUnitConversion();
+});
+setUnitOptions();
+
+languageSelect.addEventListener("change", () => {
+  renderTodoList();
+  updateFocusView();
+  updateUnitConversion();
 });

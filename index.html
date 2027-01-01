@@ -9,7 +9,7 @@
       content="Quantum desktop dengan simulator kuantum dan pusat kesiapan keamanan pascakuantum edukatif."
     />
     <title>Quantum Desktop</title>
-    <link rel="stylesheet" href="style.css?v=desktop-apps-2" />
+    <link rel="stylesheet" href="style.css?v=productivity-apps-1" />
   </head>
   <body>
     <main class="desktop" id="desktop">
@@ -52,6 +52,18 @@
         <button class="desktop-icon" data-open="trading">
           <span class="icon-art trading-icon" aria-hidden="true">↗</span>
           <span>Paper Trading</span>
+        </button>
+        <button class="desktop-icon" data-open="tasks">
+          <span class="icon-art tasks-icon" aria-hidden="true">☑</span>
+          <span>Daftar Tugas</span>
+        </button>
+        <button class="desktop-icon" data-open="focus">
+          <span class="icon-art focus-icon" aria-hidden="true">◷</span>
+          <span>Timer Fokus</span>
+        </button>
+        <button class="desktop-icon" data-open="units">
+          <span class="icon-art converter-icon" aria-hidden="true">⇄</span>
+          <span>Konverter Satuan</span>
         </button>
         <button class="desktop-icon" data-open="notes">
           <span class="icon-art notes-icon" aria-hidden="true">▤</span>
@@ -467,6 +479,107 @@
         </div>
       </section>
 
+      <section class="window utility-window tasks-window" id="window-tasks" data-app="tasks" aria-label="Daftar Tugas" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon tasks-icon">☑</span>
+          <span class="window-title">Daftar Tugas</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content utility-content">
+          <p class="eyebrow">PRODUKTIVITAS PERSONAL</p>
+          <h1>Daftar Tugas</h1>
+          <p class="utility-intro">Catat hal yang perlu dikerjakan. Daftar tersimpan di perangkat ini.</p>
+          <form class="todo-form" id="todo-form">
+            <input id="todo-input" type="text" maxlength="120" placeholder="Tulis tugas baru..." aria-label="Tulis tugas baru" required />
+            <button class="primary-button" type="submit">Tambah tugas</button>
+          </form>
+          <div class="todo-toolbar">
+            <div class="todo-filters" role="group" aria-label="Filter tugas">
+              <button type="button" data-todo-filter="all" aria-pressed="true">Semua</button>
+              <button type="button" data-todo-filter="active" aria-pressed="false">Aktif</button>
+              <button type="button" data-todo-filter="done" aria-pressed="false">Selesai</button>
+            </div>
+            <span id="todo-summary" class="todo-summary" aria-live="polite"></span>
+          </div>
+          <ul class="todo-list" id="todo-list"></ul>
+          <p class="todo-empty" id="todo-empty" hidden>Belum ada tugas. Tambahkan tugas di atas.</p>
+        </div>
+      </section>
+
+      <section class="window utility-window focus-window" id="window-focus" data-app="focus" aria-label="Timer Fokus" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon focus-icon">◷</span>
+          <span class="window-title">Timer Fokus</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content utility-content focus-content">
+          <p class="eyebrow">WAKTU UNTUK FOKUS</p>
+          <h1>Timer Fokus</h1>
+          <div class="focus-modes" role="group" aria-label="Mode timer">
+            <button type="button" data-focus-mode="focus" aria-pressed="true">Fokus · 25 menit</button>
+            <button type="button" data-focus-mode="break" aria-pressed="false">Istirahat · 5 menit</button>
+          </div>
+          <div class="focus-clock" id="focus-clock" role="timer" aria-live="off">25:00</div>
+          <div class="focus-progress-track"><div class="focus-progress" id="focus-progress"></div></div>
+          <p class="focus-status" id="focus-status" aria-live="polite">Siap memulai sesi fokus.</p>
+          <div class="focus-actions">
+            <button class="primary-button" id="focus-toggle">Mulai</button>
+            <button class="secondary-button" id="focus-reset">Reset</button>
+          </div>
+          <p class="focus-count"><span id="focus-count-label">Sesi fokus selesai: 0</span></p>
+        </div>
+      </section>
+
+      <section class="window utility-window units-window" id="window-units" data-app="units" aria-label="Konverter Satuan" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon converter-icon">⇄</span>
+          <span class="window-title">Konverter Satuan</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content utility-content">
+          <p class="eyebrow">KONVERSI CEPAT · TANPA API</p>
+          <h1>Konverter Satuan</h1>
+          <p class="utility-intro">Konversi panjang, berat, suhu, dan ukuran data langsung di browser.</p>
+          <label class="field-label" for="unit-category">JENIS SATUAN</label>
+          <select class="unit-category" id="unit-category">
+            <option value="length">Panjang</option>
+            <option value="mass">Berat</option>
+            <option value="temperature">Suhu</option>
+            <option value="data">Data digital</option>
+          </select>
+          <div class="unit-conversion">
+            <label>
+              <span class="field-label">DARI</span>
+              <div class="unit-field">
+                <input id="unit-amount" type="number" step="any" value="1" inputmode="decimal" aria-label="Jumlah asal" />
+                <select id="unit-from" aria-label="Satuan asal"></select>
+              </div>
+            </label>
+            <button class="unit-swap" id="unit-swap" type="button" aria-label="Tukar satuan">⇄</button>
+            <label>
+              <span class="field-label">KE</span>
+              <div class="unit-field result-row">
+                <output id="unit-result">—</output>
+                <select id="unit-to" aria-label="Satuan tujuan"></select>
+              </div>
+            </label>
+          </div>
+          <p class="unit-note">Konversi data memakai satuan desimal (1 KB = 1.000 byte).</p>
+        </div>
+      </section>
+
       <div class="start-menu" id="start-menu" hidden>
         <div class="start-user"><div class="user-avatar">Q</div><div><strong>Quantum User</strong><small>Selamat datang kembali</small></div></div>
         <div class="start-apps">
@@ -479,6 +592,9 @@
           <button data-open="terminal"><span class="start-icon terminal-icon">›_</span><span><strong>Terminal</strong><small>Perintah demo aman</small></span></button>
           <button data-open="game"><span class="start-icon game-icon">✣</span><span><strong>Games</strong><small>Qubit Pairs</small></span></button>
           <button data-open="trading"><span class="start-icon trading-icon">↗</span><span><strong>Paper Trading</strong><small>Trading virtual</small></span></button>
+          <button data-open="tasks"><span class="start-icon tasks-icon">☑</span><span><strong>Daftar Tugas</strong><small>Atur pekerjaanmu</small></span></button>
+          <button data-open="focus"><span class="start-icon focus-icon">◷</span><span><strong>Timer Fokus</strong><small>Pomodoro produktif</small></span></button>
+          <button data-open="units"><span class="start-icon converter-icon">⇄</span><span><strong>Konverter Satuan</strong><small>Panjang, berat, suhu, data</small></span></button>
           <button data-open="security"><span class="start-icon security-icon">⌑</span><span><strong>Quantum Security Center</strong><small>Kesiapan pascakuantum edukatif</small></span></button>
         </div>
         <div class="start-footer"><span>QUANTUM OS</span><span>v1.0</span></div>
@@ -495,6 +611,6 @@
         </div>
       </footer>
     </main>
-    <script src="app.js?v=desktop-apps-2"></script>
+    <script src="app.js?v=productivity-apps-1"></script>
   </body>
 </html>

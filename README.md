@@ -12,6 +12,9 @@ Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pu
 - **Terminal** — shell virtual terbatas (`help`, `about`, `status`, `date`, `pwd`, `ls`, `clear`, `echo`). Tidak menjalankan perintah OS atau mengakses file perangkat.
 - **Games** — game kartu Qubit Pairs untuk satu pemain.
 - **Paper Trading** — latihan beli/jual dengan saldo virtual USD 10.000 dan harga pasar publik bila tersedia. Tidak terhubung ke exchange/wallet dan tidak mengirim order.
+- **Daftar Tugas** — tambah, tandai selesai, filter, dan hapus tugas; tersimpan lokal di browser.
+- **Timer Fokus** — timer Pomodoro dengan sesi fokus 25 menit, istirahat 5 menit, dan jumlah sesi selesai.
+- **Konverter Satuan** — konversi panjang, berat, suhu, dan ukuran data tanpa koneksi API.
 - **Spesifikasi QPU** — menampilkan konfigurasi simulator perangkat lunak; aplikasi ini tidak tersambung ke perangkat keras quantum.
 - **Catatan** — catatan otomatis disimpan di penyimpanan lokal browser.
 

@@ -1,5 +1,27 @@
 const localeRows = [
   ["Quantum Desktop", "Quantum Desktop", "量子桌面", "양자 데스크톱", "量子デスクトップ"],
+  ["Server Lokal", "Local Server", "本地服务器", "로컬 서버", "ローカルサーバー"],
+  ["Aktif", "Online", "运行中", "온라인", "稼働中"],
+  ["Tidak aktif", "Offline", "未运行", "오프라인", "停止中"],
+  ["Tidak dapat dijangkau", "Unreachable", "无法连接", "연결할 수 없음", "接続できません"],
+  ["HOST WEB DI PERANGKATMU", "HOST THE WEB APP ON YOUR DEVICE", "在你的设备上托管网页", "기기에서 웹 앱 호스팅", "デバイスでウェブアプリをホスト"],
+  ["Jalankan sebagai server lokal", "Run as a local server", "作为本地服务器运行", "로컬 서버로 실행", "ローカルサーバーとして実行"],
+  ["PC yang menjalankan server memakai RAM dan daya prosesnya untuk menyajikan Quantum Desktop. Ponsel atau PC lain dapat membukanya sebagai klien di jaringan Wi-Fi yang sama.", "The PC running the server uses its RAM and processing power to serve Quantum Desktop. Other phones or PCs can open it as clients on the same Wi-Fi network.", "运行服务器的电脑会使用自身内存和处理能力来提供量子桌面。同一 Wi-Fi 网络中的其他手机或电脑可作为客户端访问。", "서버를 실행하는 PC의 RAM과 처리 능력으로 Quantum Desktop을 제공합니다. 같은 Wi-Fi 네트워크의 다른 휴대폰이나 PC에서 클라이언트로 열 수 있습니다.", "サーバーを実行するPCのRAMと処理能力でQuantum Desktopを配信します。同じWi-Fi上のスマートフォンやPCからクライアントとして開けます。"],
+  ["Status server", "Server status", "服务器状态", "서버 상태", "サーバー状態"],
+  ["Memeriksa server lokal…", "Checking local server…", "正在检查本地服务器…", "로컬 서버 확인 중…", "ローカルサーバーを確認中…"],
+  ["Perbarui status", "Refresh status", "刷新状态", "상태 새로고침", "状態を更新"],
+  ["Status host tersedia saat situs dijalankan melalui server lokal.", "Host status is available when the site is served by the local server.", "通过本地服务器运行网站时可查看主机状态。", "로컬 서버로 사이트를 실행하면 호스트 상태를 확인할 수 있습니다.", "ローカルサーバー経由でサイトを実行するとホスト状態を確認できます。"],
+  ["Status server lokal berhasil dimuat.", "Local server status loaded.", "本地服务器状态已加载。", "로컬 서버 상태를 불러왔습니다.", "ローカルサーバー 상태를 불러왔습니다."],
+  ["API status tidak ditemukan. Jalankan `node server.js --lan` di PC host; GitHub Pages sendiri tidak menjalankan server atau memakai RAM perangkat pengunjung.", "Status API not found. Run `node server.js --lan` on the host PC; GitHub Pages itself does not run a server or use visitors’ device RAM.", "未找到状态 API。请在主机电脑运行 `node server.js --lan`；GitHub Pages 本身不会运行服务器或使用访客设备的内存。", "상태 API를 찾을 수 없습니다. 호스트 PC에서 `node server.js --lan`을 실행하세요. GitHub Pages는 서버를 실행하거나 방문자 기기의 RAM을 사용하지 않습니다.", "状態APIが見つかりません。ホストPCで `node server.js --lan` を実行してください。GitHub Pages自体はサーバーを実行したり訪問者のRAMを使ったりしません。"],
+  ["Server lokal tidak dapat dijangkau. Pastikan `node server.js --lan` berjalan di PC host.", "Local server is unreachable. Make sure `node server.js --lan` is running on the host PC.", "无法连接本地服务器。请确认主机电脑正在运行 `node server.js --lan`。", "로컬 서버에 연결할 수 없습니다. 호스트 PC에서 `node server.js --lan`이 실행 중인지 확인하세요.", "ローカルサーバーに接続できません。ホストPCで `node server.js --lan` が実行中か確認してください。"],
+  ["RAM host", "Host RAM", "主机内存", "호스트 RAM", "ホストRAM"],
+  ["Uptime host", "Host uptime", "主机运行时间", "호스트 가동 시간", "ホスト稼働時間"],
+  ["Batasan & keamanan", "Limits & security", "限制与安全", "제한 및 보안", "制限とセキュリティ"],
+  ["Unduh/klon repository ini ke PC yang akan menjadi host dan pasang Node.js 18 atau lebih baru.", "Download/clone this repository to the PC that will host it and install Node.js 18 or newer.", "将此仓库下载/克隆到用作主机的电脑，并安装 Node.js 18 或更高版本。", "호스트로 사용할 PC에 이 저장소를 다운로드/복제하고 Node.js 18 이상을 설치하세요.", "ホストにするPCへこのリポジトリをダウンロード/クローンし、Node.js 18以降をインストールしてください。"],
+  ["Di folder proyek, jalankan", "In the project folder, run", "在项目目录中运行", "프로젝트 폴더에서 실행:", "プロジェクトフォルダーで実行:"],
+  ["Buka alamat LAN yang dicetak server, misalnya", "Open the LAN address printed by the server, for example", "打开服务器打印的局域网地址，例如", "서버에 표시된 LAN 주소를 여세요. 예:", "サーバーに表示されたLANアドレスを開きます。例:"],
+  ["di ponsel yang terhubung ke Wi-Fi yang sama.", "on a phone connected to the same Wi-Fi.", "在连接到同一 Wi-Fi 的手机上访问。", "같은 Wi-Fi에 연결된 휴대폰에서 여세요.", "同じWi-Fiに接続したスマートフォンで開きます。"],
+  ["GitHub Pages hanya menyajikan file statis dan tidak memakai RAM perangkat pengunjung sebagai VPS. Mode LAN hanya untuk jaringan privat tepercaya; jangan aktifkan port forwarding router atau mengekspos server ini ke internet. Untuk hosting publik 24/7, gunakan VPS/layanan hosting sungguhan.", "GitHub Pages only serves static files and cannot use visitors’ device RAM as a VPS. LAN mode is only for a trusted private network; do not enable router port forwarding or expose this server to the internet. Use a real VPS/hosting service for public 24/7 hosting.", "GitHub Pages 仅提供静态文件，不能将访客设备内存用作 VPS。LAN 模式仅适用于可信的专用网络；请勿启用路由器端口转发或将此服务器暴露到互联网。若需全天候公开托管，请使用真正的 VPS/托管服务。", "GitHub Pages는 정적 파일만 제공하며 방문자 기기의 RAM을 VPS처럼 사용할 수 없습니다. LAN 모드는 신뢰할 수 있는 사설 네트워크에서만 사용하고 라우터 포트 포워딩을 켜거나 서버를 인터넷에 노출하지 마세요. 24시간 공개 호스팅에는 실제 VPS/호스팅 서비스를 사용하세요.", "GitHub Pagesは静的ファイルのみを配信し、訪問者のRAMをVPSとして使うことはできません。LANモードは信頼できるプライベートネットワークのみで使用し、ルーターのポート転送を有効にしたりサーバーをインターネットに公開したりしないでください。24時間の公開ホスティングには実際のVPS/ホスティングサービスをご利用ください。"],
   ["Daftar Tugas", "Task List", "任务清单", "할 일 목록", "タスクリスト"],
   ["Timer Fokus", "Focus Timer", "专注计时器", "집중 타이머", "集中タイマー"],
   ["Konverter Satuan", "Unit Converter", "单位换算器", "단위 변환기", "単位換算"],
@@ -460,6 +482,7 @@ const appDetails = {
   tasks: { title: "Daftar Tugas", icon: "☑", iconClass: "tasks-icon" },
   focus: { title: "Timer Fokus", icon: "◷", iconClass: "focus-icon" },
   units: { title: "Konverter Satuan", icon: "⇄", iconClass: "converter-icon" },
+  server: { title: "Server Lokal", icon: "▣", iconClass: "server-icon" },
   notes: { title: "Catatan", icon: "▤", iconClass: "notes-icon" },
   specs: { title: "Spesifikasi QPU", icon: "▧", iconClass: "specs-icon" },
 };
@@ -487,6 +510,7 @@ function openApp(app) {
   windowElement.classList.remove("minimized");
   setActiveWindow(windowElement);
   windowElement.focus();
+  if (app === "server") refreshServerStatus();
   if (!taskbarApps.querySelector(`[data-app="${app}"]`)) {
     const details = appDetails[app];
     const button = document.createElement("button");
@@ -508,6 +532,60 @@ function openApp(app) {
     taskbarApps.append(button);
   }
 }
+
+const serverMessage = document.querySelector("#server-message");
+const serverState = document.querySelector("#server-state");
+const serverMemory = document.querySelector("#server-memory");
+const serverUptime = document.querySelector("#server-uptime");
+
+function formatBytes(bytes) {
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let value = bytes;
+  let unitIndex = 0;
+  while (value >= 1024 && unitIndex < units.length - 1) {
+    value /= 1024;
+    unitIndex += 1;
+  }
+  return `${value.toFixed(1)} ${units[unitIndex]}`;
+}
+
+function formatUptime(seconds) {
+  const days = Math.floor(seconds / 86400);
+  const hours = Math.floor((seconds % 86400) / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  return `${days}d ${hours}h ${minutes}m`;
+}
+
+async function refreshServerStatus() {
+  setLocalizedText(serverState, "Memeriksa server lokal…");
+  try {
+    const response = await fetch("/api/status", { cache: "no-store" });
+    if (response.status === 404) {
+      setLocalizedText(serverState, "Tidak aktif");
+      setLocalizedText(serverMessage, "API status tidak ditemukan. Jalankan `node server.js --lan` di PC host; GitHub Pages sendiri tidak menjalankan server atau memakai RAM perangkat pengunjung.");
+      serverMemory.textContent = "—";
+      serverUptime.textContent = "—";
+      return;
+    }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const status = await response.json();
+    if (!Number.isFinite(status.memory?.total) || !Number.isFinite(status.memory?.free)
+      || !Number.isFinite(status.uptime)) {
+      throw new Error("Respons status server tidak valid.");
+    }
+    setLocalizedText(serverState, "Aktif");
+    serverMemory.textContent = `${formatBytes(status.memory.total - status.memory.free)} / ${formatBytes(status.memory.total)} (${formatBytes(status.memory.free)} bebas)`;
+    serverUptime.textContent = formatUptime(status.uptime);
+    setLocalizedText(serverMessage, "Status server lokal berhasil dimuat.");
+  } catch {
+    setLocalizedText(serverState, "Tidak dapat dijangkau");
+    setLocalizedText(serverMessage, "Server lokal tidak dapat dijangkau. Pastikan `node server.js --lan` berjalan di PC host.");
+    serverMemory.textContent = "—";
+    serverUptime.textContent = "—";
+  }
+}
+
+document.querySelector("#server-refresh").addEventListener("click", refreshServerStatus);
 
 function minimizeWindow(windowElement) {
   windowElement.classList.add("minimized");

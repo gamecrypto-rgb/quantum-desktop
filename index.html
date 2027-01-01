@@ -9,7 +9,7 @@
       content="Quantum desktop dengan simulator kuantum dan pusat kesiapan keamanan pascakuantum edukatif."
     />
     <title>Quantum Desktop</title>
-    <link rel="stylesheet" href="style.css?v=productivity-apps-1" />
+    <link rel="stylesheet" href="style.css?v=local-server-1" />
   </head>
   <body>
     <main class="desktop" id="desktop">
@@ -64,6 +64,10 @@
         <button class="desktop-icon" data-open="units">
           <span class="icon-art converter-icon" aria-hidden="true">⇄</span>
           <span>Konverter Satuan</span>
+        </button>
+        <button class="desktop-icon" data-open="server">
+          <span class="icon-art server-icon" aria-hidden="true">▣</span>
+          <span>Server Lokal</span>
         </button>
         <button class="desktop-icon" data-open="notes">
           <span class="icon-art notes-icon" aria-hidden="true">▤</span>
@@ -580,6 +584,36 @@
         </div>
       </section>
 
+      <section class="window utility-window server-window" id="window-server" data-app="server" aria-label="Server Lokal" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon server-icon">▣</span>
+          <span class="window-title">Server Lokal</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content utility-content server-content">
+          <p class="eyebrow">HOST WEB DI PERANGKATMU</p>
+          <h1>Jalankan sebagai server lokal</h1>
+          <p class="utility-intro">PC yang menjalankan server memakai RAM dan daya prosesnya untuk menyajikan Quantum Desktop. Ponsel atau PC lain dapat membukanya sebagai klien di jaringan Wi-Fi yang sama.</p>
+          <div class="server-status-card">
+            <div><span>Status server</span><strong id="server-state">Memeriksa server lokal…</strong></div>
+            <div><span>RAM host</span><strong id="server-memory">—</strong></div>
+            <div><span>Uptime host</span><strong id="server-uptime">—</strong></div>
+            <button class="secondary-button" id="server-refresh" type="button">Perbarui status</button>
+          </div>
+          <p id="server-message" class="server-message" role="status" aria-live="polite">Status host tersedia saat situs dijalankan melalui server lokal.</p>
+          <ol class="server-steps">
+            <li>Unduh/klon repository ini ke PC yang akan menjadi host dan pasang Node.js 18 atau lebih baru.</li>
+            <li>Di folder proyek, jalankan <code>node server.js --lan</code>.</li>
+            <li>Buka alamat LAN yang dicetak server, misalnya <code>http://192.168.1.10:8000</code>, di ponsel yang terhubung ke Wi-Fi yang sama.</li>
+          </ol>
+          <div class="server-warning"><strong>Batasan & keamanan</strong> GitHub Pages hanya menyajikan file statis dan tidak memakai RAM perangkat pengunjung sebagai VPS. Mode LAN hanya untuk jaringan privat tepercaya; jangan aktifkan port forwarding router atau mengekspos server ini ke internet. Untuk hosting publik 24/7, gunakan VPS/layanan hosting sungguhan.</div>
+        </div>
+      </section>
+
       <div class="start-menu" id="start-menu" hidden>
         <div class="start-user"><div class="user-avatar">Q</div><div><strong>Quantum User</strong><small>Selamat datang kembali</small></div></div>
         <div class="start-apps">
@@ -595,6 +629,7 @@
           <button data-open="tasks"><span class="start-icon tasks-icon">☑</span><span><strong>Daftar Tugas</strong><small>Atur pekerjaanmu</small></span></button>
           <button data-open="focus"><span class="start-icon focus-icon">◷</span><span><strong>Timer Fokus</strong><small>Pomodoro produktif</small></span></button>
           <button data-open="units"><span class="start-icon converter-icon">⇄</span><span><strong>Konverter Satuan</strong><small>Panjang, berat, suhu, data</small></span></button>
+          <button data-open="server"><span class="start-icon server-icon">▣</span><span><strong>Server Lokal</strong><small>Host di PC, akses dari Wi-Fi</small></span></button>
           <button data-open="security"><span class="start-icon security-icon">⌑</span><span><strong>Quantum Security Center</strong><small>Kesiapan pascakuantum edukatif</small></span></button>
         </div>
         <div class="start-footer"><span>QUANTUM OS</span><span>v1.0</span></div>
@@ -611,6 +646,6 @@
         </div>
       </footer>
     </main>
-    <script src="app.js?v=productivity-apps-1"></script>
+    <script src="app.js?v=local-server-1"></script>
   </body>
 </html>

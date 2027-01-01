@@ -15,6 +15,7 @@ Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pu
 - **Daftar Tugas** — tambah, tandai selesai, filter, dan hapus tugas; tersimpan lokal di browser.
 - **Timer Fokus** — timer Pomodoro dengan sesi fokus 25 menit, istirahat 5 menit, dan jumlah sesi selesai.
 - **Konverter Satuan** — konversi panjang, berat, suhu, dan ukuran data tanpa koneksi API.
+- **Server Lokal** — jalankan situs dari PC dengan Node.js dan akses dari perangkat lain pada Wi-Fi yang sama; menampilkan RAM dan uptime host. Ini bukan penggabungan RAM antarperangkat atau VPS publik.
 - **Spesifikasi QPU** — menampilkan konfigurasi simulator perangkat lunak; aplikasi ini tidak tersambung ke perangkat keras quantum.
 - **Catatan** — catatan otomatis disimpan di penyimpanan lokal browser.
 
@@ -29,6 +30,16 @@ python3 -m http.server 8000
 ```
 
 Lalu buka `http://localhost:8000`.
+
+## Akses dari ponsel/PC di jaringan lokal
+
+Pasang Node.js 18 atau lebih baru, lalu dari folder proyek jalankan:
+
+```sh
+node server.js --lan
+```
+
+Server akan mencetak alamat LAN PC host. Buka alamat tersebut di ponsel/PC lain yang terhubung ke Wi-Fi yang sama. Tanpa `--lan`, server hanya menerima koneksi dari perangkat host itu sendiri. Server ini hanya menyajikan file web yang diizinkan dan endpoint status RAM/uptime; tidak menjalankan aplikasi pengguna atau membuat VPS publik. Jangan mengeksposnya lewat port forwarding. GitHub Pages tetap merupakan hosting file statis dan tidak dapat memakai RAM perangkat pengunjung.
 
 ## GitHub Pages
 

@@ -527,7 +527,21 @@ button { color: inherit; }
 .tasks-icon { background: linear-gradient(145deg,#87e0ba,#338a75); color: #f1fff8; }
 .focus-icon { background: linear-gradient(145deg,#ffb781,#d96b58); color: #fff8f0; }
 .converter-icon { background: linear-gradient(145deg,#9cafff,#5662b5); color: #f7f8ff; }
+.server-icon { background: linear-gradient(145deg,#8bd9ed,#34759b); color: #f1fcff; }
 .utility-window { width: min(570px,calc(100vw - 28px)); }
+.server-window { width: min(650px,calc(100vw - 28px)); }
+.server-content { max-height: calc(100vh - 140px); }
+.server-status-card { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 20px 0 10px; padding: 15px; border: 1px solid rgba(146,215,225,.14); border-radius: 12px; background: rgba(211,242,245,.035); }
+.server-status-card > div { min-width: 0; }
+.server-status-card span, .server-status-card strong { display: block; }
+.server-status-card span { margin-bottom: 7px; color: var(--muted); font-size: 9px; }
+.server-status-card strong { overflow-wrap: anywhere; font: 500 12px "Space Grotesk",sans-serif; }
+.server-status-card button { grid-column: 1 / -1; justify-self: start; }
+.server-message { min-height: 18px; font-size: 10px; }
+.server-steps { display: grid; gap: 10px; padding-left: 21px; color: #b8ccd3; font-size: 11px; line-height: 1.6; }
+.server-steps code { padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; background: rgba(2,14,23,.45); color: #a7ece3; }
+.server-warning { margin-top: 17px; padding: 13px; border: 1px solid rgba(235,174,102,.24); border-radius: 10px; background: rgba(204,139,60,.07); color: #c7b9a5; font-size: 10px; line-height: 1.6; }
+.server-warning strong { display: block; margin-bottom: 4px; color: #efc27f; }
 .focus-window { width: min(460px,calc(100vw - 28px)); }
 .utility-content { padding: 28px 30px; }
 .utility-content h1 { margin-bottom: 5px; }

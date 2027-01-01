@@ -7,7 +7,7 @@ Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pu
 - **Quantum Lab** — simulator edukasi satu qubit dengan gerbang Hadamard, pengukuran, dan reset.
 - **Kalkulator Crypto** — konversi BTC, ETH, SOL, BNB, XRP, DOGE, ADA, USDT, USD, dan IDR menggunakan harga CoinGecko. Harga terakhir disimpan di browser untuk kondisi offline.
 - **Quantum Security Center** — checklist kesiapan pascakuantum untuk crypto/aset digital, layanan keuangan, dan data; wallet QCOIN fiktif dengan transfer simulasi lokal; serta demo tanda tangan klasik ECDSA dan enkripsi AES-GCM. Checklist hanya menghitung item yang ditandai secara lokal—tidak memindai atau mengamankan sistem nyata. Demo tidak terhubung ke jaringan; wallet tidak memiliki kunci/alamat blockchain dan saldonya tidak memiliki nilai.
-- **Chrome** — pratinjau web bergaya browser di dalam simulasi. Ini bukan Google Chrome atau mesin browser mandiri; tab eksternal memakai browser perangkat.
+- **Chrome** — pratinjau web bergaya browser di dalam simulasi, dengan pintasan Wikipedia dan peta OpenStreetMap untuk iframe. Mesin pencari seperti Google dan DuckDuckGo biasanya menolak tampilan tertanam; buka situs tersebut di tab browser perangkat. Ini bukan Google Chrome atau mesin browser mandiri.
 - **File Explorer** — mencantumkan hanya file yang dipilih manual lewat file picker browser. File tidak diunggah; pratinjau teks aman dibatasi 1 MB.
 - **Terminal** — shell virtual terbatas (`help`, `about`, `status`, `date`, `pwd`, `ls`, `clear`, `echo`). Tidak menjalankan perintah OS atau mengakses file perangkat.
 - **Games** — game kartu Qubit Pairs untuk satu pemain.

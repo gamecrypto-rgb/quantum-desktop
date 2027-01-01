@@ -9,7 +9,7 @@
       content="Quantum desktop dengan simulator kuantum dan pusat kesiapan keamanan pascakuantum edukatif."
     />
     <title>Quantum Desktop</title>
-    <link rel="stylesheet" href="style.css?v=browser-guidance-1" />
+    <link rel="stylesheet" href="style.css?v=iframe-shortcuts-1" />
   </head>
   <body>
     <main class="desktop" id="desktop">
@@ -314,11 +314,10 @@
             <h1>Jelajahi internet.</h1>
             <p>Masukkan alamat situs atau pencarian. Situs yang memblokir tampilan tertanam bisa dibuka di browser perangkat.</p>
             <div class="browser-shortcuts">
-              <button data-url="https://www.google.com">Google <span>↗</span></button>
               <button data-url="https://wikipedia.org">Wikipedia <span>↗</span></button>
-              <button data-url="https://github.com">GitHub <span>↗</span></button>
+              <button data-url="https://www.openstreetmap.org/export/embed.html?bbox=-0.135%2C51.505%2C-0.095%2C51.525&amp;layer=mapnik&amp;marker=51.515%2C-0.115">OpenStreetMap <span>↗</span></button>
             </div>
-            <p class="browser-safety">Beberapa situs melarang tampilan tertanam; gunakan “Buka di tab baru” jika halaman tidak muncul.</p>
+            <p class="browser-safety" data-locale-source="Pintasan di bawah ini mendukung iframe. Mesin pencari seperti Google dan DuckDuckGo mungkin menolak tampilan tertanam; gunakan “Buka di tab baru”." data-locale-replacements="{}">Pintasan di bawah ini mendukung iframe. Mesin pencari seperti Google dan DuckDuckGo mungkin menolak tampilan tertanam; gunakan “Buka di tab baru”.</p>
           </div>
           <p class="browser-status" id="browser-message" role="status" hidden></p>
           <iframe id="browser-frame" title="Situs web eksternal" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" hidden></iframe>
@@ -652,6 +651,6 @@
         </div>
       </footer>
     </main>
-    <script src="app.js?v=browser-guidance-1"></script>
+    <script src="app.js?v=iframe-shortcuts-1"></script>
   </body>
 </html>

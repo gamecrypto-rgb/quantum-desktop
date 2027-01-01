@@ -6,6 +6,9 @@ const localeRows = [
   ["Pelajari langkah defensif untuk membantu menyiapkan crypto, layanan keuangan, dan data menghadapi era pascakuantum.", "Learn defensive steps to help prepare crypto, financial services, and data for the post-quantum era.", "学习防御措施，帮助加密资产、金融服务和数据为后量子时代做好准备。", "암호화폐, 금융 서비스 및 데이터가 양자내성 시대를 준비하도록 돕는 방어 조치를 알아보세요.", "暗号資産、金融サービス、データをポスト量子時代に備えるための防御策を学びます。"],
   ["Buka Security Center", "Open Security Center", "打开安全中心", "보안 센터 열기", "セキュリティセンターを開く"],
   ["Quantum Lab", "Quantum Lab", "量子实验室", "양자 실험실", "量子ラボ"],
+  ["Chrome", "Chrome", "Chrome", "Chrome", "Chrome"],
+  ["File Explorer", "File Explorer", "文件管理器", "파일 탐색기", "ファイルエクスプローラー"],
+  ["Terminal", "Terminal", "终端", "터미널", "ターミナル"],
   ["Kalkulator Crypto", "Crypto Calculator", "加密货币计算器", "암호화폐 계산기", "暗号資産計算機"],
   ["Quantum Security Center", "Quantum Security Center", "量子安全中心", "양자 보안 센터", "量子セキュリティセンター"],
   ["Quantum Browser", "Quantum Browser", "量子浏览器", "양자 브라우저", "量子ブラウザー"],
@@ -156,8 +159,84 @@ const localeRows = [
   ["Bahasa", "Language", "语言", "언어", "言語"],
   ["Tampilan", "Display", "显示模式", "화면 모드", "表示モード"],
   ["Auto", "Auto", "自动", "자동", "自動"],
-  ["PC", "PC", "电脑", "PC", "PC"],
+  ["Desktop", "Desktop", "桌面", "데스크톱", "デスクトップ"],
   ["Mobile", "Mobile", "手机", "모바일", "モバイル"],
+  ["Mouse/touch: drag windows · Ctrl+Alt+1–9: launch apps · Alt+F4: close window · focus title bar + arrow keys: move", "Mouse/touch: drag windows · Ctrl+Alt+1–9: launch apps · Alt+F4: close window · focus title bar + arrow keys: move", "鼠标/触摸：拖动窗口 · Ctrl+Alt+1–9：启动应用 · Alt+F4：关闭窗口 · 聚焦标题栏后按方向键移动", "마우스/터치: 창 드래그 · Ctrl+Alt+1–9: 앱 실행 · Alt+F4: 창 닫기 · 제목 표시줄에 초점을 둔 뒤 방향키로 이동", "マウス/タッチ: ウィンドウをドラッグ · Ctrl+Alt+1–9: アプリ起動 · Alt+F4: ウィンドウを閉じる · タイトルバーにフォーカスして矢印キーで移動"],
+  ["CHROME-STYLE WEB BROWSER", "CHROME-STYLE WEB BROWSER", "Chrome 风格浏览器", "Chrome 스타일 웹 브라우저", "Chromeスタイルのウェブブラウザー"],
+  ["Masukkan alamat situs atau pencarian. Situs yang memblokir tampilan tertanam bisa dibuka di browser perangkat.", "Enter a website address or search. Sites that block embedding can open in your device browser.", "输入网址或搜索内容。禁止嵌入的网站可在设备浏览器中打开。", "웹 주소나 검색어를 입력하세요. 삽입을 차단하는 사이트는 기기의 브라우저에서 열 수 있습니다.", "ウェブアドレスまたは検索語を入力してください。埋め込みを禁止しているサイトは端末のブラウザーで開けます。"],
+  ["FILE EXPLORER · BROWSER-SAFE", "FILE EXPLORER · BROWSER-SAFE", "文件管理器 · 浏览器安全模式", "파일 탐색기 · 브라우저 안전 모드", "ファイルエクスプローラー · ブラウザー安全モード"],
+  ["File perangkat", "Device files", "设备文件", "기기 파일", "デバイスのファイル"],
+  ["Pilih file secara manual untuk melihat daftar. File tidak diunggah; pratinjau teks dibuka sebagai teks biasa.", "Select files manually to list them. Files are not uploaded; text previews are shown as plain text.", "手动选择文件以查看列表。文件不会上传；文本预览以纯文本显示。", "파일 목록을 보려면 직접 선택하세요. 파일은 업로드되지 않으며 텍스트 미리보기는 일반 텍스트로 표시됩니다.", "ファイルを手動で選択して一覧表示します。アップロードはされず、テキストはプレーンテキストでプレビューされます。"],
+  ["Nama", "Name", "名称", "이름", "名前"],
+  ["Ukuran", "Size", "大小", "크기", "サイズ"],
+  ["Belum ada file dipilih.", "No files selected.", "未选择文件。", "선택한 파일이 없습니다.", "ファイルが選択されていません。"],
+  ["Pratinjau", "Preview", "预览", "미리보기", "プレビュー"],
+  ["Pilih file teks untuk melihat pratinjau aman.", "Select a text file for a safe preview.", "选择文本文件以安全预览。", "안전하게 미리 보려면 텍스트 파일을 선택하세요.", "安全にプレビューするにはテキストファイルを選択してください。"],
+  ["Aplikasi web hanya dapat membuka file yang kamu pilih.", "Web apps can only access files you explicitly select.", "网页应用只能访问你明确选择的文件。", "웹 앱은 직접 선택한 파일에만 접근할 수 있습니다.", "ウェブアプリがアクセスできるのは明示的に選択したファイルのみです。"],
+  ["Pilih file dari perangkat", "Choose files from device", "从设备选择文件", "기기에서 파일 선택", "デバイスからファイルを選択"],
+  ["This PC", "This PC", "此电脑", "내 PC", "PC"],
+  ["Local files", "Local files", "本地文件", "로컬 파일", "ローカルファイル"],
+  ["Terminal simulasi", "Simulated terminal", "模拟终端", "시뮬레이션 터미널", "シミュレーション端末"],
+  ["Q//OS SIMULATION SHELL", "Q//OS SIMULATION SHELL", "Q//OS 模拟终端", "Q//OS 시뮬레이션 셸", "Q//OSシミュレーションシェル"],
+  ["LOCAL · SAFE MODE", "LOCAL · SAFE MODE", "本地 · 安全模式", "로컬 · 안전 모드", "ローカル · セーフモード"],
+  ["Perintah terminal simulasi", "Simulated terminal command", "模拟终端命令", "시뮬레이션 터미널 명령", "シミュレーション端末コマンド"],
+  ["Terminal simulasi hanya menjalankan perintah demo lokal. Tidak mengakses shell, file, atau sistem operasi perangkat.", "The simulated terminal only runs local demo commands. It cannot access your device shell, files, or operating system.", "模拟终端仅运行本地演示命令，不会访问设备 shell、文件或操作系统。", "시뮬레이션 터미널은 로컬 데모 명령만 실행합니다. 기기의 셸, 파일 또는 운영체제에는 접근하지 않습니다.", "シミュレーション端末はローカルのデモコマンドのみ実行します。端末のシェル、ファイル、OSにはアクセスしません。"],
+  ["Type {command} to see available demo commands.", "Type {command} to see available demo commands.", "输入 {command} 查看可用演示命令。", "{command}를 입력해 사용 가능한 데모 명령을 확인하세요.", "{command} と入力すると使用可能なデモコマンドを表示します。"],
+  ["File Explorer · Browser-safe local file picker", "File Explorer · browser-safe local file picker", "文件管理器 · 浏览器安全的本地文件选择器", "파일 탐색기 · 브라우저 안전 로컬 파일 선택기", "ファイルエクスプローラー · ブラウザー安全なローカルファイル選択"],
+  ["Chrome", "Chrome", "Chrome", "Chrome", "Chrome"],
+  ["File Explorer", "File Explorer", "文件管理器", "파일 탐색기", "ファイルエクスプローラー"],
+  ["Terminal", "Terminal", "终端", "터미널", "ターミナル"],
+  ["Games", "Games", "游戏", "게임", "ゲーム"],
+  ["Paper Trading", "Paper Trading", "模拟交易", "모의 거래", "ペーパートレード"],
+  ["Qubit Pairs", "Qubit Pairs", "量子比特配对", "큐비트 짝 맞추기", "量子ビットペア"],
+  ["MINI GAME · LOCAL", "MINI GAME · LOCAL", "迷你游戏 · 本地", "미니 게임 · 로컬", "ミニゲーム · ローカル"],
+  ["Temukan semua pasangan simbol. Mainkan dengan mouse, sentuhan, atau keyboard.", "Find all matching symbol pairs. Play with mouse, touch, or keyboard.", "找出所有相同符号。可使用鼠标、触摸或键盘游玩。", "모든 기호 쌍을 찾으세요. 마우스, 터치 또는 키보드로 플레이할 수 있습니다.", "すべてのシンボルペアを見つけましょう。マウス、タッチ、キーボードで遊べます。"],
+  ["Main lagi", "Play again", "再玩一次", "다시 하기", "もう一度プレイ"],
+  ["Langkah", "Moves", "步数", "이동", "手数"],
+  ["Pasangan", "Pairs", "配对", "쌍", "ペア"],
+  ["Pilih dua kartu untuk mencocokkan simbol.", "Choose two cards to match symbols.", "选择两张卡片来匹配符号。", "기호를 맞추려면 카드 두 장을 선택하세요.", "カードを2枚選んでシンボルを合わせましょう。"],
+  ["Pasangan cocok!", "Match found!", "配对成功！", "짝을 찾았습니다!", "ペアが見つかりました！"],
+  ["Belum cocok. Coba lagi.", "No match. Try again.", "不匹配，再试一次。", "일치하지 않습니다. 다시 시도하세요.", "一致しません。もう一度。"],
+  ["Selesai! Semua pasangan ditemukan dalam {moves} langkah.", "Complete! All pairs found in {moves} moves.", "完成！用 {moves} 步找到了所有配对。", "완료! {moves}번 만에 모든 짝을 찾았습니다.", "クリア！{moves}手ですべてのペアを見つけました。"],
+  ["MARKET PRACTICE · SIMULATION", "MARKET PRACTICE · SIMULATION", "市场练习 · 模拟", "시장 연습 · 시뮬레이션", "マーケット練習 · シミュレーション"],
+  ["Latihan beli/jual memakai saldo virtual dan kurs pasar publik.", "Practice buying and selling with virtual cash and public market rates.", "使用虚拟余额和公开市场汇率练习买卖。", "가상 잔액과 공개 시장 가격으로 매수/매도를 연습하세요.", "仮想残高と公開市場レートで売買を練習します。"],
+  ["Reset demo", "Reset demo", "重置模拟", "데모 초기화", "デモをリセット"],
+  ["SIMULASI SAJA", "SIMULATION ONLY", "仅供模拟", "시뮬레이션 전용", "シミュレーションのみ"],
+  ["Tidak ada akun exchange, wallet, order, atau dana nyata.", "No exchange account, wallet, order, or real funds are involved.", "不涉及交易所账户、钱包、订单或真实资金。", "거래소 계정, 지갑, 주문 또는 실제 자금은 사용되지 않습니다.", "取引所アカウント、ウォレット、注文、実資金は使用しません。"],
+  ["Saldo virtual", "Virtual cash", "虚拟余额", "가상 잔액", "仮想残高"],
+  ["Nilai portofolio", "Portfolio value", "投资组合价值", "포트폴리오 가치", "ポートフォリオ評価額"],
+  ["Aset", "Asset", "资产", "자산", "資産"],
+  ["Jumlah", "Quantity", "数量", "수량", "数量"],
+  ["Beli demo", "Demo buy", "模拟买入", "모의 매수", "デモ購入"],
+  ["Jual demo", "Demo sell", "模拟卖出", "모의 매도", "デモ売却"],
+  ["Memuat harga pasar...", "Loading market prices...", "正在加载市场价格...", "시장 가격 불러오는 중...", "市場価格を読み込み中..."],
+  ["Posisi", "Positions", "持仓", "보유 자산", "ポジション"],
+  ["Riwayat simulasi", "Simulation history", "模拟记录", "시뮬레이션 내역", "シミュレーション履歴"],
+  ["Harga dapat tertunda atau tidak tersedia. Saldo dan transaksi hanya hidup di halaman ini; ini bukan saran investasi.", "Prices may be delayed or unavailable. Balances and trades exist only on this page; this is not investment advice.", "价格可能延迟或不可用。余额和交易仅存在于此页面；不构成投资建议。", "가격은 지연되거나 제공되지 않을 수 있습니다. 잔액과 거래는 이 페이지에만 존재하며 투자 조언이 아닙니다.", "価格は遅延または取得できない場合があります。残高と取引はこのページ内のみで、投資助言ではありません。"],
+  ["Harga pasar belum tersedia. Periksa koneksi sebelum membuat transaksi demo.", "Market prices unavailable. Check your connection before placing a demo trade.", "市场价格不可用。请检查网络后再进行模拟交易。", "시장 가격을 사용할 수 없습니다. 데모 거래 전에 연결을 확인하세요.", "市場価格を取得できません。デモ取引の前に接続を確認してください。"],
+  ["Jumlah harus lebih besar dari nol.", "Quantity must be greater than zero.", "数量必须大于零。", "수량은 0보다 커야 합니다.", "数量は0より大きくしてください。"],
+  ["Saldo virtual tidak mencukupi.", "Insufficient virtual cash.", "虚拟余额不足。", "가상 잔액이 부족합니다.", "仮想残高が不足しています。"],
+  ["Posisi aset tidak mencukupi untuk dijual.", "Not enough of this asset to sell.", "该资产持仓不足，无法卖出。", "매도할 자산 수량이 부족합니다.", "売却する資産が不足しています。"],
+  ["Transaksi simulasi berhasil. Tidak ada order sungguhan yang dikirim.", "Simulated trade complete. No real order was submitted.", "模拟交易完成。未提交真实订单。", "모의 거래가 완료되었습니다. 실제 주문은 제출되지 않았습니다.", "シミュレーション取引が完了しました。実際の注文は送信されていません。"],
+  ["Portofolio demo direset ke saldo virtual $10.000.", "Demo portfolio reset to $10,000 virtual cash.", "模拟投资组合已重置为 10,000 美元虚拟余额。", "데모 포트폴리오가 가상 잔액 $10,000로 초기화되었습니다.", "デモポートフォリオを仮想残高$10,000にリセットしました。"],
+  ["Tidak ada posisi.", "No positions.", "暂无持仓。", "보유 자산이 없습니다.", "ポジションはありません。"],
+  ["Belum ada transaksi.", "No trades yet.", "暂无交易。", "거래 내역이 없습니다.", "取引履歴はありません。"],
+  ["Beli", "Buy", "买入", "매수", "買い"],
+  ["Jual", "Sell", "卖出", "매도", "売り"],
+  ["Qubit Pairs · cocokkan 8 pasang simbol", "Qubit Pairs · match 8 symbol pairs", "量子比特配对 · 匹配 8 对符号", "큐비트 짝 맞추기 · 기호 8쌍 맞추기", "量子ビットペア · 8組のシンボルを合わせる"],
+  ["Quantum Desktop virtual terminal. Type help to see available demo commands.", "Quantum Desktop virtual terminal. Type help to see available demo commands.", "Quantum Desktop 虚拟终端。输入 help 查看可用演示命令。", "Quantum Desktop 가상 터미널입니다. 사용 가능한 데모 명령은 help를 입력하세요.", "Quantum Desktop仮想端末です。利用できるデモコマンドは help と入力してください。"],
+  ["Web di jendela simulasi", "Web in simulated window", "模拟窗口中的网页", "시뮬레이션 창의 웹", "シミュレーションウィンドウ内のウェブ"],
+  ["Perintah tidak dikenal: {command}. Ketik help untuk daftar perintah aman.", "Unknown command: {command}. Type help for safe commands.", "未知命令：{command}。输入 help 查看安全命令。", "알 수 없는 명령: {command}. 안전한 명령 목록은 help를 입력하세요.", "不明なコマンド: {command}。安全なコマンド一覧は help と入力してください。"],
+  ["Daftar perintah demo: help, about, status, date, pwd, ls, clear, echo <teks>", "Demo commands: help, about, status, date, pwd, ls, clear, echo <text>", "演示命令：help、about、status、date、pwd、ls、clear、echo <文本>", "데모 명령: help, about, status, date, pwd, ls, clear, echo <텍스트>", "デモコマンド: help, about, status, date, pwd, ls, clear, echo <テキスト>"],
+  ["Quantum Desktop adalah simulasi edukasi yang berjalan di browser.", "Quantum Desktop is an educational simulation running in your browser.", "Quantum Desktop 是运行在浏览器中的教育模拟程序。", "Quantum Desktop은 브라우저에서 실행되는 교육용 시뮬레이션입니다.", "Quantum Desktopはブラウザーで動作する教育用シミュレーションです。"],
+  ["Tidak ada komputer kuantum fisik yang terhubung.", "No physical quantum computer is connected.", "未连接实体量子计算机。", "실제 양자 컴퓨터가 연결되어 있지 않습니다.", "物理量子コンピューターは接続されていません。"],
+  ["Tidak ada file lokal yang dapat dicantumkan tanpa pilihan pengguna.", "Local files cannot be listed without user selection.", "未选择文件时无法列出本地文件。", "사용자가 선택하지 않은 로컬 파일은 나열할 수 없습니다.", "ユーザーが選択しない限りローカルファイルは一覧表示できません。"],
+  ["Terminal lokal aman. Perintah yang tersedia tidak menjalankan program perangkat.", "Safe local terminal. Available commands do not execute device programs.", "安全本地终端。可用命令不会执行设备程序。", "안전한 로컬 터미널입니다. 사용 가능한 명령은 기기의 프로그램을 실행하지 않습니다.", "安全なローカル端末です。コマンドで端末上のプログラムは実行されません。"],
+  ["Waktu perangkat: {time}", "Device time: {time}", "设备时间：{time}", "기기 시간: {time}", "端末時刻: {time}"],
+  ["{count} file dipilih.", "{count} file(s) selected.", "已选择 {count} 个文件。", "{count}개 파일을 선택했습니다.", "{count}個のファイルを選択しました。"],
+  ["Pratinjau teks dibatasi hingga 1 MB.", "Text preview is limited to 1 MB.", "文本预览限制为 1 MB。", "텍스트 미리보기는 1MB로 제한됩니다.", "テキストプレビューは1MBまでです。"],
+  ["Pratinjau hanya untuk file teks.", "Preview is available for text files only.", "仅支持预览文本文件。", "텍스트 파일만 미리 볼 수 있습니다.", "テキストファイルのみプレビューできます。"],
+  ["Gagal membaca file: {error}", "Could not read file: {error}", "无法读取文件：{error}", "파일을 읽지 못했습니다: {error}", "ファイルを読み込めませんでした: {error}"],
   ["Sistem online", "System online", "系统在线", "시스템 온라인", "システムオンライン"],
   ["USD", "US Dollar", "美元", "미국 달러", "米ドル"],
   ["IDR", "Indonesian Rupiah", "印尼卢比", "인도네시아 루피아", "インドネシアルピア"],
@@ -288,16 +367,17 @@ function applyLocale() {
   });
   layoutModeButtons.forEach((button) => {
     const mode = button.dataset.layoutMode;
-    button.textContent = translate(mode === "mobile" ? "Mobile" : mode === "pc" ? "PC" : "Auto");
-    button.setAttribute("aria-label", translate(mode === "mobile" ? "Mobile" : mode === "pc" ? "PC" : "Auto"));
+    button.textContent = translate(mode === "mobile" ? "Mobile" : mode === "desktop" ? "Desktop" : "Auto");
+    button.setAttribute("aria-label", translate(mode === "mobile" ? "Mobile" : mode === "desktop" ? "Desktop" : "Auto"));
   });
   updateClock();
 }
 
 function updateLayoutMode() {
-  if (!["auto", "pc", "mobile"].includes(preferredLayout)) preferredLayout = "auto";
+  if (preferredLayout === "pc") preferredLayout = "desktop";
+  if (!["auto", "desktop", "mobile"].includes(preferredLayout)) preferredLayout = "auto";
   const activeLayout = preferredLayout === "auto"
-    ? (window.matchMedia("(max-width: 760px)").matches ? "mobile" : "pc")
+    ? (window.matchMedia("(max-width: 760px)").matches ? "mobile" : "desktop")
     : preferredLayout;
   desktop.dataset.layout = activeLayout;
   desktop.dataset.preferredLayout = preferredLayout;
@@ -329,7 +409,11 @@ const appDetails = {
   quantum: { title: "Quantum Lab", icon: "✦", iconClass: "quantum-icon" },
   crypto: { title: "Kalkulator Crypto", icon: "₿", iconClass: "crypto-icon" },
   security: { title: "Quantum Security Center", icon: "⌑", iconClass: "security-icon" },
-  browser: { title: "Quantum Browser", icon: "◎", iconClass: "browser-icon" },
+  browser: { title: "Chrome", icon: "<i></i>", iconClass: "chrome-icon" },
+  files: { title: "File Explorer", icon: "▰", iconClass: "files-icon" },
+  terminal: { title: "Terminal", icon: "›_", iconClass: "terminal-icon" },
+  game: { title: "Games", icon: "✣", iconClass: "game-icon" },
+  trading: { title: "Paper Trading", icon: "↗", iconClass: "trading-icon" },
   notes: { title: "Catatan", icon: "▤", iconClass: "notes-icon" },
   specs: { title: "Spesifikasi QPU", icon: "▧", iconClass: "specs-icon" },
 };
@@ -356,6 +440,7 @@ function openApp(app) {
   windowElement.hidden = false;
   windowElement.classList.remove("minimized");
   setActiveWindow(windowElement);
+  windowElement.focus();
   if (!taskbarApps.querySelector(`[data-app="${app}"]`)) {
     const details = appDetails[app];
     const button = document.createElement("button");
@@ -371,6 +456,7 @@ function openApp(app) {
         windowElement.hidden = false;
         windowElement.classList.remove("minimized");
         setActiveWindow(windowElement);
+        windowElement.focus();
       }
     });
     taskbarApps.append(button);
@@ -404,6 +490,18 @@ windows.forEach((windowElement) => {
     windowElement.classList.toggle("maximized");
   });
   const titlebar = windowElement.querySelector(".window-titlebar");
+  titlebar.tabIndex = 0;
+  titlebar.setAttribute("aria-label", `${windowElement.querySelector(".window-title").textContent}. Use arrow keys to move this window.`);
+  titlebar.addEventListener("keydown", (event) => {
+    const offsets = { ArrowUp: [0, -20], ArrowDown: [0, 20], ArrowLeft: [-20, 0], ArrowRight: [20, 0] };
+    const offset = offsets[event.key];
+    if (!offset || windowElement.classList.contains("maximized")) return;
+    event.preventDefault();
+    const rect = windowElement.getBoundingClientRect();
+    windowElement.style.left = `${Math.max(0, Math.min(innerWidth - rect.width, rect.left + offset[0]))}px`;
+    windowElement.style.top = `${Math.max(0, Math.min(innerHeight - 60, rect.top + offset[1]))}px`;
+    windowElement.style.transform = "none";
+  });
   titlebar.addEventListener("pointerdown", (event) => {
     if (event.target.closest("button") || windowElement.classList.contains("maximized")) return;
     const rect = windowElement.getBoundingClientRect();
@@ -422,6 +520,38 @@ windows.forEach((windowElement) => {
     titlebar.addEventListener("pointermove", move);
     titlebar.addEventListener("pointerup", stop);
   });
+});
+
+document.addEventListener("keydown", (event) => {
+  const activeElement = document.activeElement;
+  const isEditing = activeElement instanceof HTMLElement
+    && (activeElement.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(activeElement.tagName));
+  if (event.altKey && event.key === "F4") {
+    const activeWindow = windows.find((item) => !item.hidden && item.classList.contains("active-window"));
+    if (activeWindow) {
+      event.preventDefault();
+      closeWindow(activeWindow);
+    }
+    return;
+  }
+  if (event.ctrlKey && event.altKey && /^[1-9]$/.test(event.key)) {
+    event.preventDefault();
+    const shortcuts = ["quantum", "crypto", "security", "browser", "files", "terminal", "notes", "game", "trading"];
+    openApp(shortcuts[Number(event.key) - 1]);
+    return;
+  }
+  if (event.ctrlKey && event.key.toLowerCase() === "l") {
+    const browserWindow = document.querySelector("#window-browser");
+    if (!browserWindow.hidden) {
+      event.preventDefault();
+      browserAddress.focus();
+      browserAddress.select();
+    }
+    return;
+  }
+  if (event.key === "Escape" && !document.querySelector("#start-menu").hidden && !isEditing) {
+    document.querySelector("#start-menu").hidden = true;
+  }
 });
 
 document.querySelector("#start-button").addEventListener("click", () => {
@@ -529,6 +659,122 @@ function updateConversion() {
   document.querySelector("#market-rate").textContent = `1 ${from} = ${formatAmount(oneSource, to)} ${to}`;
 }
 
+const paperAssetSelect = document.querySelector("#paper-asset");
+const paperQuantity = document.querySelector("#paper-quantity");
+const paperCashElement = document.querySelector("#paper-cash");
+const paperEquityElement = document.querySelector("#paper-equity");
+const paperPriceElement = document.querySelector("#paper-price");
+const paperPositionsElement = document.querySelector("#paper-positions");
+const paperHistoryElement = document.querySelector("#paper-history");
+let paperCash = 10_000;
+let paperHoldings = Object.fromEntries(assets.map((asset) => [asset.symbol, 0]));
+const paperHistory = [];
+let paperFeedback = null;
+
+assets.forEach((asset) => {
+  const option = document.createElement("option");
+  option.value = asset.symbol;
+  setLocalizedText(option, "{symbol} · {name}", { symbol: asset.symbol, name: asset.name });
+  paperAssetSelect.append(option);
+});
+
+function paperPriceFor(symbol) {
+  const asset = assets.find((item) => item.symbol === symbol);
+  return asset ? rates?.[asset.id]?.usd ?? null : null;
+}
+
+function formatPaperMoney(value) {
+  return new Intl.NumberFormat(activeLocale, { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value);
+}
+
+function renderPaperTrading() {
+  const selectedSymbol = paperAssetSelect.value || assets[0].symbol;
+  const selectedPrice = paperPriceFor(selectedSymbol);
+  setLocalizedText(
+    paperPriceElement,
+    paperFeedback?.message ?? (selectedPrice ? "{symbol} market price: {price}" : "Harga pasar belum tersedia. Periksa koneksi sebelum membuat transaksi demo."),
+    paperFeedback?.replacements ?? (selectedPrice ? { symbol: selectedSymbol, price: formatPaperMoney(selectedPrice) } : {}),
+  );
+  paperCashElement.textContent = formatPaperMoney(paperCash);
+  const portfolioValue = assets.reduce((total, asset) => total + paperHoldings[asset.symbol] * (paperPriceFor(asset.symbol) ?? 0), 0);
+  paperEquityElement.textContent = formatPaperMoney(paperCash + portfolioValue);
+  paperPositionsElement.replaceChildren();
+  const activePositions = assets.filter((asset) => paperHoldings[asset.symbol] > 0);
+  if (!activePositions.length) {
+    const empty = document.createElement("li");
+    empty.textContent = translate("Tidak ada posisi.");
+    paperPositionsElement.append(empty);
+  } else {
+    activePositions.forEach((asset) => {
+      const item = document.createElement("li");
+      item.textContent = `${asset.symbol}: ${paperHoldings[asset.symbol].toFixed(8)} · ${formatPaperMoney(paperHoldings[asset.symbol] * (paperPriceFor(asset.symbol) ?? 0))}`;
+      paperPositionsElement.append(item);
+    });
+  }
+  paperHistoryElement.replaceChildren();
+  if (!paperHistory.length) {
+    const empty = document.createElement("li");
+    empty.textContent = translate("Belum ada transaksi.");
+    paperHistoryElement.append(empty);
+  } else {
+    paperHistory.slice(0, 12).forEach((entry) => {
+      const item = document.createElement("li");
+      item.textContent = entry;
+      paperHistoryElement.append(item);
+    });
+  }
+}
+
+function placePaperTrade(side) {
+  const symbol = paperAssetSelect.value;
+  const quantity = Number(paperQuantity.value);
+  const price = paperPriceFor(symbol);
+  if (!Number.isFinite(quantity) || quantity <= 0) {
+    setLocalizedText(paperPriceElement, "Jumlah harus lebih besar dari nol.");
+    return;
+  }
+  if (!price) {
+    setLocalizedText(paperPriceElement, "Harga pasar belum tersedia. Periksa koneksi sebelum membuat transaksi demo.");
+    return;
+  }
+  const roundedQuantity = Number(quantity.toFixed(8));
+  if (!roundedQuantity) {
+    setLocalizedText(paperPriceElement, "Jumlah harus lebih besar dari nol.");
+    return;
+  }
+  const value = roundedQuantity * price;
+  if (side === "buy" && value > paperCash) {
+    paperFeedback = { message: "Saldo virtual tidak mencukupi.", replacements: {} };
+    setLocalizedText(paperPriceElement, "Saldo virtual tidak mencukupi.");
+    return;
+  }
+  if (side === "sell" && roundedQuantity > paperHoldings[symbol]) {
+    paperFeedback = { message: "Posisi aset tidak mencukupi untuk dijual.", replacements: {} };
+    setLocalizedText(paperPriceElement, "Posisi aset tidak mencukupi untuk dijual.");
+    return;
+  }
+  paperCash = Math.round((paperCash + (side === "sell" ? value : -value)) * 100) / 100;
+  paperHoldings[symbol] = Number((paperHoldings[symbol] + (side === "buy" ? roundedQuantity : -roundedQuantity)).toFixed(8));
+  paperHistory.unshift(`${translate(side === "buy" ? "Beli" : "Jual")} ${roundedQuantity} ${symbol} · ${formatPaperMoney(value)}`);
+  paperFeedback = { message: "Transaksi simulasi berhasil. Tidak ada order sungguhan yang dikirim.", replacements: {} };
+  renderPaperTrading();
+}
+
+document.querySelector("#paper-buy").addEventListener("click", () => placePaperTrade("buy"));
+document.querySelector("#paper-sell").addEventListener("click", () => placePaperTrade("sell"));
+paperAssetSelect.addEventListener("change", () => {
+  paperFeedback = null;
+  renderPaperTrading();
+});
+document.querySelector("#reset-paper-trading").addEventListener("click", () => {
+  paperCash = 10_000;
+  paperHoldings = Object.fromEntries(assets.map((asset) => [asset.symbol, 0]));
+  paperHistory.length = 0;
+  paperFeedback = { message: "Portofolio demo direset ke saldo virtual $10.000.", replacements: {} };
+  renderPaperTrading();
+});
+renderPaperTrading();
+
 async function loadPrices() {
   priceStatus.className = "price-status loading";
   setLocalizedText(priceStatus.lastElementChild, "Memuat harga pasar...");
@@ -546,6 +792,7 @@ async function loadPrices() {
       time: new Intl.DateTimeFormat(activeLocale, { hour: "2-digit", minute: "2-digit" }).format(new Date()),
     });
     updateConversion();
+    renderPaperTrading();
   } catch (error) {
     const cached = localStorage.getItem("quantum-crypto-rates");
     if (cached) {
@@ -564,6 +811,7 @@ async function loadPrices() {
     }
     priceStatus.className = "price-status error";
     updateConversion();
+    renderPaperTrading();
     console.error("Gagal memuat harga crypto:", error);
   }
 }
@@ -593,6 +841,7 @@ notesArea.addEventListener("input", () => {
 });
 
 function updateClock() {
+  document.querySelector("#tray-date").textContent = new Intl.DateTimeFormat(activeLocale, { day: "2-digit", month: "short", year: "numeric" }).format(new Date());
   document.querySelector("#tray-time").textContent = new Intl.DateTimeFormat(activeLocale, { hour: "2-digit", minute: "2-digit" }).format(new Date());
 }
 updateClock();
@@ -703,6 +952,221 @@ browserFrame.addEventListener("load", () => {
   }
 });
 updateBrowserHistoryControls();
+
+const localFilesInput = document.querySelector("#local-files-input");
+const localFileList = document.querySelector("#local-file-list");
+const fileEmptyState = document.querySelector("#file-empty-state");
+const filePreviewName = document.querySelector("#file-preview-name");
+const filePreview = document.querySelector("#file-preview");
+const fileStatus = document.querySelector("#file-status");
+let selectedLocalFiles = [];
+
+document.querySelector("#choose-local-files").addEventListener("click", () => localFilesInput.click());
+
+function formatFileSize(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function renderLocalFiles() {
+  localFileList.replaceChildren();
+  fileEmptyState.hidden = selectedLocalFiles.length > 0;
+  selectedLocalFiles.forEach((file, index) => {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-current", index === 0 ? "true" : "false");
+    const name = document.createElement("span");
+    name.textContent = file.name;
+    const size = document.createElement("span");
+    size.textContent = formatFileSize(file.size);
+    button.append(name, size);
+    button.addEventListener("click", () => previewLocalFile(file, button));
+    item.append(button);
+    localFileList.append(item);
+  });
+  if (selectedLocalFiles.length) previewLocalFile(selectedLocalFiles[0], localFileList.querySelector("button"));
+}
+
+async function previewLocalFile(file, selectedButton) {
+  localFileList.querySelectorAll("button").forEach((button) => button.setAttribute("aria-current", String(button === selectedButton)));
+  filePreviewName.textContent = file.name;
+  const isTextFile = file.type.startsWith("text/")
+    || /\.(txt|md|csv|json|html|css|js|xml|log|yml|yaml)$/i.test(file.name);
+  if (!isTextFile) {
+    filePreview.textContent = translate("Pratinjau hanya untuk file teks.");
+    return;
+  }
+  if (file.size > 1024 * 1024) {
+    filePreview.textContent = translate("Pratinjau teks dibatasi hingga 1 MB.");
+    return;
+  }
+  try {
+    filePreview.textContent = await file.text();
+  } catch (error) {
+    filePreview.textContent = translate("Gagal membaca file: {error}", { error: error.message });
+  }
+}
+
+localFilesInput.addEventListener("change", () => {
+  selectedLocalFiles = [...(localFilesInput.files ?? [])];
+  if (!selectedLocalFiles.length) return;
+  renderLocalFiles();
+  setLocalizedText(fileStatus, "{count} file dipilih.", { count: selectedLocalFiles.length });
+});
+
+const terminalForm = document.querySelector("#terminal-form");
+const terminalInput = document.querySelector("#terminal-input");
+const terminalOutput = document.querySelector("#terminal-output");
+const terminalHistory = [];
+let terminalHistoryIndex = 0;
+
+function appendTerminalLine(text, className = "") {
+  const line = document.createElement("p");
+  if (className) line.className = className;
+  line.textContent = text;
+  terminalOutput.append(line);
+  terminalOutput.scrollTop = terminalOutput.scrollHeight;
+}
+
+terminalForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const command = terminalInput.value.trim();
+  if (!command) return;
+  appendTerminalLine(`guest@q-desktop:~$ ${command}`, "terminal-command");
+  terminalHistory.push(command);
+  terminalHistoryIndex = terminalHistory.length;
+  terminalInput.value = "";
+  const [name, ...args] = command.split(/\s+/);
+  switch (name.toLowerCase()) {
+    case "clear":
+      terminalOutput.replaceChildren();
+      break;
+    case "help":
+      appendTerminalLine(translate("Daftar perintah demo: help, about, status, date, pwd, ls, clear, echo <teks>"));
+      break;
+    case "about":
+      appendTerminalLine(translate("Quantum Desktop adalah simulasi edukasi yang berjalan di browser."));
+      break;
+    case "status":
+      appendTerminalLine(translate("Terminal lokal aman. Perintah yang tersedia tidak menjalankan program perangkat."));
+      break;
+    case "date":
+      appendTerminalLine(translate("Waktu perangkat: {time}", { time: new Intl.DateTimeFormat(activeLocale, { dateStyle: "full", timeStyle: "short" }).format(new Date()) }));
+      break;
+    case "pwd":
+      appendTerminalLine("/q-desktop");
+      break;
+    case "ls":
+      appendTerminalLine("apps/  notes/  README.txt  security-checklist.txt");
+      break;
+    case "echo":
+      appendTerminalLine(args.join(" "));
+      break;
+    default:
+      appendTerminalLine(translate("Perintah tidak dikenal: {command}. Ketik help untuk daftar perintah aman.", { command }));
+  }
+});
+
+terminalInput.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowUp" && terminalHistoryIndex > 0) {
+    event.preventDefault();
+    terminalHistoryIndex -= 1;
+    terminalInput.value = terminalHistory[terminalHistoryIndex];
+  } else if (event.key === "ArrowDown" && terminalHistoryIndex < terminalHistory.length - 1) {
+    event.preventDefault();
+    terminalHistoryIndex += 1;
+    terminalInput.value = terminalHistory[terminalHistoryIndex];
+  } else if (event.key === "ArrowDown" && terminalHistoryIndex === terminalHistory.length - 1) {
+    event.preventDefault();
+    terminalHistoryIndex = terminalHistory.length;
+    terminalInput.value = "";
+  }
+});
+
+const gameSymbols = ["●", "◆", "▲", "✦", "☾", "▣", "⬟", "✚"];
+const gameBoard = document.querySelector("#game-board");
+const gameMovesElement = document.querySelector("#game-moves");
+const gamePairsElement = document.querySelector("#game-pairs");
+const gameStatus = document.querySelector("#game-status");
+let gameDeck = [];
+let gameSelection = [];
+let gameMoves = 0;
+let gamePairs = 0;
+let gameLocked = false;
+let gameMismatchTimer;
+
+function startPairsGame() {
+  clearTimeout(gameMismatchTimer);
+  gameDeck = [...gameSymbols, ...gameSymbols];
+  for (let index = gameDeck.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [gameDeck[index], gameDeck[swapIndex]] = [gameDeck[swapIndex], gameDeck[index]];
+  }
+  gameSelection = [];
+  gameMoves = 0;
+  gamePairs = 0;
+  gameLocked = false;
+  gameMovesElement.textContent = "0";
+  gamePairsElement.textContent = "0/8";
+  setLocalizedText(gameStatus, "Pilih dua kartu untuk mencocokkan simbol.");
+  gameBoard.replaceChildren();
+  gameDeck.forEach((symbol, index) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "game-card";
+    card.textContent = "◈";
+    card.setAttribute("aria-label", `Card ${index + 1}, hidden`);
+    card.dataset.index = String(index);
+    card.addEventListener("click", () => revealGameCard(card));
+    gameBoard.append(card);
+  });
+}
+
+function revealGameCard(card) {
+  const index = Number(card.dataset.index);
+  if (gameLocked || card.disabled || gameSelection.some((selected) => selected.index === index)) return;
+  card.textContent = gameDeck[index];
+  card.classList.add("revealed");
+  card.setAttribute("aria-label", `Card ${index + 1}: ${gameDeck[index]}`);
+  gameSelection.push({ card, index, symbol: gameDeck[index] });
+  if (gameSelection.length < 2) return;
+
+  gameMoves += 1;
+  gameMovesElement.textContent = String(gameMoves);
+  const [first, second] = gameSelection;
+  if (first.symbol === second.symbol) {
+    first.card.classList.add("matched");
+    second.card.classList.add("matched");
+    first.card.disabled = true;
+    second.card.disabled = true;
+    gamePairs += 1;
+    gamePairsElement.textContent = `${gamePairs}/8`;
+    gameSelection = [];
+    if (gamePairs === gameSymbols.length) {
+      setLocalizedText(gameStatus, "Selesai! Semua pasangan ditemukan dalam {moves} langkah.", { moves: gameMoves });
+    } else {
+      setLocalizedText(gameStatus, "Pasangan cocok!");
+    }
+    return;
+  }
+
+  gameLocked = true;
+  setLocalizedText(gameStatus, "Belum cocok. Coba lagi.");
+  gameMismatchTimer = setTimeout(() => {
+    for (const selected of gameSelection) {
+      selected.card.textContent = "◈";
+      selected.card.classList.remove("revealed");
+      selected.card.setAttribute("aria-label", `Card ${selected.index + 1}, hidden`);
+    }
+    gameSelection = [];
+    gameLocked = false;
+  }, 700);
+}
+
+document.querySelector("#restart-game").addEventListener("click", startPairsGame);
+startPairsGame();
 
 const encoder = new TextEncoder();
 const signatureResult = document.querySelector("#signature-result");

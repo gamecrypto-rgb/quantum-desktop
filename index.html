@@ -9,10 +9,16 @@
       content="Quantum desktop dengan simulator kuantum dan pusat kesiapan keamanan pascakuantum edukatif."
     />
     <title>Quantum Desktop</title>
-    <link rel="stylesheet" href="style.css?v=layout-modes" />
+    <link rel="stylesheet" href="style.css?v=desktop-apps-2" />
   </head>
   <body>
     <main class="desktop" id="desktop">
+      <div class="wallpaper-art" aria-hidden="true">
+        <span class="wallpaper-sun"></span>
+        <span class="wallpaper-ridge ridge-far"></span>
+        <span class="wallpaper-ridge ridge-near"></span>
+        <span class="wallpaper-foreground"></span>
+      </div>
       <div class="desktop-glow"></div>
       <div class="desktop-icons" aria-label="Aplikasi desktop">
         <button class="desktop-icon" data-open="quantum">
@@ -28,8 +34,24 @@
           <span>Quantum Security Center</span>
         </button>
         <button class="desktop-icon" data-open="browser">
-          <span class="icon-art browser-icon" aria-hidden="true">◎</span>
-          <span>Quantum Browser</span>
+          <span class="icon-art chrome-icon" aria-hidden="true"><i></i></span>
+          <span>Chrome</span>
+        </button>
+        <button class="desktop-icon" data-open="files">
+          <span class="icon-art files-icon" aria-hidden="true">▰</span>
+          <span>File Explorer</span>
+        </button>
+        <button class="desktop-icon" data-open="terminal">
+          <span class="icon-art terminal-icon" aria-hidden="true">›_</span>
+          <span>Terminal</span>
+        </button>
+        <button class="desktop-icon" data-open="game">
+          <span class="icon-art game-icon" aria-hidden="true">✣</span>
+          <span>Games</span>
+        </button>
+        <button class="desktop-icon" data-open="trading">
+          <span class="icon-art trading-icon" aria-hidden="true">↗</span>
+          <span>Paper Trading</span>
         </button>
         <button class="desktop-icon" data-open="notes">
           <span class="icon-art notes-icon" aria-hidden="true">▤</span>
@@ -44,7 +66,7 @@
         <fieldset class="layout-picker">
           <legend data-locale-source="Tampilan">Tampilan</legend>
           <button type="button" data-layout-mode="auto" aria-pressed="true" aria-label="Auto">Auto</button>
-          <button type="button" data-layout-mode="pc" aria-pressed="false" aria-label="PC">PC</button>
+          <button type="button" data-layout-mode="desktop" aria-pressed="false" aria-label="Desktop">Desktop</button>
           <button type="button" data-layout-mode="mobile" aria-pressed="false" aria-label="Mobile">Mobile</button>
         </fieldset>
         <label class="language-picker" aria-label="Pilih bahasa">
@@ -76,6 +98,7 @@
             <div><span>PROCESSING</span><strong>LOCAL SIM</strong></div>
           </div>
         </div>
+        <p class="desktop-input-hint">Mouse/touch: drag windows · Ctrl+Alt+1–9: launch apps · Alt+F4: close window · focus title bar + arrow keys: move</p>
         <div class="console-watermark">QUANTUM<br />SYSTEM</div>
       </section>
 
@@ -247,10 +270,10 @@
         </div>
       </section>
 
-      <section class="window browser-window" id="window-browser" data-app="browser" aria-label="Quantum Browser" hidden>
+      <section class="window browser-window" id="window-browser" data-app="browser" aria-label="Chrome" hidden>
         <header class="window-titlebar">
-          <span class="title-app-icon browser-icon">◎</span>
-          <span class="window-title">Quantum Browser</span>
+          <span class="title-app-icon chrome-icon"><i></i></span>
+          <span class="window-title">Chrome</span>
           <div class="window-controls">
             <button class="window-control minimize" aria-label="Minimalkan">−</button>
             <button class="window-control maximize" aria-label="Perbesar">□</button>
@@ -271,9 +294,9 @@
         <div class="window-content browser-content">
           <div class="browser-start" id="browser-start-page">
             <div class="browser-emblem">◎</div>
-            <p class="eyebrow">QUANTUM BROWSER</p>
+            <p class="eyebrow">CHROME-STYLE WEB BROWSER</p>
             <h1>Jelajahi internet.</h1>
-            <p>Masukkan alamat situs atau kata pencarian untuk membukanya langsung di jendela ini.</p>
+            <p>Masukkan alamat situs atau pencarian. Situs yang memblokir tampilan tertanam bisa dibuka di browser perangkat.</p>
             <div class="browser-shortcuts">
               <button data-url="https://www.google.com">Google <span>↗</span></button>
               <button data-url="https://wikipedia.org">Wikipedia <span>↗</span></button>
@@ -283,6 +306,121 @@
           </div>
           <p class="browser-status" id="browser-message" role="status" hidden></p>
           <iframe id="browser-frame" title="Situs web eksternal" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" hidden></iframe>
+        </div>
+      </section>
+
+      <section class="window file-window" id="window-files" data-app="files" aria-label="File Explorer" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon files-icon">▰</span>
+          <span class="window-title">File Explorer</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="file-toolbar">
+          <span class="file-location">⌂ &nbsp; This PC &nbsp;›&nbsp; Local files</span>
+          <button class="primary-button" id="choose-local-files">Pilih file dari perangkat</button>
+          <input id="local-files-input" type="file" multiple hidden />
+        </div>
+        <div class="window-content file-content">
+          <p class="eyebrow">FILE EXPLORER · BROWSER-SAFE</p>
+          <h1>File perangkat</h1>
+          <p class="file-help">Pilih file secara manual untuk melihat daftar. File tidak diunggah; pratinjau teks dibuka sebagai teks biasa.</p>
+          <div class="file-layout">
+            <div class="file-list-panel">
+              <div class="file-list-heading"><span>Nama</span><span>Ukuran</span></div>
+              <ul id="local-file-list" class="local-file-list" aria-label="File yang dipilih"></ul>
+              <p id="file-empty-state" class="file-empty-state">Belum ada file dipilih.</p>
+            </div>
+            <section class="file-preview-panel" aria-label="Pratinjau file">
+              <strong id="file-preview-name">Pratinjau</strong>
+              <pre id="file-preview">Pilih file teks untuk melihat pratinjau aman.</pre>
+            </section>
+          </div>
+          <p id="file-status" class="file-status" role="status">Aplikasi web hanya dapat membuka file yang kamu pilih.</p>
+        </div>
+      </section>
+
+      <section class="window terminal-window" id="window-terminal" data-app="terminal" aria-label="Terminal simulasi" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon terminal-icon">›_</span>
+          <span class="window-title">Terminal</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="terminal-content">
+          <div class="terminal-topline"><span>Q//OS SIMULATION SHELL</span><span>LOCAL · SAFE MODE</span></div>
+          <div id="terminal-output" class="terminal-output" role="log" aria-live="polite">
+            <p>Quantum Desktop virtual terminal. Type <code>help</code> to see available demo commands.</p>
+          </div>
+          <form id="terminal-form" class="terminal-prompt">
+            <label for="terminal-input"><span>guest@q-desktop</span>:<span>~</span>$</label>
+            <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-label="Perintah terminal simulasi" />
+          </form>
+          <p class="terminal-disclaimer">Terminal simulasi hanya menjalankan perintah demo lokal. Tidak mengakses shell, file, atau sistem operasi perangkat.</p>
+        </div>
+      </section>
+
+      <section class="window game-window" id="window-game" data-app="game" aria-label="Games" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon game-icon">✣</span>
+          <span class="window-title">Qubit Pairs</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content game-content">
+          <div class="game-heading">
+            <div><p class="eyebrow">MINI GAME · LOCAL</p><h1>Qubit Pairs</h1><p>Temukan semua pasangan simbol. Mainkan dengan mouse, sentuhan, atau keyboard.</p></div>
+            <button class="secondary-button" id="restart-game">Main lagi</button>
+          </div>
+          <div class="game-score"><span>Langkah <strong id="game-moves">0</strong></span><span>Pasangan <strong id="game-pairs">0/8</strong></span></div>
+          <div id="game-board" class="game-board" aria-label="Papan permainan Qubit Pairs"></div>
+          <p id="game-status" class="game-status" role="status" aria-live="polite">Pilih dua kartu untuk mencocokkan simbol.</p>
+        </div>
+      </section>
+
+      <section class="window trading-window" id="window-trading" data-app="trading" aria-label="Simulasi paper trading" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon trading-icon">↗</span>
+          <span class="window-title">Paper Trading</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content trading-content">
+          <div class="game-heading">
+            <div><p class="eyebrow">MARKET PRACTICE · SIMULATION</p><h1>Paper Trading</h1><p>Latihan beli/jual memakai saldo virtual dan kurs pasar publik.</p></div>
+            <button class="secondary-button" id="reset-paper-trading">Reset demo</button>
+          </div>
+          <div class="paper-warning"><strong>SIMULASI SAJA</strong> Tidak ada akun exchange, wallet, order, atau dana nyata.</div>
+          <div class="paper-metrics">
+            <div><span>Saldo virtual</span><strong id="paper-cash">$10,000.00</strong></div>
+            <div><span>Nilai portofolio</span><strong id="paper-equity">$10,000.00</strong></div>
+          </div>
+          <div class="paper-order">
+            <label for="paper-asset">Aset</label>
+            <select id="paper-asset"></select>
+            <label for="paper-quantity">Jumlah</label>
+            <input id="paper-quantity" type="number" min="0.000001" step="any" value="0.01" inputmode="decimal" />
+            <button class="primary-button" id="paper-buy">Beli demo</button>
+            <button class="secondary-button" id="paper-sell">Jual demo</button>
+          </div>
+          <p id="paper-price" class="paper-price" role="status">Memuat harga pasar...</p>
+          <div class="paper-lower">
+            <section><h2>Posisi</h2><ul id="paper-positions" class="paper-list"></ul></section>
+            <section><h2>Riwayat simulasi</h2><ul id="paper-history" class="paper-list"></ul></section>
+          </div>
+          <p class="trading-disclaimer">Harga dapat tertunda atau tidak tersedia. Saldo dan transaksi hanya hidup di halaman ini; ini bukan saran investasi.</p>
         </div>
       </section>
 
@@ -336,7 +474,11 @@
           <button data-open="crypto"><span class="start-icon crypto-icon">₿</span><span><strong>Kalkulator Crypto</strong><small>Konversi aset digital</small></span></button>
           <button data-open="notes"><span class="start-icon notes-icon">▤</span><span><strong>Catatan</strong><small>Simpan idemu</small></span></button>
           <button data-open="specs"><span class="start-icon specs-icon">▧</span><span><strong>Spesifikasi QPU</strong><small>Konfigurasi simulator</small></span></button>
-          <button data-open="browser"><span class="start-icon browser-icon">◎</span><span><strong>Quantum Browser</strong><small>Jelajahi situs web</small></span></button>
+          <button data-open="browser"><span class="start-icon chrome-icon"><i></i></span><span><strong>Chrome</strong><small>Web di jendela simulasi</small></span></button>
+          <button data-open="files"><span class="start-icon files-icon">▰</span><span><strong>File Explorer</strong><small>File yang dipilih dari perangkat</small></span></button>
+          <button data-open="terminal"><span class="start-icon terminal-icon">›_</span><span><strong>Terminal</strong><small>Perintah demo aman</small></span></button>
+          <button data-open="game"><span class="start-icon game-icon">✣</span><span><strong>Games</strong><small>Qubit Pairs</small></span></button>
+          <button data-open="trading"><span class="start-icon trading-icon">↗</span><span><strong>Paper Trading</strong><small>Trading virtual</small></span></button>
           <button data-open="security"><span class="start-icon security-icon">⌑</span><span><strong>Quantum Security Center</strong><small>Kesiapan pascakuantum edukatif</small></span></button>
         </div>
         <div class="start-footer"><span>QUANTUM OS</span><span>v1.0</span></div>
@@ -347,11 +489,12 @@
         <div class="taskbar-apps" id="taskbar-apps"></div>
         <div class="system-tray">
           <span class="tray-status" title="Sistem online">◉</span>
+          <span class="tray-date" id="tray-date"></span>
           <span class="tray-time" id="tray-time"></span>
           <button class="show-desktop" id="show-desktop" aria-label="Tampilkan desktop"></button>
         </div>
       </footer>
     </main>
-    <script src="app.js?v=layout-modes-2"></script>
+    <script src="app.js?v=desktop-apps-2"></script>
   </body>
 </html>

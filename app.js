@@ -83,6 +83,8 @@ const localeRows = [
   ["Unduh catatan", "Download note", "下载笔记", "메모 다운로드", "メモをダウンロード"],
   ["Catatan berhasil diunduh sebagai Word.", "Note downloaded as Word.", "笔记已下载为 Word 文件。", "메모를 Word로 다운로드했습니다.", "メモをWordとしてダウンロードしました。"],
   ["Catatan berhasil diunduh sebagai PDF.", "Note downloaded as PDF.", "笔记已下载为 PDF 文件。", "메모를 PDF로 다운로드했습니다.", "メモをPDFとしてダウンロードしました。"],
+  ["Penyimpanan catatan gagal: {error}", "Could not save note: {error}", "无法保存笔记：{error}", "메모를 저장하지 못했습니다: {error}", "メモを保存できませんでした: {error}"],
+  ["Unduhan gagal: {error}", "Download failed: {error}", "下载失败：{error}", "다운로드 실패: {error}", "ダウンロードに失敗しました: {error}"],
   ["Spesifikasi QPU", "QPU Specifications", "量子处理器规格", "QPU 사양", "QPU仕様"],
   ["SIMULATION ONLINE", "SIMULATION ONLINE", "模拟运行中", "시뮬레이션 온라인", "シミュレーション稼働中"],
   ["QUANTUM COMPUTING INTERFACE", "QUANTUM COMPUTING INTERFACE", "量子计算界面", "양자 컴퓨팅 인터페이스", "量子コンピューティング・インターフェース"],
@@ -334,7 +336,7 @@ const localeRows = [
   ["Menyimpan...", "Saving...", "正在保存...", "저장 중...", "保存中..."],
   ["Tersimpan di perangkat ini", "Saved on this device", "已保存在此设备", "이 기기에 저장됨", "このデバイスに保存しました"],
   ["Memuat {hostname}. Jika halaman tidak muncul, situs mungkin melarang tampilan tertanam—gunakan “Buka di tab baru”.", "Loading {hostname}. If the page does not appear, the site may block embedding—use “Open in new tab”.", "正在加载 {hostname}。若页面未显示，网站可能禁止嵌入，请使用“在新标签页中打开”。", "{hostname} 로딩 중. 페이지가 표시되지 않으면 사이트가 삽입을 차단할 수 있습니다. '새 탭에서 열기'를 사용하세요.", "{hostname} を読み込み中。表示されない場合、サイトが埋め込みを禁止している可能性があります。「新しいタブで開く」を使用してください。"],
-  ["Halaman dimuat. Jika area ini kosong, situs menolak tampilan tertanam; coba buka di tab baru.", "Page loaded. If this area is blank, the site blocks embedding; try opening it in a new tab.", "页面已加载。如果此区域为空白，网站可能拒绝嵌入，请尝试在新标签页中打开。", "페이지가 로드되었습니다. 이 영역이 비어 있으면 사이트가 삽입을 차단한 것입니다. 새 탭에서 열어 보세요.", "ページを読み込みました。この領域が空白の場合、サイトが埋め込みを拒否しています。新しいタブで開いてください。"],
+  ["Situs mungkin menolak tampilan di dalam aplikasi. Jika area kosong, pilih “Buka di tab baru”.", "This site may block viewing inside the app. If the area is blank, choose “Open in new tab”.", "此网站可能禁止在应用内显示。如果区域为空白，请选择“在新标签页中打开”。", "사이트가 앱 내 표시를 차단할 수 있습니다. 영역이 비어 있으면 '새 탭에서 열기'를 선택하세요.", "サイトがアプリ内での表示を拒否している可能性があります。空白の場合は「新しいタブで開く」を選択してください。"],
   ["Memasukkan alamat situs atau kata pencarian terlebih dahulu.", "Enter a website address or search term first.", "请先输入网址或搜索词。", "웹 주소나 검색어를 먼저 입력하세요.", "ウェブアドレスまたは検索語を入力してください。"],
   ["Alamat tidak valid. Gunakan alamat web atau kata pencarian.", "Invalid address. Enter a web address or search term.", "地址无效。请输入网址或搜索词。", "잘못된 주소입니다. 웹 주소나 검색어를 입력하세요.", "アドレスが無効です。ウェブアドレスまたは検索語を入力してください。"],
   ["Demi keamanan, hanya alamat web HTTP dan HTTPS yang dapat dibuka.", "For security, only HTTP and HTTPS web addresses can be opened.", "出于安全考虑，仅支持打开 HTTP 和 HTTPS 地址。", "보안을 위해 HTTP 및 HTTPS 웹 주소만 열 수 있습니다.", "安全のため、HTTPおよびHTTPSのウェブアドレスのみ開けます。"],
@@ -964,8 +966,7 @@ notesArea.addEventListener("input", () => {
   setLocalizedText(document.querySelector("#save-status"), "Menyimpan...");
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    localStorage.setItem("quantum-desktop-notes", notesArea.value);
-    setLocalizedText(document.querySelector("#save-status"), "Tersimpan di perangkat ini");
+    saveNote();
   }, 350);
 });
 
@@ -980,14 +981,25 @@ function downloadBlob(filename, blob) {
   link.href = url;
   link.download = filename;
   document.body.append(link);
+  if (!("download" in link)) {
+    link.target = "_blank";
+    link.rel = "noopener";
+  }
   link.click();
   link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 function saveNote() {
-  localStorage.setItem("quantum-desktop-notes", notesArea.value);
-  setLocalizedText(document.querySelector("#save-status"), "Tersimpan di perangkat ini");
+  try {
+    localStorage.setItem("quantum-desktop-notes", notesArea.value);
+    setLocalizedText(document.querySelector("#save-status"), "Tersimpan di perangkat ini");
+  } catch (error) {
+    console.error("Unable to save note locally:", error);
+    setLocalizedText(document.querySelector("#save-status"), "Penyimpanan catatan gagal: {error}", {
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
 }
 
 function crc32(bytes) {
@@ -1191,18 +1203,32 @@ function createPdf(text) {
 
 document.querySelector("#download-note-docx").addEventListener("click", () => {
   saveNote();
-  const docx = createDocx(notesArea.value);
-  downloadBlob(getNoteFilename("docx"), new Blob([docx], {
-    type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  }));
-  setLocalizedText(document.querySelector("#save-status"), "Catatan berhasil diunduh sebagai Word.");
+  try {
+    const docx = createDocx(notesArea.value);
+    downloadBlob(getNoteFilename("docx"), new Blob([docx], {
+      type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    }));
+    setLocalizedText(document.querySelector("#save-status"), "Catatan berhasil diunduh sebagai Word.");
+  } catch (error) {
+    console.error("Unable to create Word note download:", error);
+    setLocalizedText(document.querySelector("#save-status"), "Unduhan gagal: {error}", {
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
 });
 
 document.querySelector("#download-note-pdf").addEventListener("click", () => {
   saveNote();
-  const pdf = createPdf(notesArea.value);
-  downloadBlob(getNoteFilename("pdf"), new Blob([pdf], { type: "application/pdf" }));
-  setLocalizedText(document.querySelector("#save-status"), "Catatan berhasil diunduh sebagai PDF.");
+  try {
+    const pdf = createPdf(notesArea.value);
+    downloadBlob(getNoteFilename("pdf"), new Blob([pdf], { type: "application/pdf" }));
+    setLocalizedText(document.querySelector("#save-status"), "Catatan berhasil diunduh sebagai PDF.");
+  } catch (error) {
+    console.error("Unable to create PDF note download:", error);
+    setLocalizedText(document.querySelector("#save-status"), "Unduhan gagal: {error}", {
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
 });
 
 function updateClock() {
@@ -1210,7 +1236,7 @@ function updateClock() {
   document.querySelector("#tray-time").textContent = new Intl.DateTimeFormat(activeLocale, { hour: "2-digit", minute: "2-digit" }).format(new Date());
 }
 updateClock();
-setInterval(updateClock, 30_000);
+setInterval(updateClock, 1_000);
 
 const browserForm = document.querySelector("#browser-form");
 const browserAddress = document.querySelector("#browser-address-input");
@@ -1313,7 +1339,7 @@ document.querySelector("#browser-home").addEventListener("click", () => {
 
 browserFrame.addEventListener("load", () => {
   if (!browserFrame.hidden) {
-    setLocalizedText(browserMessage, "Halaman dimuat. Jika area ini kosong, situs menolak tampilan tertanam; coba buka di tab baru.");
+    setLocalizedText(browserMessage, "Situs mungkin menolak tampilan di dalam aplikasi. Jika area kosong, pilih “Buka di tab baru”.");
   }
 });
 updateBrowserHistoryControls();

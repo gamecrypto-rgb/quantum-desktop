@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071a27" />
+    <meta
+      name="description"
+      content="Jelajahi desktop Quantum interaktif dengan kalkulator crypto dan aplikasi lainnya."
+    />
+    <title>Quantum Desktop</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="desktop" id="desktop">
+      <div class="desktop-glow"></div>
+      <div class="desktop-icons" aria-label="Aplikasi desktop">
+        <button class="desktop-icon" data-open="quantum">
+          <span class="icon-art quantum-icon" aria-hidden="true">✦</span>
+          <span>Quantum Lab</span>
+        </button>
+        <button class="desktop-icon" data-open="crypto">
+          <span class="icon-art crypto-icon" aria-hidden="true">₿</span>
+          <span>Kalkulator Crypto</span>
+        </button>
+        <button class="desktop-icon" data-open="notes">
+          <span class="icon-art notes-icon" aria-hidden="true">▤</span>
+          <span>Catatan</span>
+        </button>
+        <button class="desktop-icon" data-open="about">
+          <span class="icon-art about-icon" aria-hidden="true">◉</span>
+          <span>Tentang</span>
+        </button>
+      </div>
+
+      <aside class="desktop-widget">
+        <div class="widget-orbit" aria-hidden="true"><span></span></div>
+        <p class="widget-kicker">QUANTUM SYSTEM</p>
+        <p class="widget-title">Masa depan<br />ada di sini.</p>
+        <div class="widget-divider"></div>
+        <div class="widget-row"><span>Status sistem</span><strong><i></i> Online</strong></div>
+        <div class="widget-row"><span>Mode</span><strong>Interaktif</strong></div>
+      </aside>
+
+      <section class="window" id="window-quantum" data-app="quantum" aria-label="Quantum Lab" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon quantum-icon">✦</span>
+          <span class="window-title">Quantum Lab</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content lab-content">
+          <div class="lab-heading">
+            <div>
+              <p class="eyebrow">QUANTUM COMPUTER</p>
+              <h1>Simulasi Qubit</h1>
+              <p>Eksplorasi sederhana cara kerja komputer kuantum.</p>
+            </div>
+            <div class="qubit-badge"><span class="pulse-dot"></span> SIMULATOR AKTIF</div>
+          </div>
+          <div class="qubit-card">
+            <div class="qubit-ring"><div class="qubit-core">|<span id="qubit-state">0⟩</span></div></div>
+            <div class="qubit-info">
+              <span class="eyebrow">STATUS QUBIT</span>
+              <strong id="qubit-label">Keadaan |0⟩</strong>
+              <p id="qubit-description">Qubit berada pada keadaan dasar.</p>
+            </div>
+          </div>
+          <div class="lab-actions">
+            <button class="primary-button" id="hadamard-button">✦ Terapkan gerbang Hadamard</button>
+            <button class="secondary-button" id="measure-button">Ukur qubit</button>
+            <button class="text-button" id="reset-qubit">Reset</button>
+          </div>
+          <p class="lab-footnote">Simulasi edukasi — bukan komputasi kuantum sungguhan.</p>
+        </div>
+      </section>
+
+      <section class="window crypto-window" id="window-crypto" data-app="crypto" aria-label="Kalkulator Crypto" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon crypto-icon">₿</span>
+          <span class="window-title">Kalkulator Crypto</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content crypto-content">
+          <div class="crypto-heading">
+            <div>
+              <p class="eyebrow">KONVERTER ASET DIGITAL</p>
+              <h1>Crypto Calculator</h1>
+              <p>Konversi crypto dengan kurs pasar terbaru.</p>
+            </div>
+            <button class="refresh-button" id="refresh-prices" title="Perbarui harga">↻</button>
+          </div>
+          <div class="price-status" id="price-status"><span class="status-dot"></span><span>Memuat harga pasar...</span></div>
+          <div class="converter-card">
+            <label class="field-label" for="amount">DARI</label>
+            <div class="conversion-row">
+              <input id="amount" type="number" min="0" step="any" value="1" inputmode="decimal" aria-label="Jumlah yang akan dikonversi" />
+              <select id="from-currency" aria-label="Mata uang asal"></select>
+            </div>
+            <button class="swap-button" id="swap-currencies" aria-label="Tukar mata uang">⇅</button>
+            <label class="field-label" for="to-currency">KE</label>
+            <div class="conversion-row result-row">
+              <output id="conversion-result">—</output>
+              <select id="to-currency" aria-label="Mata uang tujuan"></select>
+            </div>
+          </div>
+          <div class="market-summary">
+            <span class="market-icon">◈</span>
+            <div><strong id="market-rate">Kurs belum tersedia</strong><small id="market-updated">Harga diperbarui dari CoinGecko</small></div>
+          </div>
+          <p class="crypto-disclaimer">Harga hanya untuk informasi, dapat berubah sewaktu-waktu. Bukan saran investasi.</p>
+        </div>
+      </section>
+
+      <section class="window notes-window" id="window-notes" data-app="notes" aria-label="Catatan" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon notes-icon">▤</span>
+          <span class="window-title">Catatan</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content notes-content">
+          <p class="eyebrow">RUANG KERJAMU</p>
+          <h1>Catatan</h1>
+          <p class="notes-hint">Catatan tersimpan otomatis di perangkat ini.</p>
+          <textarea id="notes-area" placeholder="Tulis ide atau catatanmu di sini..." aria-label="Isi catatan"></textarea>
+          <p class="save-status" id="save-status">Siap menulis</p>
+        </div>
+      </section>
+
+      <section class="window about-window" id="window-about" data-app="about" aria-label="Tentang Quantum Desktop" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon about-icon">◉</span>
+          <span class="window-title">Tentang Quantum Desktop</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content about-content">
+          <div class="about-emblem">✦</div>
+          <p class="eyebrow">WELCOME TO THE FUTURE</p>
+          <h1>Quantum Desktop</h1>
+          <p>Desktop interaktif bertema komputer kuantum. Klik ikon di desktop atau menu Start untuk membuka aplikasi.</p>
+          <div class="about-pills"><span>Quantum Lab</span><span>Crypto Calculator</span><span>Catatan</span></div>
+        </div>
+      </section>
+
+      <div class="start-menu" id="start-menu" hidden>
+        <div class="start-user"><div class="user-avatar">Q</div><div><strong>Quantum User</strong><small>Selamat datang kembali</small></div></div>
+        <div class="start-apps">
+          <button data-open="quantum"><span class="start-icon quantum-icon">✦</span><span><strong>Quantum Lab</strong><small>Simulator qubit</small></span></button>
+          <button data-open="crypto"><span class="start-icon crypto-icon">₿</span><span><strong>Kalkulator Crypto</strong><small>Konversi aset digital</small></span></button>
+          <button data-open="notes"><span class="start-icon notes-icon">▤</span><span><strong>Catatan</strong><small>Simpan idemu</small></span></button>
+          <button data-open="about"><span class="start-icon about-icon">◉</span><span><strong>Tentang</strong><small>Quantum Desktop</small></span></button>
+        </div>
+        <div class="start-footer"><span>QUANTUM OS</span><span>v1.0</span></div>
+      </div>
+
+      <footer class="taskbar">
+        <button class="start-button" id="start-button" aria-label="Buka menu Start"><span class="start-orb">✦</span></button>
+        <div class="taskbar-apps" id="taskbar-apps"></div>
+        <div class="system-tray">
+          <span class="tray-status" title="Sistem online">◉</span>
+          <span class="tray-time" id="tray-time"></span>
+          <button class="show-desktop" id="show-desktop" aria-label="Tampilkan desktop"></button>
+        </div>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

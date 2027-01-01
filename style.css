@@ -1,0 +1,192 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", sans-serif;
+  color: #e9f4fa;
+  background: #071a27;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --line: rgba(207, 235, 247, 0.15);
+  --muted: #91a9b7;
+  --cyan: #70e6e1;
+  --blue: #67aafa;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; overflow: hidden; }
+button, input, select, textarea { font: inherit; }
+button { color: inherit; }
+[hidden] { display: none !important; }
+
+.desktop {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 500px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 73% 66%, rgba(39, 133, 153, .24), transparent 33%),
+    radial-gradient(ellipse at 17% 19%, rgba(40, 90, 130, .17), transparent 36%),
+    linear-gradient(145deg, #0a2030 0%, #071b29 44%, #0b2c39 100%);
+}
+.desktop::before, .desktop::after { content: ""; position: absolute; pointer-events: none; }
+.desktop::before {
+  inset: 0 0 44px;
+  opacity: .2;
+  background-image: linear-gradient(rgba(128, 218, 226, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(128, 218, 226, .07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(135deg, #000, transparent 75%);
+}
+.desktop::after {
+  width: 680px; height: 680px; right: 5%; top: 9%; border: 1px solid rgba(95, 203, 215, .12); border-radius: 50%;
+  box-shadow: 0 0 0 42px rgba(95,203,215,.025), 0 0 0 118px rgba(95,203,215,.018), inset 0 0 100px rgba(66,157,179,.08);
+}
+.desktop-glow { position: absolute; width: 38vw; height: 38vw; min-width: 320px; min-height: 320px; right: 13%; top: 20%; border-radius: 50%; background: rgba(40, 143, 160, .07); filter: blur(70px); }
+.desktop-icons { position: absolute; z-index: 1; top: 32px; left: 26px; display: grid; gap: 19px; }
+.desktop-icon { display: flex; width: 88px; min-height: 84px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 10px; background: transparent; font-size: 11px; text-align: center; text-shadow: 0 1px 4px #06121a; cursor: pointer; }
+.desktop-icon:hover, .desktop-icon:focus-visible { border-color: rgba(155,222,239,.25); background: rgba(114,196,221,.13); outline: none; }
+.icon-art, .title-app-icon, .start-icon { display: grid; place-items: center; flex: 0 0 auto; border: 1px solid rgba(218,249,255,.35); box-shadow: inset 0 1px 5px rgba(255,255,255,.18), 0 4px 12px rgba(0,0,0,.2); }
+.icon-art { width: 42px; height: 42px; border-radius: 12px; font-size: 21px; }
+.quantum-icon { background: linear-gradient(145deg,#57dddc,#15728f); color: #edffff; }
+.crypto-icon { background: linear-gradient(145deg,#ffc870,#cc761f); color: #fff8e9; }
+.notes-icon { background: linear-gradient(145deg,#a4c9ff,#4e75c3); color: white; }
+.about-icon { background: linear-gradient(145deg,#c8a5ff,#7954bc); color: white; }
+
+.desktop-widget { position: absolute; z-index: 0; right: 7.5%; top: 17%; width: 260px; padding: 22px 24px; border: 1px solid rgba(160,223,233,.14); border-radius: 19px; background: rgba(8,29,42,.45); box-shadow: 0 18px 45px rgba(0,0,0,.12); backdrop-filter: blur(12px); }
+.widget-orbit { width: 54px; height: 54px; margin-bottom: 19px; display: grid; place-items: center; border: 1px solid rgba(112,230,225,.35); border-radius: 50%; }
+.widget-orbit span { width: 24px; height: 24px; border: 1px solid #70e6e1; border-radius: 50%; box-shadow: 0 0 17px rgba(112,230,225,.55); }
+.widget-kicker, .eyebrow { margin: 0; color: #78cacd; font-size: 9px; font-weight: 700; letter-spacing: .17em; }
+.widget-title { margin: 10px 0 20px; font: 600 24px/1.2 "Space Grotesk", sans-serif; }
+.widget-divider { height: 1px; margin-bottom: 13px; background: var(--line); }
+.widget-row { display: flex; justify-content: space-between; margin-top: 10px; color: var(--muted); font-size: 10px; }
+.widget-row strong { color: #d4e7eb; font-weight: 500; }
+.widget-row i { display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: #64e3b1; box-shadow: 0 0 8px #64e3b1; }
+
+.window { position: absolute; z-index: 4; top: 50%; left: 50%; width: min(720px, calc(100vw - 28px)); max-height: calc(100vh - 86px); transform: translate(-50%,-52%); overflow: hidden; border: 1px solid rgba(195,238,244,.24); border-radius: 13px; background: rgba(10,28,40,.96); box-shadow: 0 30px 90px rgba(0,0,0,.48), 0 0 32px rgba(83,195,207,.08); backdrop-filter: blur(24px); }
+.window.active-window { z-index: 6; }
+.window.maximized { top: 12px; left: 12px; width: calc(100vw - 24px); max-height: calc(100vh - 58px); height: calc(100vh - 58px); transform: none; }
+.window-titlebar { height: 42px; display: flex; align-items: center; gap: 9px; padding: 0 9px 0 12px; border-bottom: 1px solid rgba(206,239,243,.1); background: rgba(221,246,252,.035); cursor: grab; user-select: none; }
+.window-titlebar:active { cursor: grabbing; }
+.title-app-icon { width: 22px; height: 22px; border-radius: 7px; font-size: 12px; }
+.window-title { flex: 1; color: #d8e8ee; font-size: 11px; }
+.window-controls { display: flex; gap: 5px; }
+.window-control { width: 28px; height: 24px; border: 0; border-radius: 5px; background: transparent; color: #b6cbd2; font-size: 15px; cursor: pointer; }
+.window-control:hover { background: rgba(213,239,244,.13); }
+.window-control.close:hover { background: #b94452; color: white; }
+.window-content { max-height: calc(100vh - 130px); overflow: auto; padding: 29px 34px 28px; }
+.window-content h1 { margin: 8px 0 6px; font: 600 25px "Space Grotesk", sans-serif; letter-spacing: -.04em; }
+.window-content p { color: var(--muted); }
+.window-content .eyebrow { color: #7bcbd0; }
+
+.lab-content { min-height: 445px; }
+.lab-heading, .crypto-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; }
+.lab-heading p:not(.eyebrow), .crypto-heading p:not(.eyebrow) { margin: 0; font-size: 11px; }
+.qubit-badge { display: flex; align-items: center; gap: 7px; margin-top: 7px; padding: 8px 10px; border: 1px solid rgba(92,218,184,.21); border-radius: 20px; color: #8bd7c3; font-size: 8px; letter-spacing: .09em; white-space: nowrap; }
+.pulse-dot, .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #62e4bb; box-shadow: 0 0 8px #62e4bb; }
+.qubit-card { display: flex; align-items: center; gap: 30px; margin: 27px 0 21px; padding: 22px 27px; border: 1px solid rgba(146,215,225,.13); border-radius: 14px; background: linear-gradient(120deg,rgba(70,163,174,.11),rgba(90,113,166,.06)); }
+.qubit-ring { width: 142px; height: 142px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid rgba(102,222,224,.36); border-radius: 50%; box-shadow: 0 0 0 11px rgba(89,194,201,.045), 0 0 35px rgba(79,219,222,.09); }
+.qubit-core { width: 77px; height: 77px; display: grid; place-items: center; border: 1px solid rgba(120,238,232,.44); border-radius: 50%; background: radial-gradient(circle at 35% 30%,rgba(126,241,229,.3),rgba(21,85,112,.26)); color: #dffefa; font: 500 29px "Space Grotesk",sans-serif; box-shadow: inset 0 0 22px rgba(91,223,225,.15), 0 0 21px rgba(105,226,221,.2); }
+.qubit-info strong { display: block; margin-top: 10px; font: 600 18px "Space Grotesk", sans-serif; }
+.qubit-info p { margin: 7px 0 0; font-size: 11px; }
+.lab-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.primary-button, .secondary-button { min-height: 38px; padding: 0 14px; border-radius: 8px; font-size: 10px; cursor: pointer; }
+.primary-button { border: 1px solid rgba(130,246,232,.45); background: linear-gradient(120deg,#2c979c,#367fb8); color: white; box-shadow: 0 5px 15px rgba(35,150,160,.18); }
+.primary-button:hover { filter: brightness(1.13); }
+.secondary-button { border: 1px solid var(--line); background: rgba(206,235,241,.07); }
+.secondary-button:hover, .text-button:hover { background: rgba(206,235,241,.13); }
+.text-button { min-height: 34px; padding: 0 11px; border: 0; border-radius: 7px; background: transparent; color: #a7bdc7; font-size: 10px; cursor: pointer; }
+.lab-footnote { margin: 18px 0 0; font-size: 9px; }
+
+.crypto-window { width: min(560px, calc(100vw - 28px)); }
+.crypto-content { padding: 26px 31px 22px; }
+.refresh-button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 9px; background: rgba(223,246,249,.06); color: #93dad9; font-size: 20px; cursor: pointer; }
+.refresh-button:hover { background: rgba(112,230,225,.14); }
+.price-status { display: flex; align-items: center; gap: 8px; margin: 19px 0 10px; color: #9db3be; font-size: 10px; }
+.price-status.error .status-dot { background: #f1b76b; box-shadow: 0 0 8px #f1b76b; }
+.price-status.loading .status-dot { background: #72b8f5; box-shadow: 0 0 8px #72b8f5; animation: blink 1s infinite alternate; }
+@keyframes blink { to { opacity: .3; } }
+.converter-card { position: relative; padding: 16px; border: 1px solid rgba(146,215,225,.14); border-radius: 13px; background: rgba(211,242,245,.035); }
+.field-label { display: block; margin: 0 0 8px; color: #8eaab5; font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+.conversion-row { height: 51px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid rgba(186,226,234,.13); border-radius: 9px; background: rgba(2,14,23,.38); }
+.conversion-row:focus-within { border-color: rgba(112,230,225,.55); }
+.conversion-row input, .conversion-row output { width: 100%; min-width: 0; border: 0; outline: none; background: transparent; color: #effbfd; font: 500 18px "Space Grotesk",sans-serif; }
+.conversion-row input::-webkit-inner-spin-button { appearance: none; }
+.conversion-row select { max-width: 132px; min-width: 96px; padding: 7px 24px 7px 9px; border: 1px solid rgba(191,225,232,.14); border-radius: 7px; outline: none; background: #102a38; color: #d8ebef; font-size: 10px; cursor: pointer; }
+.conversion-row option { background: #102a38; }
+.swap-button { position: relative; z-index: 1; display: grid; width: 30px; height: 30px; margin: -1px 0 -1px 16px; place-items: center; border: 1px solid rgba(129,211,217,.26); border-radius: 8px; background: #112e3b; color: #86d7d5; font-size: 16px; cursor: pointer; }
+.swap-button:hover { transform: rotate(180deg); transition: transform .2s; }
+.result-row { margin-bottom: 1px; }
+.result-row output { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.market-summary { display: flex; align-items: center; gap: 11px; margin: 15px 0 0; padding: 11px 13px; border: 1px solid rgba(143,208,217,.1); border-radius: 9px; background: rgba(135,202,215,.045); }
+.market-icon { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; background: rgba(101,204,199,.12); color: #7fe0d5; font-size: 19px; }
+.market-summary strong, .market-summary small { display: block; }
+.market-summary strong { font-size: 10px; font-weight: 600; }
+.market-summary small { margin-top: 3px; color: var(--muted); font-size: 9px; }
+.crypto-disclaimer { margin: 13px 0 0; font-size: 9px; line-height: 1.5; }
+
+.notes-window { width: min(530px, calc(100vw - 28px)); }
+.notes-content h1 { margin-bottom: 2px; }
+.notes-hint { margin: 0 0 16px; font-size: 11px; }
+.notes-content textarea { width: 100%; height: 210px; resize: vertical; padding: 14px; border: 1px solid rgba(146,215,225,.16); border-radius: 9px; outline: 0; background: rgba(2,14,23,.4); color: #e4f1f5; font-size: 12px; line-height: 1.6; }
+.notes-content textarea:focus { border-color: rgba(112,230,225,.5); }
+.save-status { margin: 8px 0 0; text-align: right; font-size: 9px; }
+.about-window { width: min(480px, calc(100vw - 28px)); }
+.about-content { padding: 35px 36px; text-align: center; }
+.about-emblem { width: 70px; height: 70px; display: grid; place-items: center; margin: 0 auto 18px; border: 1px solid rgba(112,230,225,.4); border-radius: 22px; background: linear-gradient(145deg,rgba(99,220,219,.25),rgba(79,117,199,.15)); color: #a9f5ec; font-size: 34px; box-shadow: 0 0 32px rgba(88,215,210,.14); }
+.about-content h1 { margin: 9px 0; }
+.about-content > p:not(.eyebrow) { max-width: 350px; margin: 0 auto; font-size: 11px; line-height: 1.7; }
+.about-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-top: 19px; }
+.about-pills span { padding: 7px 9px; border: 1px solid var(--line); border-radius: 20px; color: #b4cbd2; font-size: 9px; }
+
+.taskbar { position: absolute; z-index: 10; right: 0; bottom: 0; left: 0; height: 46px; display: flex; align-items: center; padding: 0 7px; border-top: 1px solid rgba(206,237,244,.18); background: rgba(6,21,31,.83); box-shadow: 0 -8px 30px rgba(0,0,0,.12); backdrop-filter: blur(18px); }
+.start-button { width: 43px; height: 40px; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
+.start-orb { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid rgba(198,255,247,.85); border-radius: 50%; background: radial-gradient(circle at 34% 28%,#a4fff0,#28aabe 57%,#15668a); color: white; font-size: 15px; box-shadow: 0 0 13px rgba(69,223,220,.45), inset 0 1px 4px white; }
+.start-button:hover .start-orb { filter: brightness(1.2); }
+.taskbar-apps { display: flex; gap: 4px; height: 100%; align-items: center; }
+.taskbar-app { width: 39px; height: 36px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 7px; background: transparent; cursor: pointer; }
+.taskbar-app:hover, .taskbar-app.selected { border-color: rgba(111,211,218,.26); background: rgba(111,211,218,.13); }
+.taskbar-app .icon-art { width: 25px; height: 25px; border-radius: 8px; font-size: 12px; }
+.system-tray { height: 100%; display: flex; align-items: center; gap: 12px; margin-left: auto; padding-left: 14px; color: #c0d4da; font-size: 10px; }
+.tray-status { color: #78dbc2; font-size: 13px; }
+.tray-time { min-width: 39px; text-align: right; }
+.show-desktop { width: 7px; height: 100%; margin-left: 5px; border: 0; border-left: 1px solid rgba(216,243,248,.2); background: rgba(255,255,255,.025); cursor: pointer; }
+.show-desktop:hover { background: rgba(117,209,218,.2); }
+.start-menu { position: absolute; z-index: 9; bottom: 51px; left: 8px; width: min(350px, calc(100vw - 16px)); overflow: hidden; border: 1px solid rgba(193,232,240,.2); border-radius: 13px; background: rgba(10,29,41,.97); box-shadow: 0 22px 70px rgba(0,0,0,.5); backdrop-filter: blur(25px); }
+.start-user { display: flex; align-items: center; gap: 11px; padding: 17px 18px; border-bottom: 1px solid var(--line); background: rgba(214,243,247,.035); }
+.user-avatar { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(147,227,228,.4); border-radius: 11px; background: linear-gradient(145deg,#55c5c6,#3176a9); font: 600 17px "Space Grotesk",sans-serif; }
+.start-user strong, .start-user small, .start-apps strong, .start-apps small { display: block; }
+.start-user strong { font-size: 11px; }
+.start-user small, .start-apps small { margin-top: 3px; color: var(--muted); font-size: 9px; }
+.start-apps { padding: 8px; }
+.start-apps button { width: 100%; display: flex; align-items: center; gap: 11px; padding: 9px 10px; border: 0; border-radius: 8px; background: transparent; text-align: left; cursor: pointer; }
+.start-apps button:hover { background: rgba(125,215,222,.12); }
+.start-apps strong { font-size: 10px; font-weight: 600; }
+.start-icon { width: 30px; height: 30px; border-radius: 9px; font-size: 14px; }
+.start-footer { display: flex; justify-content: space-between; padding: 10px 15px; border-top: 1px solid var(--line); color: #7d9ba7; font-size: 8px; letter-spacing: .1em; }
+
+@media (max-width: 650px) {
+  .desktop-icons { top: 20px; left: 10px; gap: 10px; }
+  .desktop-icon { width: 75px; font-size: 10px; }
+  .desktop-widget { top: auto; right: 14px; bottom: 76px; width: 205px; padding: 14px 16px; }
+  .widget-orbit { width: 37px; height: 37px; margin-bottom: 12px; }
+  .widget-orbit span { width: 17px; height: 17px; }
+  .widget-title { margin: 7px 0 12px; font-size: 20px; }
+  .widget-row { margin-top: 7px; font-size: 9px; }
+  .window { top: 48%; max-height: calc(100vh - 75px); }
+  .window-content { padding: 22px 19px; }
+  .lab-content { min-height: auto; }
+  .qubit-card { gap: 18px; padding: 17px; }
+  .qubit-ring { width: 105px; height: 105px; }
+  .qubit-core { width: 61px; height: 61px; font-size: 23px; }
+  .qubit-info strong { font-size: 15px; }
+  .qubit-badge { font-size: 7px; padding: 7px; }
+  .crypto-content { padding: 22px 18px; }
+}
+@media (max-width: 390px) {
+  .lab-heading { flex-direction: column; }
+  .qubit-card { gap: 12px; padding: 13px; }
+  .qubit-ring { width: 82px; height: 82px; }
+  .qubit-core { width: 52px; height: 52px; }
+  .conversion-row select { min-width: 82px; max-width: 103px; font-size: 9px; }
+}

@@ -9,7 +9,7 @@
       content="Quantum desktop dengan simulator kuantum dan pusat kesiapan keamanan pascakuantum edukatif."
     />
     <title>Quantum Desktop</title>
-    <link rel="stylesheet" href="style.css?v=android-sim-1" />
+    <link rel="stylesheet" href="style.css?v=android-sim-2" />
   </head>
   <body>
     <main class="desktop" id="desktop">
@@ -24,6 +24,10 @@
         <button class="desktop-icon" data-open="quantum">
           <span class="icon-art quantum-icon" aria-hidden="true">✦</span>
           <span>Quantum Lab</span>
+        </button>
+        <button class="desktop-icon" data-open="android">
+          <span class="icon-art android-icon" aria-hidden="true">◉</span>
+          <span>Android Simulator</span>
         </button>
         <button class="desktop-icon" data-open="crypto">
           <span class="icon-art crypto-icon" aria-hidden="true">₿</span>
@@ -76,10 +80,6 @@
         <button class="desktop-icon" data-open="specs">
           <span class="icon-art specs-icon" aria-hidden="true">▧</span>
           <span>Spesifikasi QPU</span>
-        </button>
-        <button class="desktop-icon" data-open="android">
-          <span class="icon-art android-icon" aria-hidden="true">◉</span>
-          <span>Android Simulator</span>
         </button>
       </div>
       <div class="desktop-controls">
@@ -681,11 +681,11 @@
         <div class="start-user"><div class="user-avatar">Q</div><div><strong>Quantum User</strong><small>Selamat datang kembali</small></div></div>
         <div class="start-apps">
           <button data-open="quantum"><span class="start-icon quantum-icon">✦</span><span><strong>Quantum Lab</strong><small>Simulator qubit</small></span></button>
+          <button data-open="android"><span class="start-icon android-icon">◉</span><span><strong>Android Simulator</strong><small>Simulator ponsel virtual</small></span></button>
           <button data-open="crypto"><span class="start-icon crypto-icon">₿</span><span><strong>Kalkulator Crypto</strong><small>Konversi aset digital</small></span></button>
           <button data-open="notes"><span class="start-icon notes-icon">▤</span><span><strong>Catatan</strong><small>Simpan idemu</small></span></button>
           <button data-open="specs"><span class="start-icon specs-icon">▧</span><span><strong>Spesifikasi QPU</strong><small>Konfigurasi simulator</small></span></button>
           <button data-open="browser"><span class="start-icon chrome-icon"><i></i></span><span><strong>Chrome</strong><small>Web di jendela simulasi</small></span></button>
-          <button data-open="android"><span class="start-icon android-icon">◉</span><span><strong>Android Simulator</strong><small>Simulator ponsel virtual</small></span></button>
           <button data-open="files"><span class="start-icon files-icon">▰</span><span><strong>File Explorer</strong><small>File yang dipilih dari perangkat</small></span></button>
           <button data-open="terminal"><span class="start-icon terminal-icon">›_</span><span><strong>Terminal</strong><small>Perintah demo aman</small></span></button>
           <button data-open="game"><span class="start-icon game-icon">✣</span><span><strong>Games</strong><small>Qubit Pairs</small></span></button>
@@ -710,6 +710,6 @@
         </div>
       </footer>
     </main>
-    <script src="app.js?v=android-sim-1"></script>
+    <script src="app.js?v=android-sim-2"></script>
   </body>
 </html>

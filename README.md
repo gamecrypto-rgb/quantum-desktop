@@ -44,4 +44,4 @@ Server akan mencetak alamat LAN PC host. Buka alamat tersebut di ponsel/PC lain 
 
 ## GitHub Pages
 
-Workflow pada `.github/workflows/pages.yml` menerbitkan situs secara otomatis setiap ada push ke branch `main`. **Settings → Pages → Build and deployment → Source** diatur ke **GitHub Actions**. Situs repository ini tersedia di `https://gamecrypto-rgb.github.io/quantum-desktop/`.
+Workflow pada `.github/workflows/pages.yml` menerbitkan situs secara otomatis setiap ada push ke branch `main`. **Settings → Pages → Build and deployment → Source** diatur ke **GitHub Actions**. Situs repository ini tersedia di `https://quantum-rgb1.github.io/quantum-desktop/`.

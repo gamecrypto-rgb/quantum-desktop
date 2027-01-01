@@ -59,6 +59,7 @@ button { color: inherit; }
 .quantum-icon { background: linear-gradient(145deg,#57dddc,#15728f); color: #edffff; }
 .crypto-icon { background: linear-gradient(145deg,#ffc870,#cc761f); color: #fff8e9; }
 .notes-icon { background: linear-gradient(145deg,#a4c9ff,#4e75c3); color: white; }
+.android-icon { background: linear-gradient(145deg,#b4f27b,#3b985f); color: #102b20; }
 .about-icon { background: linear-gradient(145deg,#c8a5ff,#7954bc); color: white; }
 .files-icon { background: linear-gradient(145deg,#ffe28a,#c69236); color: #fff8df; }
 .terminal-icon { background: linear-gradient(145deg,#263941,#111f27); color: #a7f6d2; font: 600 14px "Space Grotesk",sans-serif; }
@@ -151,6 +152,49 @@ button { color: inherit; }
 @media (max-width: 520px) {
   .notes-footer { align-items: flex-start; flex-direction: column-reverse; }
   .save-status { width: 100%; text-align: left; }
+}
+.android-window { width: min(520px, calc(100vw - 28px)); }
+.android-content { display: flex; align-items: center; flex-direction: column; gap: 10px; padding: 15px 22px 18px; }
+.android-disclaimer, .android-footnote { margin: 0; color: #91a9b7; font-size: 8px; line-height: 1.5; text-align: center; }
+.android-disclaimer { color: #8fe0bc; letter-spacing: .08em; }
+.android-device { width: min(300px, 100%); height: clamp(390px, 58vh, 500px); display: flex; flex-direction: column; overflow: hidden; border: 5px solid #263944; border-radius: 32px; background: #101b27; box-shadow: 0 15px 40px rgba(0,0,0,.36), inset 0 0 0 1px rgba(220,248,255,.12); }
+.android-statusbar { min-height: 29px; display: flex; align-items: center; justify-content: space-between; padding: 0 17px; color: #f1f8f5; font-size: 9px; font-weight: 600; }
+.android-screen { position: relative; flex: 1; overflow: hidden; background: radial-gradient(ellipse at 15% 15%,rgba(139,226,168,.8),transparent 45%), radial-gradient(ellipse at 91% 87%,rgba(85,139,224,.85),transparent 48%), linear-gradient(150deg,#276b70,#244264 65%,#182e50); }
+.android-home { height: 100%; display: flex; flex-direction: column; padding: 24px 18px 12px; color: white; }
+.android-welcome { margin-bottom: auto; text-shadow: 0 1px 6px rgba(0,0,0,.25); }
+.android-welcome p, .android-welcome h2 { margin: 0; }
+.android-welcome .android-date { font-size: 11px; opacity: .85; }
+.android-welcome h2 { margin-top: 6px; font: 500 24px "Space Grotesk",sans-serif; }
+.android-welcome p:last-child { margin-top: 5px; font-size: 9px; opacity: .8; }
+.android-app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 7px; }
+.android-app-icon { min-width: 0; display: flex; align-items: center; flex-direction: column; gap: 5px; padding: 0; border: 0; background: transparent; color: white; font-size: 8px; cursor: pointer; }
+.android-app-icon:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 8px; }
+.android-app-glyph, .android-dock-glyph { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 13px; background: rgba(255,255,255,.88); color: #163342; font-size: 20px; box-shadow: 0 3px 12px rgba(0,0,0,.2); }
+.phone-glyph { color: #148255; }
+.message-glyph { color: #347bd8; }
+.camera-glyph { color: #4c5a6d; }
+.photos-glyph { color: #9a59d3; }
+.settings-glyph { color: #596c7b; }
+.browser-glyph { color: #258c91; }
+.android-dock { display: flex; justify-content: space-evenly; gap: 9px; margin-top: 17px; padding: 9px 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 18px; background: rgba(12,28,43,.35); backdrop-filter: blur(12px); }
+.android-dock-glyph { width: 34px; height: 34px; border-radius: 12px; font-size: 17px; }
+.android-app-view { height: 100%; display: flex; align-items: center; flex-direction: column; justify-content: center; padding: 24px; background: linear-gradient(155deg,#f6fbff,#e3f3ed); color: #183343; text-align: center; }
+.android-large-glyph { width: 66px; height: 66px; margin-bottom: 14px; border-radius: 20px; font-size: 30px; }
+.android-app-view h2 { margin: 0 0 8px; font: 600 20px "Space Grotesk",sans-serif; }
+.android-app-view p { max-width: 220px; margin: 0; color: #526a78; font-size: 10px; line-height: 1.6; }
+.android-navigation { min-height: 31px; display: flex; align-items: center; justify-content: space-around; background: #101b27; }
+.android-navigation button { width: 42px; height: 28px; border: 0; background: transparent; color: #d8e5e9; font-size: 15px; cursor: pointer; }
+.android-navigation button:nth-child(2) { font-size: 11px; }
+.android-navigation button:focus-visible { outline: 1px solid #8fe0bc; border-radius: 6px; }
+@media (max-height: 650px) {
+  .android-device { height: clamp(300px, calc(100vh - 255px), 395px); min-height: 300px; }
+  .android-home { padding: 12px 13px 8px; }
+  .android-welcome h2 { font-size: 20px; }
+  .android-app-grid { gap: 8px 4px; }
+  .android-app-icon { gap: 3px; }
+  .android-app-glyph { width: 33px; height: 33px; }
+  .android-dock { gap: 8px; margin-top: 9px; padding: 6px 8px; }
+  .android-dock-glyph { width: 30px; height: 30px; }
 }
 .about-window { width: min(480px, calc(100vw - 28px)); }
 .about-content { padding: 35px 36px; text-align: center; }

@@ -18,6 +18,7 @@ Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pu
 - **Server Lokal** — jalankan situs dari PC dengan Node.js dan akses dari perangkat lain pada Wi-Fi yang sama; menampilkan RAM dan uptime host. Ini bukan penggabungan RAM antarperangkat atau VPS publik.
 - **Spesifikasi QPU** — menampilkan konfigurasi simulator perangkat lunak; aplikasi ini tidak tersambung ke perangkat keras quantum.
 - **Catatan** — catatan otomatis disimpan di penyimpanan lokal browser dan dapat diunduh sebagai Word (.docx) atau PDF.
+- **Android Simulator** — mockup layar ponsel virtual dengan home screen dan navigasi demo; tidak menjalankan Android atau mengakses ponsel nyata.
 
 Pusat keamanan adalah alat edukasi, bukan layanan perlindungan atau sertifikasi. Standar pascakuantum yang disebutkan hanyalah referensi; transisi nyata memerlukan penilaian profesional, standar terkini, dan pengujian. Demo ECDSA adalah kriptografi klasik, bukan tanda tangan tahan-kuantum. Wallet QCOIN sepenuhnya fiktif dan transfer hanya mengubah angka di halaman. Jangan masukkan seed phrase, private key, kredensial, atau data sensitif.
 

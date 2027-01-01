@@ -78,6 +78,22 @@ const localeRows = [
   ["Quantum Security Center", "Quantum Security Center", "量子安全中心", "양자 보안 센터", "量子セキュリティセンター"],
   ["Quantum Browser", "Quantum Browser", "量子浏览器", "양자 브라우저", "量子ブラウザー"],
   ["Catatan", "Notes", "笔记", "메모", "ノート"],
+  ["Android Simulator", "Android Simulator", "Android 模拟器", "Android 시뮬레이터", "Androidシミュレーター"],
+  ["Simulator ponsel virtual", "Virtual phone simulator", "虚拟手机模拟器", "가상 휴대폰 시뮬레이터", "仮想スマートフォンシミュレーター"],
+  ["SIMULASI ANDROID · TIDAK MENJALANKAN APLIKASI PERANGKAT", "ANDROID SIMULATION · DOES NOT RUN DEVICE APPS", "Android 模拟 · 不运行设备应用", "안드로이드 시뮬레이션 · 기기 앱을 실행하지 않음", "Androidシミュレーション · 実機アプリは動作しません"],
+  ["Selamat datang", "Welcome", "欢迎", "환영합니다", "ようこそ"],
+  ["Telepon", "Phone", "电话", "전화", "電話"],
+  ["Pesan", "Messages", "短信", "메시지", "メッセージ"],
+  ["Kamera", "Camera", "相机", "카메라", "カメラ"],
+  ["Foto", "Photos", "照片", "사진", "写真"],
+  ["Pengaturan", "Settings", "设置", "설정", "設定"],
+  ["Browser", "Browser", "浏览器", "브라우저", "ブラウザー"],
+  ["Aplikasi favorit", "Favorite apps", "收藏应用", "즐겨찾는 앱", "お気に入りアプリ"],
+  ["Aplikasi terbaru", "Recent apps", "最近使用的应用", "최근 앱", "最近のアプリ"],
+  ["Aplikasi terakhir: {name}", "Last opened app: {name}", "上次打开的应用：{name}", "마지막으로 연 앱: {name}", "最後に開いたアプリ: {name}"],
+  ["Belum ada aplikasi yang dibuka.", "No apps have been opened yet.", "尚未打开任何应用。", "아직 연 앱이 없습니다.", "まだアプリを開いていません。"],
+  ["Ini hanya tampilan simulasi. Aplikasi Android sungguhan tidak dijalankan.", "This is only a UI simulation. Real Android apps are not running.", "这只是界面模拟，不会运行真实的 Android 应用。", "이 화면은 UI 시뮬레이션이며 실제 Android 앱을 실행하지 않습니다.", "これはUIのシミュレーションです。実際のAndroidアプリは実行されません。"],
+  ["Antarmuka ponsel virtual untuk demonstrasi. Tidak mengakses atau mengendalikan ponsel Android.", "A virtual phone interface for demonstration. It does not access or control an Android phone.", "用于演示的虚拟手机界面，不会访问或控制 Android 手机。", "데모용 가상 휴대폰 인터페이스입니다. Android 휴대폰에 접근하거나 제어하지 않습니다.", "デモ用の仮想スマートフォン画面です。Android端末にはアクセスも制御もしません。"],
   ["Unduh Word (.docx)", "Download Word (.docx)", "下载 Word (.docx)", "Word (.docx) 다운로드", "Word (.docx)をダウンロード"],
   ["Unduh PDF", "Download PDF", "下载 PDF", "PDF 다운로드", "PDFをダウンロード"],
   ["Unduh catatan", "Download note", "下载笔记", "메모 다운로드", "メモをダウンロード"],
@@ -491,6 +507,7 @@ const appDetails = {
   server: { title: "Server Lokal", icon: "▣", iconClass: "server-icon" },
   notes: { title: "Catatan", icon: "▤", iconClass: "notes-icon" },
   specs: { title: "Spesifikasi QPU", icon: "▧", iconClass: "specs-icon" },
+  android: { title: "Android Simulator", icon: "◉", iconClass: "android-icon" },
 };
 
 const windows = [...document.querySelectorAll(".window")];
@@ -1236,6 +1253,55 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 1_000);
+
+const androidClock = document.querySelector("#android-clock");
+const androidDate = document.querySelector("#android-date");
+const androidHome = document.querySelector("#android-home");
+const androidAppView = document.querySelector("#android-app-view");
+const androidAppTitle = document.querySelector("#android-app-title");
+const androidAppDescription = document.querySelector("#android-app-description");
+const androidAppGlyph = document.querySelector("#android-large-glyph");
+let lastAndroidApp = "";
+
+function updateAndroidClock() {
+  const now = new Date();
+  androidClock.textContent = new Intl.DateTimeFormat(activeLocale, { hour: "2-digit", minute: "2-digit" }).format(now);
+  androidDate.textContent = new Intl.DateTimeFormat(activeLocale, { weekday: "long", month: "long", day: "numeric" }).format(now);
+}
+
+function showAndroidHome() {
+  androidAppView.hidden = true;
+  androidHome.hidden = false;
+}
+
+document.querySelectorAll("[data-android-app]").forEach((button) => {
+  button.addEventListener("click", () => {
+    lastAndroidApp = button.dataset.androidApp;
+    setLocalizedText(androidAppTitle, lastAndroidApp);
+    setLocalizedText(androidAppDescription, "Ini hanya tampilan simulasi. Aplikasi Android sungguhan tidak dijalankan.");
+    androidAppGlyph.className = `${button.querySelector(".android-app-glyph").className} android-large-glyph`;
+    androidAppGlyph.textContent = button.querySelector(".android-app-glyph").textContent;
+    androidHome.hidden = true;
+    androidAppView.hidden = false;
+  });
+});
+
+document.querySelector("#android-back").addEventListener("click", showAndroidHome);
+document.querySelector("#android-home-button").addEventListener("click", showAndroidHome);
+document.querySelector("#android-overview").addEventListener("click", () => {
+  setLocalizedText(androidAppTitle, "Aplikasi terbaru");
+  if (lastAndroidApp) {
+    setLocalizedText(androidAppDescription, "Aplikasi terakhir: {name}", { name: translate(lastAndroidApp) });
+  } else {
+    setLocalizedText(androidAppDescription, "Belum ada aplikasi yang dibuka.");
+  }
+  androidAppGlyph.className = "android-app-glyph android-large-glyph";
+  androidAppGlyph.textContent = "▢";
+  androidHome.hidden = true;
+  androidAppView.hidden = false;
+});
+updateAndroidClock();
+setInterval(updateAndroidClock, 1_000);
 
 const browserForm = document.querySelector("#browser-form");
 const browserAddress = document.querySelector("#browser-address-input");

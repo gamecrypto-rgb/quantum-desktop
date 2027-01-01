@@ -9,7 +9,7 @@
       content="Quantum desktop dengan simulator kuantum dan pusat kesiapan keamanan pascakuantum edukatif."
     />
     <title>Quantum Desktop</title>
-    <link rel="stylesheet" href="style.css?v=iframe-shortcuts-1" />
+    <link rel="stylesheet" href="style.css?v=android-sim-1" />
   </head>
   <body>
     <main class="desktop" id="desktop">
@@ -76,6 +76,10 @@
         <button class="desktop-icon" data-open="specs">
           <span class="icon-art specs-icon" aria-hidden="true">▧</span>
           <span>Spesifikasi QPU</span>
+        </button>
+        <button class="desktop-icon" data-open="android">
+          <span class="icon-art android-icon" aria-hidden="true">◉</span>
+          <span>Android Simulator</span>
         </button>
       </div>
       <div class="desktop-controls">
@@ -464,6 +468,60 @@
         </div>
       </section>
 
+      <section class="window android-window" id="window-android" data-app="android" aria-label="Android Simulator" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon android-icon">◉</span>
+          <span class="window-title">Android Simulator</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content android-content">
+          <p class="android-disclaimer">SIMULASI ANDROID · TIDAK MENJALANKAN APLIKASI PERANGKAT</p>
+          <div class="android-device">
+            <div class="android-statusbar">
+              <span id="android-clock">--:--</span>
+              <span aria-label="Wi-Fi dan baterai">● ◔ ▰</span>
+            </div>
+            <div class="android-screen">
+              <div class="android-home" id="android-home">
+                <div class="android-welcome">
+                  <p class="android-date" id="android-date">Senin</p>
+                  <h2>Selamat datang</h2>
+                  <p>Quantum Phone · Demo</p>
+                </div>
+                <div class="android-app-grid">
+                  <button class="android-app-icon" type="button" data-android-app="Telepon"><span class="android-app-glyph phone-glyph">☎</span><span>Telepon</span></button>
+                  <button class="android-app-icon" type="button" data-android-app="Pesan"><span class="android-app-glyph message-glyph">▱</span><span>Pesan</span></button>
+                  <button class="android-app-icon" type="button" data-android-app="Kamera"><span class="android-app-glyph camera-glyph">◉</span><span>Kamera</span></button>
+                  <button class="android-app-icon" type="button" data-android-app="Foto"><span class="android-app-glyph photos-glyph">▧</span><span>Foto</span></button>
+                  <button class="android-app-icon" type="button" data-android-app="Pengaturan"><span class="android-app-glyph settings-glyph">⚙</span><span>Pengaturan</span></button>
+                  <button class="android-app-icon" type="button" data-android-app="Browser"><span class="android-app-glyph browser-glyph">◎</span><span>Browser</span></button>
+                </div>
+                <div class="android-dock" aria-label="Aplikasi favorit">
+                  <span class="android-dock-glyph phone-glyph">☎</span>
+                  <span class="android-dock-glyph message-glyph">▱</span>
+                  <span class="android-dock-glyph browser-glyph">◎</span>
+                </div>
+              </div>
+              <div class="android-app-view" id="android-app-view" hidden>
+                <span class="android-large-glyph" id="android-large-glyph">◉</span>
+                <h2 id="android-app-title">Demo</h2>
+                <p id="android-app-description">Aplikasi ini hanya tampilan simulasi.</p>
+              </div>
+            </div>
+            <nav class="android-navigation" aria-label="Navigasi Android">
+              <button type="button" id="android-back" aria-label="Kembali">‹</button>
+              <button type="button" id="android-home-button" aria-label="Beranda">●</button>
+              <button type="button" id="android-overview" aria-label="Aplikasi terbaru">▢</button>
+            </nav>
+          </div>
+          <p class="android-footnote">Antarmuka ponsel virtual untuk demonstrasi. Tidak mengakses atau mengendalikan ponsel Android.</p>
+        </div>
+      </section>
+
       <section class="window about-window" id="window-specs" data-app="specs" aria-label="Spesifikasi komputer quantum" hidden>
         <header class="window-titlebar">
           <span class="title-app-icon specs-icon">▧</span>
@@ -627,6 +685,7 @@
           <button data-open="notes"><span class="start-icon notes-icon">▤</span><span><strong>Catatan</strong><small>Simpan idemu</small></span></button>
           <button data-open="specs"><span class="start-icon specs-icon">▧</span><span><strong>Spesifikasi QPU</strong><small>Konfigurasi simulator</small></span></button>
           <button data-open="browser"><span class="start-icon chrome-icon"><i></i></span><span><strong>Chrome</strong><small>Web di jendela simulasi</small></span></button>
+          <button data-open="android"><span class="start-icon android-icon">◉</span><span><strong>Android Simulator</strong><small>Simulator ponsel virtual</small></span></button>
           <button data-open="files"><span class="start-icon files-icon">▰</span><span><strong>File Explorer</strong><small>File yang dipilih dari perangkat</small></span></button>
           <button data-open="terminal"><span class="start-icon terminal-icon">›_</span><span><strong>Terminal</strong><small>Perintah demo aman</small></span></button>
           <button data-open="game"><span class="start-icon game-icon">✣</span><span><strong>Games</strong><small>Qubit Pairs</small></span></button>
@@ -651,6 +710,6 @@
         </div>
       </footer>
     </main>
-    <script src="app.js?v=iframe-shortcuts-1"></script>
+    <script src="app.js?v=android-sim-1"></script>
   </body>
 </html>

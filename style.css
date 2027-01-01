@@ -148,6 +148,9 @@ button { color: inherit; }
 .taskbar-app:hover, .taskbar-app.selected { border-color: rgba(111,211,218,.26); background: rgba(111,211,218,.13); }
 .taskbar-app .icon-art { width: 25px; height: 25px; border-radius: 8px; font-size: 12px; }
 .system-tray { height: 100%; display: flex; align-items: center; gap: 12px; margin-left: auto; padding-left: 14px; color: #c0d4da; font-size: 10px; }
+.language-picker { display: flex; align-items: center; gap: 5px; color: #91d9d3; }
+.language-picker > span { font-size: 13px; }
+.language-picker select { max-width: 115px; padding: 5px 20px 5px 7px; border: 1px solid rgba(155,205,214,.15); border-radius: 6px; background: #102a38; color: #d8ebef; font-size: 9px; }
 .tray-status { color: #78dbc2; font-size: 13px; }
 .tray-time { min-width: 39px; text-align: right; }
 .show-desktop { width: 7px; height: 100%; margin-left: 5px; border: 0; border-left: 1px solid rgba(216,243,248,.2); background: rgba(255,255,255,.025); cursor: pointer; }
@@ -246,11 +249,16 @@ button { color: inherit; }
 .security-notice strong { color: #efd0a0; font-weight: 600; }
 .security-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .security-card { min-width: 0; padding: 15px; border: 1px solid rgba(139,201,210,.14); border-radius: 11px; background: linear-gradient(145deg,rgba(20,46,57,.56),rgba(8,23,33,.52)); }
-.quantum-attack-card { grid-column: 1 / -1; }
-.attack-description { margin: -5px 0 14px; font-size: 9px; line-height: 1.5; }
-.attack-controls { display: flex; flex-wrap: wrap; gap: 8px; }
-.attack-select { min-width: 110px; padding: 0 10px; border: 1px solid rgba(153,196,206,.18); border-radius: 8px; background: #102a38; color: #d8ebef; font-size: 10px; }
-.attack-disclaimer { margin: 9px 0 0; color: #819ba5 !important; font-size: 8px; line-height: 1.5; }
+.security-wide-card { grid-column: 1 / -1; }
+.readiness-groups { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.readiness-group { min-width: 0; margin: 0; padding: 10px; border: 1px solid rgba(139,201,210,.13); border-radius: 8px; background: rgba(3,13,20,.32); }
+.readiness-group legend { padding: 0 4px; color: #b6dadd; font: 500 10px "Space Grotesk",sans-serif; }
+.readiness-group label { display: flex; align-items: flex-start; gap: 7px; margin-top: 9px; color: #a7bbc0; font-size: 8px; line-height: 1.5; cursor: pointer; }
+.readiness-group input { flex: 0 0 auto; margin: 1px 0 0; accent-color: #69d7c6; }
+.readiness-summary { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: #9ab2b8; font-size: 9px; }
+.readiness-summary > span:first-child { min-width: 33px; color: #8ce2bf; font: 600 16px "Space Grotesk",sans-serif; }
+.readiness-summary progress { width: 130px; height: 7px; accent-color: #69d7c6; }
+.readiness-disclaimer { margin: 9px 0 0; color: #819ba5 !important; font-size: 8px; line-height: 1.55; }
 .wallet-demo-warning { margin: -4px 0 13px; padding: 9px 10px; border: 1px solid rgba(238,179,103,.2); border-radius: 7px; background: rgba(189,131,55,.07); color: #b7c1bd; font-size: 8px; line-height: 1.5; }
 .wallet-demo-warning strong { margin-right: 5px; color: #f0c183; letter-spacing: .08em; }
 .wallet-simulation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -343,6 +351,7 @@ button { color: inherit; }
   .console-metrics strong { font-size: 7px; }
   .atom-graphic { display: none; }
   .security-grid { grid-template-columns: 1fr; }
+  .readiness-groups { grid-template-columns: 1fr; }
   .wallet-simulation-grid { grid-template-columns: 1fr; }
   .security-content { max-height: calc(100vh - 98px); padding: 20px 16px; }
   .security-card { padding: 12px; }
@@ -353,4 +362,6 @@ button { color: inherit; }
   .browser-address input { font-size: 9px; }
   .browser-content { min-height: 310px; padding: 18px; }
   .specs-grid { grid-template-columns: 1fr; }
+  .system-tray { gap: 7px; padding-left: 7px; }
+  .language-picker select { max-width: 78px; }
 }

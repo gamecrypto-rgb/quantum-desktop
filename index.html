@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#030a12" />
     <meta
       name="description"
-      content="Quantum computer interface dengan simulator qubit, crypto security lab, kalkulator, dan browser."
+      content="Quantum desktop dengan simulator kuantum dan pusat kesiapan keamanan pascakuantum edukatif."
     />
     <title>Quantum Desktop</title>
     <link rel="stylesheet" href="style.css" />
@@ -25,7 +25,7 @@
         </button>
         <button class="desktop-icon" data-open="security">
           <span class="icon-art security-icon" aria-hidden="true">⌑</span>
-          <span>Crypto Security Lab</span>
+          <span>Quantum Security Center</span>
         </button>
         <button class="desktop-icon" data-open="browser">
           <span class="icon-art browser-icon" aria-hidden="true">◎</span>
@@ -44,10 +44,10 @@
       <section class="desktop-console" aria-label="Status Quantum Computer">
         <div class="console-topline"><span>Q//OS <b>01</b></span><span class="console-live"><i></i> SIMULATION ONLINE</span></div>
         <div class="console-hero">
-          <p class="widget-kicker">QUANTUM COMPUTING INTERFACE</p>
-          <h1>Beyond<br /><span>classical.</span></h1>
-          <p class="console-copy">Eksplorasi komputasi kuantum dalam ruang simulasi interaktif.</p>
-          <button class="console-launch" data-open="quantum">Buka Quantum Lab <span>↗</span></button>
+          <p class="widget-kicker">POST-QUANTUM SECURITY READINESS</p>
+          <h1>Prepare for<br /><span>what's next.</span></h1>
+          <p class="console-copy">Pelajari langkah defensif untuk membantu menyiapkan crypto, layanan keuangan, dan data menghadapi era pascakuantum.</p>
+          <button class="console-launch" data-open="security">Buka Security Center <span>↗</span></button>
         </div>
         <div class="console-bottom">
           <div class="atom-graphic" aria-hidden="true"><span class="atom-orbit orbit-a"></span><span class="atom-orbit orbit-b"></span><span class="atom-orbit orbit-c"></span><i></i></div>
@@ -137,10 +137,10 @@
         </div>
       </section>
 
-      <section class="window security-window" id="window-security" data-app="security" aria-label="Crypto Security Lab" hidden>
+      <section class="window security-window" id="window-security" data-app="security" aria-label="Quantum Security Center" hidden>
         <header class="window-titlebar">
           <span class="title-app-icon security-icon">⌑</span>
-          <span class="window-title">Crypto Security Lab</span>
+          <span class="window-title">Quantum Security Center</span>
           <div class="window-controls">
             <button class="window-control minimize" aria-label="Minimalkan">−</button>
             <button class="window-control maximize" aria-label="Perbesar">□</button>
@@ -150,31 +150,37 @@
         <div class="window-content security-content">
           <div class="crypto-heading">
             <div>
-              <p class="eyebrow">LOCAL CRYPTOGRAPHY DEMO</p>
-              <h1>Crypto Security Lab</h1>
-              <p>Pelajari tanda tangan digital dan enkripsi dalam sandbox lokal.</p>
+              <p class="eyebrow">POST-QUANTUM SECURITY · EDUCATION</p>
+              <h1>Quantum Security Center</h1>
+              <p>Checklist kesiapan defensif untuk aset digital, layanan keuangan, dan data.</p>
             </div>
-            <span class="lab-lock">⌑ &nbsp; OFFLINE LAB</span>
+            <span class="lab-lock">⌑ &nbsp; LOCAL DEMO</span>
           </div>
-          <div class="security-notice"><span>◇</span><p><strong>Simulasi edukasi, bukan alat untuk meretas.</strong> Tidak terhubung ke wallet atau jaringan Bitcoin. Tidak pernah masukkan seed phrase atau private key.</p></div>
+          <div class="security-notice"><span>◇</span><p><strong>Checklist edukatif, bukan perlindungan otomatis.</strong> Tidak memindai sistem, bank, wallet, atau jaringan. Jangan masukkan seed phrase, private key, kredensial, atau data sensitif.</p></div>
           <div class="security-grid">
-            <article class="security-card quantum-attack-card">
-              <div class="security-card-heading"><span class="security-number">01</span><div><h2>Simulasi pemfaktoran kuantum</h2><p>Order-finding · bilangan contoh kecil</p></div></div>
-              <p class="attack-description">Lihat bagaimana periode modular dapat menghasilkan faktor dari modulus RSA mainan. Pilih contoh lalu jalankan simulasi lokal.</p>
-              <label class="field-label" for="toy-modulus">MODULUS CONTOH</label>
-              <div class="attack-controls">
-                <select id="toy-modulus" class="attack-select" aria-label="Pilih modulus contoh">
-                  <option value="15">N = 15</option>
-                  <option value="21">N = 21</option>
-                  <option value="35">N = 35</option>
-                  <option value="77">N = 77</option>
-                </select>
-                <button class="primary-button" id="run-quantum-attack">Jalankan simulasi</button>
+            <article class="security-card security-wide-card readiness-card">
+              <div class="security-card-heading"><span class="security-number">01</span><div><h2>Kesiapan pascakuantum</h2><p>Checklist mandiri · progres tersimpan selama sesi ini</p></div></div>
+              <div class="readiness-groups">
+                <fieldset class="readiness-group">
+                  <legend>Crypto &amp; aset digital</legend>
+                  <label><input class="readiness-check" type="checkbox" />Inventaris algoritma, sertifikat, dan dependensi kriptografi</label>
+                  <label><input class="readiness-check" type="checkbox" />Rencana crypto-agility untuk mengganti algoritma dengan teruji</label>
+                </fieldset>
+                <fieldset class="readiness-group">
+                  <legend>Bank &amp; layanan keuangan</legend>
+                  <label><input class="readiness-check" type="checkbox" />Tinjau tata kelola kunci, HSM, akses, dan pemulihan</label>
+                  <label><input class="readiness-check" type="checkbox" />Koordinasikan roadmap PQC dengan vendor dan tim infrastruktur</label>
+                </fieldset>
+                <fieldset class="readiness-group">
+                  <legend>Data &amp; aplikasi</legend>
+                  <label><input class="readiness-check" type="checkbox" />Identifikasi data sensitif berumur panjang dan risiko “store now, decrypt later”</label>
+                  <label><input class="readiness-check" type="checkbox" />Uji interoperabilitas, performa, backup, dan rencana rollback</label>
+                </fieldset>
               </div>
-              <div class="verification-result" id="quantum-attack-result" role="status" aria-live="polite">Contoh dibatasi ke modulus kecil dan tidak mewakili pemecahan kunci atau aset nyata.</div>
-              <p class="attack-disclaimer">Demo ini mencari periode dengan JavaScript klasik untuk menjelaskan ide di balik algoritma Shor. Bukan komputer kuantum sungguhan; tidak menerima kunci atau berinteraksi dengan jaringan.</p>
+              <div class="readiness-summary"><span id="readiness-score">0%</span><progress id="readiness-progress" max="6" value="0" aria-label="Progres checklist kesiapan"></progress><span id="readiness-count">0 dari 6 langkah ditandai</span></div>
+              <p class="readiness-disclaimer">Skor hanya menunjukkan checklist yang ditandai di browser ini—bukan pengukuran keamanan atau sertifikasi. ML-KEM, ML-DSA, dan SLH-DSA adalah contoh standar pascakuantum; adopsi nyata perlu penilaian ahli, standar terkini, dan pengujian menyeluruh.</p>
             </article>
-            <article class="security-card quantum-attack-card wallet-simulation-card">
+            <article class="security-card security-wide-card wallet-simulation-card">
               <div class="security-card-heading"><span class="security-number">02</span><div><h2>Wallet simulasi</h2><p>Saldo dan transfer fiktif · hanya di halaman ini</p></div></div>
               <div class="wallet-demo-warning"><strong>SIMULASI SAJA</strong> ID di bawah bukan alamat crypto. Tidak ada private key, dana, atau transaksi blockchain.</div>
               <div class="wallet-simulation-grid">
@@ -199,7 +205,7 @@
               <ul class="wallet-transaction-list" id="wallet-transaction-list" aria-label="Riwayat transfer simulasi"></ul>
             </article>
             <article class="security-card">
-              <div class="security-card-heading"><span class="security-number">03</span><div><h2>Tanda tangan digital</h2><p>ECDSA P-256 · Web Crypto API</p></div></div>
+              <div class="security-card-heading"><span class="security-number">03</span><div><h2>Demo tanda tangan klasik</h2><p>ECDSA P-256 · Web Crypto API · non-PQC</p></div></div>
               <label class="field-label" for="signed-message">PESAN TRANSAKSI CONTOH</label>
               <textarea id="signed-message" class="security-input" maxlength="240">Demo: Alice mengirim 0.01 BTC kepada Bob.</textarea>
               <div class="security-actions">
@@ -209,7 +215,7 @@
               <div class="verification-result" id="signature-result" role="status">Buat kunci sementara untuk mulai. Kunci hilang saat halaman ditutup.</div>
             </article>
             <article class="security-card">
-              <div class="security-card-heading"><span class="security-number">04</span><div><h2>Enkripsi pesan</h2><p>AES-GCM 256-bit · kunci sementara</p></div></div>
+              <div class="security-card-heading"><span class="security-number">04</span><div><h2>Demo enkripsi lokal</h2><p>AES-GCM · kunci sementara · bukan sistem produksi</p></div></div>
               <label class="field-label" for="plain-message">PESAN LOKAL</label>
               <textarea id="plain-message" class="security-input short-input" maxlength="240">Pesan demo privat untuk sandbox quantum.</textarea>
               <div class="security-actions">
@@ -218,7 +224,7 @@
               <div class="verification-result" id="encryption-result" role="status">Pesan hanya diproses di browser ini.</div>
             </article>
           </div>
-          <div class="identity-note"><span class="identity-mark">◎</span><p><strong>Identitas Satoshi Nakamoto tidak diverifikasi di sini.</strong> Tanda tangan hanya membuktikan bahwa pesan ditandatangani oleh kunci demo sementara—bukan membuktikan identitas seseorang atau melindungi wallet Bitcoin.</p></div>
+          <div class="identity-note"><span class="identity-mark">◎</span><p><strong>Transisi keamanan butuh perencanaan.</strong> Gunakan panduan standar dan tinjauan keamanan independen. Demo tanda tangan ECDSA di atas adalah contoh klasik, bukan tanda tangan tahan-kuantum dan bukan rekomendasi untuk melindungi aset nyata.</p></div>
         </div>
       </section>
 
@@ -297,7 +303,7 @@
             <div class="spec-item"><span>REGISTER QUBIT</span><strong>1 qubit · demonstrasi</strong></div>
             <div class="spec-item"><span>OPERASI</span><strong>Hadamard · pengukuran · reset</strong></div>
             <div class="spec-item"><span>PEMROSESAN</span><strong>JavaScript di browser</strong></div>
-            <div class="spec-item"><span>KRIPTOGRAFI DEMO</span><strong>Web Crypto API · ECDSA / AES-GCM</strong></div>
+            <div class="spec-item"><span>SECURITY MODE</span><strong>PQC readiness education · local checklist</strong></div>
             <div class="spec-item"><span>PERANGKAT KERAS QPU</span><strong>Tidak terhubung</strong></div>
           </div>
           <div class="specs-disclaimer">Ini adalah simulator edukasi berbasis perangkat lunak, bukan komputer kuantum fisik. Spesifikasi di atas menjelaskan konfigurasi demo—bukan klaim performa hardware.</div>
@@ -312,7 +318,7 @@
           <button data-open="notes"><span class="start-icon notes-icon">▤</span><span><strong>Catatan</strong><small>Simpan idemu</small></span></button>
           <button data-open="specs"><span class="start-icon specs-icon">▧</span><span><strong>Spesifikasi QPU</strong><small>Konfigurasi simulator</small></span></button>
           <button data-open="browser"><span class="start-icon browser-icon">◎</span><span><strong>Quantum Browser</strong><small>Jelajahi situs web</small></span></button>
-          <button data-open="security"><span class="start-icon security-icon">⌑</span><span><strong>Crypto Security Lab</strong><small>Sandbox kriptografi lokal</small></span></button>
+          <button data-open="security"><span class="start-icon security-icon">⌑</span><span><strong>Quantum Security Center</strong><small>Kesiapan pascakuantum edukatif</small></span></button>
         </div>
         <div class="start-footer"><span>QUANTUM OS</span><span>v1.0</span></div>
       </div>
@@ -321,6 +327,16 @@
         <button class="start-button" id="start-button" aria-label="Buka menu Start"><span class="start-orb">✦</span></button>
         <div class="taskbar-apps" id="taskbar-apps"></div>
         <div class="system-tray">
+          <label class="language-picker" aria-label="Pilih bahasa">
+            <span aria-hidden="true">文</span>
+            <select id="language-select" aria-label="Language">
+              <option value="id">Bahasa Indonesia</option>
+              <option value="en">English</option>
+              <option value="zh">中文（简体）</option>
+              <option value="ko">한국어</option>
+              <option value="ja">日本語</option>
+            </select>
+          </label>
           <span class="tray-status" title="Sistem online">◉</span>
           <span class="tray-time" id="tray-time"></span>
           <button class="show-desktop" id="show-desktop" aria-label="Tampilkan desktop"></button>

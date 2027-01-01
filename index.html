@@ -158,8 +158,48 @@
           </div>
           <div class="security-notice"><span>◇</span><p><strong>Simulasi edukasi, bukan alat untuk meretas.</strong> Tidak terhubung ke wallet atau jaringan Bitcoin. Tidak pernah masukkan seed phrase atau private key.</p></div>
           <div class="security-grid">
+            <article class="security-card quantum-attack-card">
+              <div class="security-card-heading"><span class="security-number">01</span><div><h2>Simulasi pemfaktoran kuantum</h2><p>Order-finding · bilangan contoh kecil</p></div></div>
+              <p class="attack-description">Lihat bagaimana periode modular dapat menghasilkan faktor dari modulus RSA mainan. Pilih contoh lalu jalankan simulasi lokal.</p>
+              <label class="field-label" for="toy-modulus">MODULUS CONTOH</label>
+              <div class="attack-controls">
+                <select id="toy-modulus" class="attack-select" aria-label="Pilih modulus contoh">
+                  <option value="15">N = 15</option>
+                  <option value="21">N = 21</option>
+                  <option value="35">N = 35</option>
+                  <option value="77">N = 77</option>
+                </select>
+                <button class="primary-button" id="run-quantum-attack">Jalankan simulasi</button>
+              </div>
+              <div class="verification-result" id="quantum-attack-result" role="status" aria-live="polite">Contoh dibatasi ke modulus kecil dan tidak mewakili pemecahan kunci atau aset nyata.</div>
+              <p class="attack-disclaimer">Demo ini mencari periode dengan JavaScript klasik untuk menjelaskan ide di balik algoritma Shor. Bukan komputer kuantum sungguhan; tidak menerima kunci atau berinteraksi dengan jaringan.</p>
+            </article>
+            <article class="security-card quantum-attack-card wallet-simulation-card">
+              <div class="security-card-heading"><span class="security-number">02</span><div><h2>Wallet simulasi</h2><p>Saldo dan transfer fiktif · hanya di halaman ini</p></div></div>
+              <div class="wallet-demo-warning"><strong>SIMULASI SAJA</strong> ID di bawah bukan alamat crypto. Tidak ada private key, dana, atau transaksi blockchain.</div>
+              <div class="wallet-simulation-grid">
+                <section class="wallet-account">
+                  <span class="field-label">WALLET DEMO</span>
+                  <code id="mock-wallet-id">Belum dibuat</code>
+                  <strong class="wallet-balance"><span id="mock-wallet-balance">0</span> <small>QCOIN demo</small></strong>
+                  <button class="primary-button" id="generate-sim-wallet">Buat wallet simulasi</button>
+                </section>
+                <section class="wallet-account qpu-account">
+                  <span class="field-label">KOMPUTER QUANTUM · PENERIMA DEMO</span>
+                  <code id="qpu-receive-address">QSIM-QPU-0001</code>
+                  <strong class="wallet-balance"><span id="qpu-received-balance">0</span> <small>QCOIN demo</small></strong>
+                  <label class="field-label" for="sim-transfer-amount">JUMLAH TRANSFER DEMO</label>
+                  <div class="wallet-transfer-controls">
+                    <input id="sim-transfer-amount" type="number" min="0.01" step="0.01" value="10" inputmode="decimal" aria-label="Jumlah QCOIN demo untuk ditransfer" />
+                    <button class="secondary-button" id="simulate-transfer" disabled>Kirim demo</button>
+                  </div>
+                </section>
+              </div>
+              <div class="verification-result" id="wallet-simulation-status" role="status" aria-live="polite">Buat wallet demo untuk memulai. Saldo contoh dan transfer tidak memiliki nilai.</div>
+              <ul class="wallet-transaction-list" id="wallet-transaction-list" aria-label="Riwayat transfer simulasi"></ul>
+            </article>
             <article class="security-card">
-              <div class="security-card-heading"><span class="security-number">01</span><div><h2>Tanda tangan digital</h2><p>ECDSA P-256 · Web Crypto API</p></div></div>
+              <div class="security-card-heading"><span class="security-number">03</span><div><h2>Tanda tangan digital</h2><p>ECDSA P-256 · Web Crypto API</p></div></div>
               <label class="field-label" for="signed-message">PESAN TRANSAKSI CONTOH</label>
               <textarea id="signed-message" class="security-input" maxlength="240">Demo: Alice mengirim 0.01 BTC kepada Bob.</textarea>
               <div class="security-actions">
@@ -169,7 +209,7 @@
               <div class="verification-result" id="signature-result" role="status">Buat kunci sementara untuk mulai. Kunci hilang saat halaman ditutup.</div>
             </article>
             <article class="security-card">
-              <div class="security-card-heading"><span class="security-number">02</span><div><h2>Enkripsi pesan</h2><p>AES-GCM 256-bit · kunci sementara</p></div></div>
+              <div class="security-card-heading"><span class="security-number">04</span><div><h2>Enkripsi pesan</h2><p>AES-GCM 256-bit · kunci sementara</p></div></div>
               <label class="field-label" for="plain-message">PESAN LOKAL</label>
               <textarea id="plain-message" class="security-input short-input" maxlength="240">Pesan demo privat untuk sandbox quantum.</textarea>
               <div class="security-actions">
@@ -201,20 +241,23 @@
             <input id="browser-address-input" type="text" value="https://www.google.com" aria-label="Alamat web atau pencarian" autocomplete="url" />
             <button type="submit">Buka ↗</button>
           </form>
+          <a class="browser-open-external" id="browser-external-link" target="_blank" rel="noopener noreferrer" hidden>Buka di tab baru ↗</a>
         </div>
         <div class="window-content browser-content">
-          <div class="browser-start">
+          <div class="browser-start" id="browser-start-page">
             <div class="browser-emblem">◎</div>
             <p class="eyebrow">QUANTUM BROWSER</p>
             <h1>Jelajahi internet.</h1>
-            <p id="browser-message">Masukkan alamat situs atau kata pencarian. Halaman akan dibuka di tab baru.</p>
+            <p>Masukkan alamat situs atau kata pencarian untuk membukanya langsung di jendela ini.</p>
             <div class="browser-shortcuts">
               <button data-url="https://www.google.com">Google <span>↗</span></button>
               <button data-url="https://wikipedia.org">Wikipedia <span>↗</span></button>
               <button data-url="https://github.com">GitHub <span>↗</span></button>
             </div>
-            <p class="browser-safety">Situs eksternal dibuka di tab baru dengan proteksi isolasi tab.</p>
+            <p class="browser-safety">Beberapa situs melarang tampilan tertanam; gunakan “Buka di tab baru” jika halaman tidak muncul.</p>
           </div>
+          <p class="browser-status" id="browser-message" role="status" hidden></p>
+          <iframe id="browser-frame" title="Situs web eksternal" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" hidden></iframe>
         </div>
       </section>
 

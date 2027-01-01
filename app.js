@@ -270,11 +270,35 @@ setInterval(updateClock, 30_000);
 const browserForm = document.querySelector("#browser-form");
 const browserAddress = document.querySelector("#browser-address-input");
 const browserMessage = document.querySelector("#browser-message");
+const browserStartPage = document.querySelector("#browser-start-page");
+const browserFrame = document.querySelector("#browser-frame");
+const browserExternalLink = document.querySelector("#browser-external-link");
+const browserBack = document.querySelector("#browser-back");
+const browserForward = document.querySelector("#browser-forward");
+const browserHistory = [];
+let browserHistoryIndex = -1;
 
-function openExternalSite(rawAddress) {
+function updateBrowserHistoryControls() {
+  browserBack.disabled = browserHistoryIndex <= 0;
+  browserForward.disabled = browserHistoryIndex < 0 || browserHistoryIndex >= browserHistory.length - 1;
+}
+
+function showBrowserPage(address) {
+  browserAddress.value = address;
+  browserStartPage.hidden = true;
+  browserFrame.hidden = false;
+  browserMessage.hidden = false;
+  browserExternalLink.href = address;
+  browserExternalLink.hidden = false;
+  browserMessage.textContent = `Memuat ${new URL(address).hostname}. Jika halaman tidak muncul, situs mungkin melarang tampilan tertanam—gunakan “Buka di tab baru”.`;
+  browserFrame.src = address;
+}
+
+function navigateBrowser(rawAddress, recordHistory = true) {
   const value = rawAddress.trim();
   if (!value) {
     browserMessage.textContent = "Masukkan alamat situs atau kata pencarian terlebih dahulu.";
+    browserMessage.hidden = false;
     return;
   }
   const looksLikeDomain = /^[\w-]+(\.[\w-]+)+([/:?#].*)?$/.test(value);
@@ -288,33 +312,64 @@ function openExternalSite(rawAddress) {
     destination = new URL(address);
   } catch {
     browserMessage.textContent = "Alamat tidak valid. Gunakan alamat web atau kata pencarian.";
+    browserMessage.hidden = false;
     return;
   }
   if (!["http:", "https:"].includes(destination.protocol)) {
     browserMessage.textContent = "Demi keamanan, hanya alamat web HTTP dan HTTPS yang dapat dibuka.";
+    browserMessage.hidden = false;
     return;
   }
-  window.open(destination.href, "_blank", "noopener,noreferrer");
-  browserMessage.textContent = `Membuka ${destination.hostname} di tab baru. Navigasi halaman dilakukan di browser utama.`;
+  if (recordHistory) {
+    browserHistory.splice(browserHistoryIndex + 1);
+    browserHistory.push(destination.href);
+    browserHistoryIndex = browserHistory.length - 1;
+  }
+  showBrowserPage(destination.href);
+  updateBrowserHistoryControls();
 }
 
 browserForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  openExternalSite(browserAddress.value);
+  navigateBrowser(browserAddress.value);
 });
 document.querySelectorAll(".browser-shortcuts [data-url]").forEach((button) => {
   button.addEventListener("click", () => {
     browserAddress.value = button.dataset.url;
-    openExternalSite(button.dataset.url);
+    navigateBrowser(button.dataset.url);
   });
 });
+
+browserBack.addEventListener("click", () => {
+  if (browserHistoryIndex <= 0) return;
+  browserHistoryIndex -= 1;
+  showBrowserPage(browserHistory[browserHistoryIndex]);
+  updateBrowserHistoryControls();
+});
+browserForward.addEventListener("click", () => {
+  if (browserHistoryIndex >= browserHistory.length - 1) return;
+  browserHistoryIndex += 1;
+  showBrowserPage(browserHistory[browserHistoryIndex]);
+  updateBrowserHistoryControls();
+});
 document.querySelector("#browser-home").addEventListener("click", () => {
+  browserHistory.length = 0;
+  browserHistoryIndex = -1;
+  browserFrame.src = "about:blank";
+  browserFrame.hidden = true;
+  browserMessage.hidden = true;
+  browserExternalLink.hidden = true;
+  browserStartPage.hidden = false;
   browserAddress.value = "https://www.google.com";
-  browserMessage.textContent = "Masukkan alamat situs atau kata pencarian. Halaman akan dibuka di tab baru.";
+  updateBrowserHistoryControls();
 });
-["#browser-back", "#browser-forward"].forEach((selector) => {
-  document.querySelector(selector).disabled = true;
+
+browserFrame.addEventListener("load", () => {
+  if (!browserFrame.hidden) {
+    browserMessage.textContent = "Halaman dimuat. Jika area ini kosong, situs menolak tampilan tertanam; coba buka di tab baru.";
+  }
 });
+updateBrowserHistoryControls();
 
 const encoder = new TextEncoder();
 const signatureResult = document.querySelector("#signature-result");
@@ -326,6 +381,106 @@ function setResult(element, message, state = "") {
   element.textContent = message;
   element.className = `verification-result ${state}`.trim();
 }
+
+const mockWalletId = document.querySelector("#mock-wallet-id");
+const mockWalletBalance = document.querySelector("#mock-wallet-balance");
+const qpuReceivedBalance = document.querySelector("#qpu-received-balance");
+const simTransferAmount = document.querySelector("#sim-transfer-amount");
+const simulateTransferButton = document.querySelector("#simulate-transfer");
+const walletSimulationStatus = document.querySelector("#wallet-simulation-status");
+const walletTransactionList = document.querySelector("#wallet-transaction-list");
+let demoWalletCounter = 0;
+let demoWalletBalance = 0;
+let qpuDemoBalance = 0;
+
+function formatDemoBalance(value) {
+  return value.toFixed(2);
+}
+
+document.querySelector("#generate-sim-wallet").addEventListener("click", () => {
+  demoWalletCounter += 1;
+  const suffix = Math.random().toString(16).slice(2, 8).toUpperCase().padEnd(6, "0");
+  mockWalletId.textContent = `QSIM-DEMO-${String(demoWalletCounter).padStart(4, "0")}-${suffix}`;
+  demoWalletBalance = 500;
+  mockWalletBalance.textContent = formatDemoBalance(demoWalletBalance);
+  simulateTransferButton.disabled = false;
+  setResult(walletSimulationStatus, "Wallet fiktif dibuat dengan saldo awal 500 QCOIN demo. Ini bukan kunci atau alamat blockchain.", "success");
+});
+
+simulateTransferButton.addEventListener("click", () => {
+  const amount = Number(simTransferAmount.value);
+  if (!Number.isFinite(amount) || amount <= 0) {
+    setResult(walletSimulationStatus, "Masukkan jumlah demo yang valid dan lebih besar dari nol.", "warning");
+    return;
+  }
+  const amountCents = Math.round(amount * 100);
+  if (Math.abs(amount * 100 - amountCents) > 1e-7) {
+    setResult(walletSimulationStatus, "Jumlah transfer demo maksimal memiliki dua angka desimal.", "warning");
+    return;
+  }
+  const transferAmount = amountCents / 100;
+  if (transferAmount > demoWalletBalance) {
+    setResult(walletSimulationStatus, "Saldo QCOIN demo tidak mencukupi.", "warning");
+    return;
+  }
+
+  demoWalletBalance = Math.round((demoWalletBalance - transferAmount) * 100) / 100;
+  qpuDemoBalance = Math.round((qpuDemoBalance + transferAmount) * 100) / 100;
+  mockWalletBalance.textContent = formatDemoBalance(demoWalletBalance);
+  qpuReceivedBalance.textContent = formatDemoBalance(qpuDemoBalance);
+  const transaction = document.createElement("li");
+  transaction.textContent = `Transfer simulasi ${formatDemoBalance(transferAmount)} QCOIN demo ke QSIM-QPU-0001 · tidak dikirim ke jaringan.`;
+  walletTransactionList.prepend(transaction);
+  setResult(walletSimulationStatus, "Transfer simulasi berhasil. Saldo berubah hanya di halaman ini; tidak ada transaksi atau dana nyata.", "success");
+});
+
+function greatestCommonDivisor(left, right) {
+  let a = Math.abs(left);
+  let b = Math.abs(right);
+  while (b !== 0) [a, b] = [b, a % b];
+  return a;
+}
+
+function modularPower(base, exponent, modulus) {
+  let result = 1;
+  for (let power = 0; power < exponent; power += 1) {
+    result = (result * base) % modulus;
+  }
+  return result;
+}
+
+function findOrder(base, modulus) {
+  let value = 1;
+  for (let order = 1; order <= modulus; order += 1) {
+    value = (value * base) % modulus;
+    if (value === 1) return order;
+  }
+  return null;
+}
+
+document.querySelector("#run-quantum-attack").addEventListener("click", () => {
+  const modulus = Number(document.querySelector("#toy-modulus").value);
+  const base = 2;
+  const order = findOrder(base, modulus);
+  if (!order || order % 2 !== 0) {
+    setResult(document.querySelector("#quantum-attack-result"), "Contoh ini tidak menghasilkan periode genap yang dapat difaktorkan.", "warning");
+    return;
+  }
+
+  const halfPower = modularPower(base, order / 2, modulus);
+  const factorA = greatestCommonDivisor(halfPower - 1, modulus);
+  const factorB = greatestCommonDivisor(halfPower + 1, modulus);
+  if (factorA <= 1 || factorB <= 1 || factorA >= modulus || factorB >= modulus) {
+    setResult(document.querySelector("#quantum-attack-result"), "Periode ditemukan, tetapi menghasilkan faktor trivial. Pilih contoh lain.", "warning");
+    return;
+  }
+
+  setResult(
+    document.querySelector("#quantum-attack-result"),
+    `Periode r = ${order}; 2^(r/2) mod N = ${halfPower}. gcd(${halfPower} − 1, ${modulus}) = ${factorA} dan gcd(${halfPower} + 1, ${modulus}) = ${factorB}. Jadi ${modulus} = ${factorA} × ${factorB}.`,
+    "success",
+  );
+});
 
 document.querySelector("#sign-message").addEventListener("click", async () => {
   const message = document.querySelector("#signed-message").value;

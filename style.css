@@ -246,6 +246,28 @@ button { color: inherit; }
 .security-notice strong { color: #efd0a0; font-weight: 600; }
 .security-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .security-card { min-width: 0; padding: 15px; border: 1px solid rgba(139,201,210,.14); border-radius: 11px; background: linear-gradient(145deg,rgba(20,46,57,.56),rgba(8,23,33,.52)); }
+.quantum-attack-card { grid-column: 1 / -1; }
+.attack-description { margin: -5px 0 14px; font-size: 9px; line-height: 1.5; }
+.attack-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.attack-select { min-width: 110px; padding: 0 10px; border: 1px solid rgba(153,196,206,.18); border-radius: 8px; background: #102a38; color: #d8ebef; font-size: 10px; }
+.attack-disclaimer { margin: 9px 0 0; color: #819ba5 !important; font-size: 8px; line-height: 1.5; }
+.wallet-demo-warning { margin: -4px 0 13px; padding: 9px 10px; border: 1px solid rgba(238,179,103,.2); border-radius: 7px; background: rgba(189,131,55,.07); color: #b7c1bd; font-size: 8px; line-height: 1.5; }
+.wallet-demo-warning strong { margin-right: 5px; color: #f0c183; letter-spacing: .08em; }
+.wallet-simulation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wallet-account { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; border: 1px solid rgba(139,201,210,.13); border-radius: 8px; background: rgba(3,13,20,.32); }
+.wallet-account .field-label { margin: 0; font-size: 8px; }
+.wallet-account code { max-width: 100%; overflow-wrap: anywhere; color: #a9dfe1; font-size: 10px; }
+.wallet-balance { color: #e2eff1; font: 600 18px "Space Grotesk",sans-serif; }
+.wallet-balance small { color: #8fa9b2; font: 500 9px "DM Sans",sans-serif; }
+.wallet-account .primary-button { min-height: 32px; font-size: 9px; }
+.wallet-transfer-controls { display: flex; width: 100%; gap: 7px; }
+.wallet-transfer-controls input { width: 90px; min-width: 0; padding: 7px 8px; border: 1px solid rgba(153,196,206,.18); border-radius: 7px; outline: 0; background: rgba(1,11,18,.48); color: #d8ebef; font-size: 10px; }
+.wallet-transfer-controls input:focus { border-color: rgba(98,228,203,.47); }
+.wallet-transfer-controls button { min-height: 32px; padding: 0 10px; font-size: 9px; }
+.wallet-transfer-controls button:disabled { opacity: .45; cursor: not-allowed; }
+.wallet-transaction-list { display: grid; gap: 5px; margin: 9px 0 0; padding: 0; list-style: none; }
+.wallet-transaction-list:empty { display: none; }
+.wallet-transaction-list li { padding: 7px 9px; border-left: 2px solid rgba(100,215,199,.45); background: rgba(111,191,183,.045); color: #9ab2b8; font-size: 8px; line-height: 1.45; overflow-wrap: anywhere; }
 .security-card-heading { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; }
 .security-number { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgba(98,228,203,.23); border-radius: 8px; color: #6ce4d0; font: 500 11px "Space Grotesk",sans-serif; }
 .security-card h2 { margin: 0; color: #e2eff1; font: 500 14px "Space Grotesk",sans-serif; }
@@ -266,13 +288,18 @@ button { color: inherit; }
 .browser-window { width: min(850px,calc(100vw - 28px)); }
 .browser-toolbar { display: flex; align-items: center; gap: 7px; padding: 9px 13px; border-bottom: 1px solid rgba(160,207,217,.1); background: rgba(201,238,244,.025); }
 .browser-nav { width: 28px; height: 28px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #9fb6bf; cursor: pointer; }
+.browser-nav:disabled { opacity: .35; cursor: default; }
 .browser-nav:hover { border-color: var(--line); background: rgba(141,207,218,.1); }
+.browser-nav:disabled:hover { border-color: transparent; background: transparent; }
 .browser-address { height: 32px; display: flex; flex: 1; align-items: center; gap: 8px; padding: 0 5px 0 10px; border: 1px solid rgba(155,205,214,.15); border-radius: 7px; background: rgba(2,12,19,.58); }
 .browser-address > span { color: #71d7c8; }
 .browser-address input { flex: 1; width: 100px; border: 0; outline: 0; background: transparent; color: #c7dce0; font-size: 10px; }
 .browser-address button { height: 24px; padding: 0 8px; border: 1px solid rgba(104,215,203,.22); border-radius: 5px; background: rgba(75,178,165,.11); color: #91eadc; font-size: 8px; cursor: pointer; }
-.browser-content { min-height: 370px; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%,rgba(27,95,108,.14),transparent 58%); }
+.browser-open-external { flex: 0 0 auto; padding: 7px 9px; border: 1px solid rgba(104,215,203,.22); border-radius: 6px; color: #91eadc; font-size: 8px; text-decoration: none; }
+.browser-open-external:hover { background: rgba(102,226,209,.09); }
+.browser-content { min-height: 370px; padding: 0; overflow: auto; background: radial-gradient(ellipse at 50% 40%,rgba(27,95,108,.14),transparent 58%); }
 .browser-start { max-width: 520px; text-align: center; }
+.browser-start:not([hidden]) { margin: 0 auto; padding: 42px 24px; }
 .browser-emblem { width: 54px; height: 54px; display: grid; place-items: center; margin: 0 auto 15px; border: 1px solid rgba(101,221,210,.29); border-radius: 17px; background: rgba(57,166,161,.1); color: #89f0de; font-size: 27px; box-shadow: 0 0 28px rgba(64,206,191,.08); }
 .browser-start h1 { font-size: 30px; }
 .browser-start > p:not(.eyebrow) { margin: 0 auto; max-width: 410px; font-size: 10px; line-height: 1.6; }
@@ -281,6 +308,8 @@ button { color: inherit; }
 .browser-shortcuts button:hover { border-color: rgba(102,226,209,.36); background: rgba(102,226,209,.09); }
 .browser-shortcuts span { color: #76ddcf; }
 .browser-start .browser-safety { margin-top: 20px !important; color: #718993; font-size: 8px !important; }
+.browser-status { margin: 0; padding: 8px 12px; border-bottom: 1px solid rgba(160,207,217,.1); color: #91a9b7; font-size: 9px; line-height: 1.5; }
+.browser-content iframe { display: block; width: 100%; height: min(65vh, 640px); min-height: 300px; border: 0; background: #fff; }
 .specs-content { padding: 27px 30px 28px; }
 .specs-heading { display: flex; gap: 15px; align-items: center; margin-bottom: 21px; }
 .specs-heading h1 { font-size: 22px; }
@@ -314,6 +343,7 @@ button { color: inherit; }
   .console-metrics strong { font-size: 7px; }
   .atom-graphic { display: none; }
   .security-grid { grid-template-columns: 1fr; }
+  .wallet-simulation-grid { grid-template-columns: 1fr; }
   .security-content { max-height: calc(100vh - 98px); padding: 20px 16px; }
   .security-card { padding: 12px; }
   .security-content .crypto-heading h1 { font-size: 20px; }

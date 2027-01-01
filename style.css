@@ -148,9 +148,16 @@ button { color: inherit; }
 .taskbar-app:hover, .taskbar-app.selected { border-color: rgba(111,211,218,.26); background: rgba(111,211,218,.13); }
 .taskbar-app .icon-art { width: 25px; height: 25px; border-radius: 8px; font-size: 12px; }
 .system-tray { height: 100%; display: flex; align-items: center; gap: 12px; margin-left: auto; padding-left: 14px; color: #c0d4da; font-size: 10px; }
-.language-picker { display: flex; align-items: center; gap: 5px; color: #91d9d3; }
-.language-picker > span { font-size: 13px; }
-.language-picker select { max-width: 115px; padding: 5px 20px 5px 7px; border: 1px solid rgba(155,205,214,.15); border-radius: 6px; background: #102a38; color: #d8ebef; font-size: 9px; }
+.desktop-controls { position: absolute; z-index: 8; top: 16px; right: 20px; display: flex; align-items: center; gap: 7px; }
+.language-picker { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid rgba(155,205,214,.22); border-radius: 9px; background: rgba(6,21,31,.9); color: #b6e4df; box-shadow: 0 8px 24px rgba(0,0,0,.2); backdrop-filter: blur(14px); }
+.language-picker > span:first-child { color: #91d9d3; font-size: 16px; }
+.language-picker-label { font-size: 10px; }
+.language-picker select { max-width: 132px; padding: 5px 21px 5px 8px; border: 1px solid rgba(155,205,214,.2); border-radius: 6px; background: #102a38; color: #e4f2f3; font-size: 10px; }
+.layout-picker { display: flex; align-items: center; gap: 3px; margin: 0; padding: 4px; border: 1px solid rgba(155,205,214,.22); border-radius: 9px; background: rgba(6,21,31,.9); box-shadow: 0 8px 24px rgba(0,0,0,.2); backdrop-filter: blur(14px); }
+.layout-picker legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.layout-picker button { min-width: 38px; padding: 6px 7px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #a7bdc7; font-size: 9px; cursor: pointer; }
+.layout-picker button[aria-pressed="true"] { border-color: rgba(104,215,203,.3); background: rgba(75,178,165,.16); color: #a5f2e4; }
+.layout-picker button:hover { background: rgba(102,226,209,.1); }
 .tray-status { color: #78dbc2; font-size: 13px; }
 .tray-time { min-width: 39px; text-align: right; }
 .show-desktop { width: 7px; height: 100%; margin-left: 5px; border: 0; border-left: 1px solid rgba(216,243,248,.2); background: rgba(255,255,255,.025); cursor: pointer; }
@@ -362,6 +369,35 @@ button { color: inherit; }
   .browser-address input { font-size: 9px; }
   .browser-content { min-height: 310px; padding: 18px; }
   .specs-grid { grid-template-columns: 1fr; }
-  .system-tray { gap: 7px; padding-left: 7px; }
-  .language-picker select { max-width: 78px; }
+  .desktop-controls { top: 8px; right: 8px; gap: 5px; }
+  .language-picker { gap: 5px; padding: 7px 8px; }
+  .language-picker-label { font-size: 9px; }
+  .language-picker select { max-width: 112px; font-size: 10px; }
+}
+@media (max-width: 420px) {
+  .desktop-controls { gap: 4px; }
+  .language-picker { padding: 6px; }
+  .language-picker-label { display: none; }
+  .language-picker select { width: 112px; }
+  .layout-picker { gap: 1px; padding: 3px; }
+  .layout-picker button { min-width: 32px; padding: 6px 4px; font-size: 8px; }
+}
+
+.desktop[data-layout="mobile"] .desktop-icons { top: 72px; right: 10px; left: 10px; display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px; }
+.desktop[data-layout="mobile"] .desktop-icon { width: 76px; min-height: 65px; font-size: 8px; }
+.desktop[data-layout="mobile"] .desktop-console { top: 17%; left: 13%; width: 84%; min-height: 500px; padding: 22px; }
+.desktop[data-layout="mobile"] .console-hero { margin: 115px 0 0 4%; }
+.desktop[data-layout="mobile"] .console-bottom { right: 17px; left: 17px; }
+.desktop[data-layout="mobile"] .console-metrics div { min-width: 0; }
+.desktop[data-layout="mobile"] .console-metrics span { font-size: 6px; }
+.desktop[data-layout="mobile"] .console-metrics strong { font-size: 7px; }
+.desktop[data-layout="mobile"] .atom-graphic { display: none; }
+.desktop[data-layout="mobile"] .security-grid,
+.desktop[data-layout="mobile"] .readiness-groups,
+.desktop[data-layout="mobile"] .wallet-simulation-grid { grid-template-columns: 1fr; }
+.desktop[data-layout="pc"] .desktop-icons { top: 30px; left: 22px; display: grid; gap: 10px; }
+.desktop[data-layout="pc"] .desktop-icon { width: 98px; min-height: 78px; font-size: 10px; }
+@media (max-width: 760px) {
+  .desktop[data-layout="pc"] .desktop-icons { top: 18px; left: 9px; gap: 5px; }
+  .desktop[data-layout="pc"] .desktop-icon { width: 70px; min-height: 62px; font-size: 7px; }
 }

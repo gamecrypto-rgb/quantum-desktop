@@ -153,6 +153,11 @@ const localeRows = [
   ["Kesiapan pascakuantum edukatif", "Educational post-quantum readiness", "后量子安全教育", "양자내성 보안 교육", "ポスト量子セキュリティ教育"],
   ["Language", "Language", "语言", "언어", "言語"],
   ["Pilih bahasa", "Choose language", "选择语言", "언어 선택", "言語を選択"],
+  ["Bahasa", "Language", "语言", "언어", "言語"],
+  ["Tampilan", "Display", "显示模式", "화면 모드", "表示モード"],
+  ["Auto", "Auto", "自动", "자동", "自動"],
+  ["PC", "PC", "电脑", "PC", "PC"],
+  ["Mobile", "Mobile", "手机", "모바일", "モバイル"],
   ["Sistem online", "System online", "系统在线", "시스템 온라인", "システムオンライン"],
   ["USD", "US Dollar", "美元", "미국 달러", "米ドル"],
   ["IDR", "Indonesian Rupiah", "印尼卢比", "인도네시아 루피아", "インドネシアルピア"],
@@ -217,6 +222,9 @@ const localeRows = [
 const localeIndexes = { id: 0, en: 1, zh: 2, ko: 3, ja: 4 };
 const localeMap = new Map(localeRows.map((row) => [row[0], row]));
 const languageSelect = document.querySelector("#language-select");
+const desktop = document.querySelector("#desktop");
+const layoutModeButtons = [...document.querySelectorAll(".layout-picker [data-layout-mode]")];
+let preferredLayout = localStorage.getItem("quantum-desktop-layout") || "auto";
 let activeLocale = localStorage.getItem("quantum-desktop-language") || "id";
 const originalText = new WeakMap();
 const originalAttributes = new WeakMap();
@@ -278,11 +286,39 @@ function applyLocale() {
       button.setAttribute("aria-label", translate(detail.title));
     }
   });
+  layoutModeButtons.forEach((button) => {
+    const mode = button.dataset.layoutMode;
+    button.textContent = translate(mode === "mobile" ? "Mobile" : mode === "pc" ? "PC" : "Auto");
+    button.setAttribute("aria-label", translate(mode === "mobile" ? "Mobile" : mode === "pc" ? "PC" : "Auto"));
+  });
   updateClock();
+}
+
+function updateLayoutMode() {
+  if (!["auto", "pc", "mobile"].includes(preferredLayout)) preferredLayout = "auto";
+  const activeLayout = preferredLayout === "auto"
+    ? (window.matchMedia("(max-width: 760px)").matches ? "mobile" : "pc")
+    : preferredLayout;
+  desktop.dataset.layout = activeLayout;
+  desktop.dataset.preferredLayout = preferredLayout;
+  layoutModeButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.layoutMode === preferredLayout));
+  });
 }
 
 languageSelect.value = activeLocale in localeIndexes ? activeLocale : "id";
 applyLocale();
+updateLayoutMode();
+layoutModeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    preferredLayout = button.dataset.layoutMode;
+    localStorage.setItem("quantum-desktop-layout", preferredLayout);
+    updateLayoutMode();
+  });
+});
+window.addEventListener("resize", () => {
+  if (preferredLayout === "auto") updateLayoutMode();
+});
 languageSelect.addEventListener("change", () => {
   activeLocale = languageSelect.value;
   localStorage.setItem("quantum-desktop-language", activeLocale);

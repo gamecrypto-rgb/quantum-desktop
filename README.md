@@ -1,6 +1,6 @@
 # Quantum Desktop
 
-Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pusat edukasi keamanan pascakuantum, browser, spesifikasi simulator, dan Catatan. Antarmuka tersedia dalam Bahasa Indonesia, Inggris, Mandarin Sederhana, Korea, dan Jepang. Jendela aplikasi dapat dipindah, diperbesar, diminimalkan, atau ditutup.
+Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pusat edukasi keamanan pascakuantum, browser, spesifikasi simulator, dan Catatan. Antarmuka tersedia dalam Bahasa Indonesia, Inggris, Mandarin Sederhana, Korea, dan Jepang; tata letak dapat mengikuti layar otomatis atau dipilih manual dalam mode PC/Mobile. Jendela aplikasi dapat dipindah, diperbesar, diminimalkan, atau ditutup.
 
 ## Aplikasi
 

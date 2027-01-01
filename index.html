@@ -9,7 +9,7 @@
       content="Quantum desktop dengan simulator kuantum dan pusat kesiapan keamanan pascakuantum edukatif."
     />
     <title>Quantum Desktop</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=layout-modes" />
   </head>
   <body>
     <main class="desktop" id="desktop">
@@ -39,6 +39,25 @@
           <span class="icon-art specs-icon" aria-hidden="true">▧</span>
           <span>Spesifikasi QPU</span>
         </button>
+      </div>
+      <div class="desktop-controls">
+        <fieldset class="layout-picker">
+          <legend data-locale-source="Tampilan">Tampilan</legend>
+          <button type="button" data-layout-mode="auto" aria-pressed="true" aria-label="Auto">Auto</button>
+          <button type="button" data-layout-mode="pc" aria-pressed="false" aria-label="PC">PC</button>
+          <button type="button" data-layout-mode="mobile" aria-pressed="false" aria-label="Mobile">Mobile</button>
+        </fieldset>
+        <label class="language-picker" aria-label="Pilih bahasa">
+          <span aria-hidden="true">文</span>
+          <span class="language-picker-label">Bahasa</span>
+          <select id="language-select" aria-label="Language">
+            <option value="id">Bahasa Indonesia</option>
+            <option value="en">English</option>
+            <option value="zh">中文（简体）</option>
+            <option value="ko">한국어</option>
+            <option value="ja">日本語</option>
+          </select>
+        </label>
       </div>
 
       <section class="desktop-console" aria-label="Status Quantum Computer">
@@ -327,22 +346,12 @@
         <button class="start-button" id="start-button" aria-label="Buka menu Start"><span class="start-orb">✦</span></button>
         <div class="taskbar-apps" id="taskbar-apps"></div>
         <div class="system-tray">
-          <label class="language-picker" aria-label="Pilih bahasa">
-            <span aria-hidden="true">文</span>
-            <select id="language-select" aria-label="Language">
-              <option value="id">Bahasa Indonesia</option>
-              <option value="en">English</option>
-              <option value="zh">中文（简体）</option>
-              <option value="ko">한국어</option>
-              <option value="ja">日本語</option>
-            </select>
-          </label>
           <span class="tray-status" title="Sistem online">◉</span>
           <span class="tray-time" id="tray-time"></span>
           <button class="show-desktop" id="show-desktop" aria-label="Tampilkan desktop"></button>
         </div>
       </footer>
     </main>
-    <script src="app.js"></script>
+    <script src="app.js?v=layout-modes-2"></script>
   </body>
 </html>

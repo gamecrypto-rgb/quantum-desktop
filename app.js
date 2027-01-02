@@ -6,22 +6,48 @@ const localeRows = [
   ["Tidak dapat dijangkau", "Unreachable", "无法连接", "연결할 수 없음", "接続できません"],
   ["HOST WEB DI PERANGKATMU", "HOST THE WEB APP ON YOUR DEVICE", "在你的设备上托管网页", "기기에서 웹 앱 호스팅", "デバイスでウェブアプリをホスト"],
   ["Jalankan sebagai server lokal", "Run as a local server", "作为本地服务器运行", "로컬 서버로 실행", "ローカルサーバーとして実行"],
-  ["PC yang menjalankan server memakai RAM dan daya prosesnya untuk menyajikan Quantum Desktop. Ponsel atau PC lain dapat membukanya sebagai klien di jaringan Wi-Fi yang sama.", "The PC running the server uses its RAM and processing power to serve Quantum Desktop. Other phones or PCs can open it as clients on the same Wi-Fi network.", "运行服务器的电脑会使用自身内存和处理能力来提供量子桌面。同一 Wi-Fi 网络中的其他手机或电脑可作为客户端访问。", "서버를 실행하는 PC의 RAM과 처리 능력으로 Quantum Desktop을 제공합니다. 같은 Wi-Fi 네트워크의 다른 휴대폰이나 PC에서 클라이언트로 열 수 있습니다.", "サーバーを実行するPCのRAMと処理能力でQuantum Desktopを配信します。同じWi-Fi上のスマートフォンやPCからクライアントとして開けます。"],
+  ["Jalankan Quantum Desktop dengan XAMPP (Apache + PHP) atau Node.js. Perangkat lain dapat mengaksesnya melalui jaringan Wi-Fi yang sama.", "Run Quantum Desktop with XAMPP (Apache + PHP) or Node.js. Other devices can access it over the same Wi-Fi network.", "使用 XAMPP（Apache + PHP）或 Node.js 运行量子桌面。同一 Wi-Fi 网络中的其他设备可以访问。", "XAMPP(Apache + PHP) 또는 Node.js로 Quantum Desktop을 실행하세요. 같은 Wi-Fi 네트워크의 다른 기기에서 접속할 수 있습니다.", "XAMPP（Apache + PHP）またはNode.jsでQuantum Desktopを実行します。同じWi-Fiネットワーク上の他の端末からアクセスできます。"],
   ["Status server", "Server status", "服务器状态", "서버 상태", "サーバー状態"],
   ["Memeriksa server lokal…", "Checking local server…", "正在检查本地服务器…", "로컬 서버 확인 중…", "ローカルサーバーを確認中…"],
   ["Perbarui status", "Refresh status", "刷新状态", "상태 새로고침", "状態を更新"],
-  ["Status host tersedia saat situs dijalankan melalui server lokal.", "Host status is available when the site is served by the local server.", "通过本地服务器运行网站时可查看主机状态。", "로컬 서버로 사이트를 실행하면 호스트 상태를 확인할 수 있습니다.", "ローカルサーバー経由でサイトを実行するとホスト状態を確認できます。"],
+  ["Status server tersedia saat dijalankan melalui XAMPP atau server Node.js.", "Server status is available when run through XAMPP or the Node.js server.", "通过 XAMPP 或 Node.js 服务器运行时可查看服务器状态。", "XAMPP 또는 Node.js 서버로 실행하면 서버 상태를 확인할 수 있습니다.", "XAMPPまたはNode.jsサーバー経由で実行するとサーバー状態を確認できます。"],
   ["Status server lokal berhasil dimuat.", "Local server status loaded.", "本地服务器状态已加载。", "로컬 서버 상태를 불러왔습니다.", "ローカルサーバー 상태를 불러왔습니다."],
-  ["API status tidak ditemukan. Jalankan `node server.js --lan` di PC host; GitHub Pages sendiri tidak menjalankan server atau memakai RAM perangkat pengunjung.", "Status API not found. Run `node server.js --lan` on the host PC; GitHub Pages itself does not run a server or use visitors’ device RAM.", "未找到状态 API。请在主机电脑运行 `node server.js --lan`；GitHub Pages 本身不会运行服务器或使用访客设备的内存。", "상태 API를 찾을 수 없습니다. 호스트 PC에서 `node server.js --lan`을 실행하세요. GitHub Pages는 서버를 실행하거나 방문자 기기의 RAM을 사용하지 않습니다.", "状態APIが見つかりません。ホストPCで `node server.js --lan` を実行してください。GitHub Pages自体はサーバーを実行したり訪問者のRAMを使ったりしません。"],
-  ["Server lokal tidak dapat dijangkau. Pastikan `node server.js --lan` berjalan di PC host.", "Local server is unreachable. Make sure `node server.js --lan` is running on the host PC.", "无法连接本地服务器。请确认主机电脑正在运行 `node server.js --lan`。", "로컬 서버에 연결할 수 없습니다. 호스트 PC에서 `node server.js --lan`이 실행 중인지 확인하세요.", "ローカルサーバーに接続できません。ホストPCで `node server.js --lan` が実行中か確認してください。"],
+  ["API status tidak ditemukan. Aktifkan Apache di XAMPP atau jalankan `node server.js --lan`; GitHub Pages tidak menjalankan server host.", "Status API not found. Start Apache in XAMPP or run `node server.js --lan`; GitHub Pages does not run a host server.", "未找到状态 API。请在 XAMPP 中启动 Apache，或运行 `node server.js --lan`；GitHub Pages 不会运行主机服务器。", "상태 API를 찾을 수 없습니다. XAMPP에서 Apache를 시작하거나 `node server.js --lan`을 실행하세요. GitHub Pages는 호스트 서버를 실행하지 않습니다.", "状態APIが見つかりません。XAMPPでApacheを起動するか `node server.js --lan` を実行してください。GitHub Pagesはホストサーバーを実行しません。"],
+  ["Server lokal tidak dapat dijangkau. Pastikan Apache di XAMPP atau `node server.js --lan` berjalan.", "Local server is unreachable. Make sure XAMPP Apache or `node server.js --lan` is running.", "无法连接本地服务器。请确认 XAMPP Apache 或 `node server.js --lan` 正在运行。", "로컬 서버에 연결할 수 없습니다. XAMPP Apache 또는 `node server.js --lan`이 실행 중인지 확인하세요.", "ローカルサーバーに接続できません。XAMPP Apacheまたは `node server.js --lan` が実行中か確認してください。"],
+  ["Solana Token Launch", "Solana Token Launch", "Solana 代币发行", "Solana 토큰 출시", "Solanaトークン発行"],
+  ["SIAPKAN PELUNCURAN TOKEN", "PREPARE A TOKEN LAUNCH", "准备发行代币", "토큰 출시 준비", "トークン発行の準備"],
+  ["Siapkan token Solana", "Prepare a Solana token", "准备 Solana 代币", "Solana 토큰 준비", "Solanaトークンを準備"],
+  ["Isi detail token, salin ringkasannya, lalu lanjutkan di Pump.fun dengan wallet-mu.", "Enter token details, copy the summary, then continue on Pump.fun with your wallet.", "填写代币信息、复制摘要，然后使用你的钱包前往 Pump.fun 继续。", "토큰 정보를 입력하고 요약을 복사한 다음 지갑으로 Pump.fun에서 계속하세요.", "トークン情報を入力して概要をコピーし、ウォレットを使ってPump.funで続行します。"],
+  ["Masukkan nama token", "Enter a token name", "输入代币名称", "토큰 이름 입력", "トークン名を入力"],
+  ["Contoh: QCOIN", "Example: QCOIN", "例如：QCOIN", "예: QCOIN", "例：QCOIN"],
+  ["Simbol (ticker)", "Symbol (ticker)", "符号（Ticker）", "심볼 (티커)", "シンボル（ティッカー）"],
+  ["Deskripsi", "Description", "描述", "설명", "説明"],
+  ["Situs resmi (opsional)", "Website (optional)", "网站（可选）", "웹사이트 (선택)", "公式サイト（任意）"],
+  ["Nama token", "Token name", "代币名称", "토큰 이름", "トークン名"],
+  ["Ringkas proyek dan kegunaan token...", "Briefly describe the project and token utility...", "简要描述项目和代币用途...", "프로젝트와 토큰 용도를 간단히 설명하세요...", "プロジェクトとトークンの用途を簡潔に説明..."],
+  ["Buat ringkasan", "Create summary", "生成摘要", "요약 만들기", "概要を作成"],
+  ["Salin ringkasan", "Copy summary", "复制摘要", "요약 복사", "概要をコピー"],
+  ["Buka Pump.fun untuk melanjutkan", "Continue on Pump.fun", "前往 Pump.fun 继续", "Pump.fun에서 계속하기", "Pump.funで続行"],
+  ["Ringkasan token", "Token summary", "代币摘要", "토큰 요약", "トークン概要"],
+  ["Isi nama, simbol, dan deskripsi token untuk membuat ringkasan.", "Enter a token name, symbol, and description to create a summary.", "输入代币名称、符号和描述以生成摘要。", "토큰 요약을 만들려면 이름, 심볼, 설명을 입력하세요.", "概要を作成するにはトークン名、シンボル、説明を入力してください。"],
+  ["Ringkasan token dibuat di perangkat ini; token belum diterbitkan.", "Token summary created on this device; the token has not been launched.", "代币摘要已在此设备生成；代币尚未发行。", "이 기기에서 토큰 요약을 만들었습니다. 토큰은 아직 출시되지 않았습니다.", "このデバイスでトークン概要を作成しました。トークンはまだ発行されていません。"],
+  ["Ringkasan tersalin. Periksa detail dan transaksi di Pump.fun sebelum menyetujui wallet.", "Summary copied. Verify details and the transaction on Pump.fun before approving in your wallet.", "摘要已复制。请在钱包批准前于 Pump.fun 核对信息和交易。", "요약을 복사했습니다. 지갑에서 승인하기 전에 Pump.fun에서 정보와 거래를 확인하세요.", "概要をコピーしました。ウォレットで承認する前にPump.funで情報と取引を確認してください。"],
+  ["Penyalinan otomatis gagal. Ringkasan dipilih agar bisa disalin manual.", "Automatic copy failed. The summary is selected for manual copying.", "自动复制失败。已选中摘要，可手动复制。", "자동 복사에 실패했습니다. 수동 복사를 위해 요약을 선택했습니다.", "自動コピーに失敗しました。手動コピーできるよう概要を選択しました。"],
+  ["Di Pump.fun, program peluncuran digunakan bersama; setiap token yang berhasil dibuat mendapat alamat mint Solana unik. Aplikasi ini hanya menyiapkan ringkasan dan tidak mengirim transaksi.", "Pump.fun uses a shared launch program; each successfully created token receives a unique Solana mint address. This app only prepares a summary and does not send transactions.", "Pump.fun 使用共享的发行程序；每个成功创建的代币都会获得唯一的 Solana Mint 地址。本应用仅准备摘要，不发送交易。", "Pump.fun은 공유 출시 프로그램을 사용하며, 성공적으로 생성된 각 토큰에는 고유한 Solana 민트 주소가 부여됩니다. 이 앱은 요약만 준비하며 거래를 보내지 않습니다.", "Pump.funでは共有のローンチプログラムを使用し、作成に成功した各トークンに固有のSolana Mintアドレスが付与されます。このアプリは概要を準備するだけで、取引を送信しません。"],
+  ["Batasan & alamat", "Limits & addresses", "限制与地址", "제한 및 주소", "制限とアドレス"],
+  ["Risiko transaksi", "Transaction risks", "交易风险", "거래 위험", "取引リスク"],
+  ["Pump.fun adalah layanan pihak ketiga. Peluncuran mainnet memakai SOL sungguhan; tinjau biaya, otoritas token, risiko, dan transaksi wallet. Jangan pernah memasukkan seed phrase atau private key di sini.", "Pump.fun is a third-party service. Mainnet launches use real SOL; review fees, token authorities, risks, and wallet transactions. Never enter a seed phrase or private key here.", "Pump.fun 是第三方服务。主网发行会使用真实 SOL；请检查费用、代币权限、风险和钱包交易。请勿在此输入助记词或私钥。", "Pump.fun은 타사 서비스입니다. 메인넷 출시에는 실제 SOL이 사용됩니다. 수수료, 토큰 권한, 위험 및 지갑 거래를 확인하세요. 시드 구문이나 개인 키를 여기에 입력하지 마세요.", "Pump.funはサードパーティサービスです。メインネットでの発行には実際のSOLを使用します。手数料、トークン権限、リスク、ウォレット取引を確認してください。シードフレーズや秘密鍵をここに入力しないでください。"],
   ["RAM host", "Host RAM", "主机内存", "호스트 RAM", "ホストRAM"],
   ["Uptime host", "Host uptime", "主机运行时间", "호스트 가동 시간", "ホスト稼働時間"],
+  ["Tidak tersedia oleh PHP", "Not exposed by PHP", "PHP 未提供", "PHP에서 제공하지 않음", "PHPでは取得できません"],
+  ["XAMPP aktif. PHP tidak menyediakan RAM dan uptime sistem host; aplikasi tetap dapat digunakan.", "XAMPP is active. PHP does not expose host system RAM or uptime; the app is still available.", "XAMPP 已运行。PHP 不提供主机系统内存和运行时间；应用仍可使用。", "XAMPP가 실행 중입니다. PHP는 호스트 시스템 RAM과 가동 시간을 제공하지 않지만 앱은 계속 사용할 수 있습니다.", "XAMPPは稼働中です。PHPからホストのシステムRAMと稼働時間は取得できませんが、アプリは利用できます。"],
   ["Batasan & keamanan", "Limits & security", "限制与安全", "제한 및 보안", "制限とセキュリティ"],
-  ["Unduh/klon repository ini ke PC yang akan menjadi host dan pasang Node.js 18 atau lebih baru.", "Download/clone this repository to the PC that will host it and install Node.js 18 or newer.", "将此仓库下载/克隆到用作主机的电脑，并安装 Node.js 18 或更高版本。", "호스트로 사용할 PC에 이 저장소를 다운로드/복제하고 Node.js 18 이상을 설치하세요.", "ホストにするPCへこのリポジトリをダウンロード/クローンし、Node.js 18以降をインストールしてください。"],
-  ["Di folder proyek, jalankan", "In the project folder, run", "在项目目录中运行", "프로젝트 폴더에서 실행:", "プロジェクトフォルダーで実行:"],
-  ["Buka alamat LAN yang dicetak server, misalnya", "Open the LAN address printed by the server, for example", "打开服务器打印的局域网地址，例如", "서버에 표시된 LAN 주소를 여세요. 예:", "サーバーに表示されたLANアドレスを開きます。例:"],
-  ["di ponsel yang terhubung ke Wi-Fi yang sama.", "on a phone connected to the same Wi-Fi.", "在连接到同一 Wi-Fi 的手机上访问。", "같은 Wi-Fi에 연결된 휴대폰에서 여세요.", "同じWi-Fiに接続したスマートフォンで開きます。"],
-  ["GitHub Pages hanya menyajikan file statis dan tidak memakai RAM perangkat pengunjung sebagai VPS. Mode LAN hanya untuk jaringan privat tepercaya; jangan aktifkan port forwarding router atau mengekspos server ini ke internet. Untuk hosting publik 24/7, gunakan VPS/layanan hosting sungguhan.", "GitHub Pages only serves static files and cannot use visitors’ device RAM as a VPS. LAN mode is only for a trusted private network; do not enable router port forwarding or expose this server to the internet. Use a real VPS/hosting service for public 24/7 hosting.", "GitHub Pages 仅提供静态文件，不能将访客设备内存用作 VPS。LAN 模式仅适用于可信的专用网络；请勿启用路由器端口转发或将此服务器暴露到互联网。若需全天候公开托管，请使用真正的 VPS/托管服务。", "GitHub Pages는 정적 파일만 제공하며 방문자 기기의 RAM을 VPS처럼 사용할 수 없습니다. LAN 모드는 신뢰할 수 있는 사설 네트워크에서만 사용하고 라우터 포트 포워딩을 켜거나 서버를 인터넷에 노출하지 마세요. 24시간 공개 호스팅에는 실제 VPS/호스팅 서비스를 사용하세요.", "GitHub Pagesは静的ファイルのみを配信し、訪問者のRAMをVPSとして使うことはできません。LANモードは信頼できるプライベートネットワークのみで使用し、ルーターのポート転送を有効にしたりサーバーをインターネットに公開したりしないでください。24時間の公開ホスティングには実際のVPS/ホスティングサービスをご利用ください。"],
+  ["XAMPP: salin folder proyek ke C:\\xampp\\htdocs\\quantum-desktop, nyalakan Apache, lalu buka http://localhost/quantum-desktop/.", "XAMPP: copy the project folder to C:\\xampp\\htdocs\\quantum-desktop, start Apache, then open http://localhost/quantum-desktop/.", "XAMPP：将项目文件夹复制到 C:\\xampp\\htdocs\\quantum-desktop，启动 Apache，然后打开 http://localhost/quantum-desktop/。", "XAMPP: 프로젝트 폴더를 C:\\xampp\\htdocs\\quantum-desktop에 복사하고 Apache를 시작한 뒤 http://localhost/quantum-desktop/을 여세요.", "XAMPP：プロジェクトフォルダーを C:\\xampp\\htdocs\\quantum-desktop にコピーし、Apacheを起動して http://localhost/quantum-desktop/ を開きます。"],
+  ["Di perangkat lain pada Wi-Fi yang sama, buka URL LAN PC host. Untuk XAMPP gunakan `/quantum-desktop/`; untuk Node.js gunakan port `8000`.", "On another device on the same Wi-Fi, open the host PC's LAN URL. For XAMPP use `/quantum-desktop/`; for Node.js use port `8000`.", "在同一 Wi-Fi 的其他设备上打开主机电脑的局域网 URL。XAMPP 使用 `/quantum-desktop/`；Node.js 使用端口 `8000`。", "같은 Wi-Fi의 다른 기기에서 호스트 PC의 LAN URL을 여세요. XAMPP는 `/quantum-desktop/`, Node.js는 포트 `8000`을 사용합니다.", "同じWi-Fi上の別の端末でホストPCのLAN URLを開きます。XAMPPは `/quantum-desktop/`、Node.jsはポート `8000` を使用します。"],
+  ["Atau, untuk Node.js 18+, di folder proyek jalankan", "Or, for Node.js 18+, run this from the project folder", "或者，使用 Node.js 18+ 时，在项目目录运行", "또는 Node.js 18 이상을 사용한다면 프로젝트 폴더에서 실행하세요:", "またはNode.js 18以降の場合、プロジェクトフォルダーで実行します:"],
+  ["Buka alamat LAN PC host, misalnya", "Open the host PC's LAN address, for example", "打开主机电脑的局域网地址，例如", "호스트 PC의 LAN 주소를 여세요. 예:", "ホストPCのLANアドレスを開きます。例:"],
+  ["di perangkat yang terhubung ke Wi-Fi yang sama.", "on a device connected to the same Wi-Fi.", "在连接到同一 Wi-Fi 的设备上访问。", "같은 Wi-Fi에 연결된 기기에서 여세요.", "同じWi-Fiに接続した端末で開きます。"],
+  ["GitHub Pages hanya menyajikan file statis dan tidak menjalankan server di PC-mu. XAMPP/Node.js lokal hanya untuk jaringan privat tepercaya; jangan aktifkan port forwarding atau mengekspos XAMPP ke internet. Hosting publik 24/7 memerlukan VPS/hosting terkelola dengan HTTPS dan konfigurasi keamanan.", "GitHub Pages only serves static files and does not run a server on your PC. Local XAMPP/Node.js is for trusted private networks only; do not enable port forwarding or expose XAMPP to the internet. Public 24/7 hosting requires a managed host/VPS with HTTPS and secure configuration.", "GitHub Pages 仅提供静态文件，不会在你的电脑上运行服务器。本地 XAMPP/Node.js 仅适用于可信的专用网络；请勿启用端口转发或将 XAMPP 暴露到互联网。全天候公开托管需要配置 HTTPS 和安全设置的 VPS/托管服务。", "GitHub Pages는 정적 파일만 제공하며 PC에서 서버를 실행하지 않습니다. 로컬 XAMPP/Node.js는 신뢰할 수 있는 사설 네트워크 전용입니다. 포트 포워딩을 켜거나 XAMPP를 인터넷에 노출하지 마세요. 24시간 공개 호스팅에는 HTTPS와 보안 설정이 적용된 VPS/관리형 호스팅이 필요합니다.", "GitHub Pagesは静的ファイルのみを配信し、PC上でサーバーを実行しません。ローカルのXAMPP/Node.jsは信頼できるプライベートネットワーク専用です。ポート転送を有効にしたり、XAMPPをインターネットに公開したりしないでください。24時間の公開ホスティングには、HTTPSと安全な設定を備えたVPS/管理型ホスティングが必要です。"],
   ["Daftar Tugas", "Task List", "任务清单", "할 일 목록", "タスクリスト"],
   ["Timer Fokus", "Focus Timer", "专注计时器", "집중 타이머", "集中タイマー"],
   ["Konverter Satuan", "Unit Converter", "单位换算器", "단위 변환기", "単位換算"],
@@ -508,6 +534,7 @@ const appDetails = {
   notes: { title: "Catatan", icon: "▤", iconClass: "notes-icon" },
   specs: { title: "Spesifikasi QPU", icon: "▧", iconClass: "specs-icon" },
   android: { title: "Android Simulator", icon: "◉", iconClass: "android-icon" },
+  "token-launch": { title: "Solana Token Launch", icon: "◎", iconClass: "token-launch-icon" },
 };
 
 const windows = [...document.querySelectorAll(".window")];
@@ -582,16 +609,26 @@ function formatUptime(seconds) {
 async function refreshServerStatus() {
   setLocalizedText(serverState, "Memeriksa server lokal…");
   try {
-    const response = await fetch("/api/status", { cache: "no-store" });
+    let response = await fetch(new URL("api/status", document.baseURI), { cache: "no-store" });
+    if (response.status === 404) {
+      response = await fetch(new URL("api/status.php", document.baseURI), { cache: "no-store" });
+    }
     if (response.status === 404) {
       setLocalizedText(serverState, "Tidak aktif");
-      setLocalizedText(serverMessage, "API status tidak ditemukan. Jalankan `node server.js --lan` di PC host; GitHub Pages sendiri tidak menjalankan server atau memakai RAM perangkat pengunjung.");
+      setLocalizedText(serverMessage, "API status tidak ditemukan. Aktifkan Apache di XAMPP atau jalankan `node server.js --lan`; GitHub Pages tidak menjalankan server host.");
       serverMemory.textContent = "—";
       serverUptime.textContent = "—";
       return;
     }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const status = await response.json();
+    if (status.server === "php" && status.memory === null && status.uptime === null) {
+      setLocalizedText(serverState, "Aktif");
+      setLocalizedText(serverMemory, "Tidak tersedia oleh PHP");
+      setLocalizedText(serverUptime, "Tidak tersedia oleh PHP");
+      setLocalizedText(serverMessage, "XAMPP aktif. PHP tidak menyediakan RAM dan uptime sistem host; aplikasi tetap dapat digunakan.");
+      return;
+    }
     if (!Number.isFinite(status.memory?.total) || !Number.isFinite(status.memory?.free)
       || !Number.isFinite(status.uptime)) {
       throw new Error("Respons status server tidak valid.");
@@ -602,13 +639,49 @@ async function refreshServerStatus() {
     setLocalizedText(serverMessage, "Status server lokal berhasil dimuat.");
   } catch {
     setLocalizedText(serverState, "Tidak dapat dijangkau");
-    setLocalizedText(serverMessage, "Server lokal tidak dapat dijangkau. Pastikan `node server.js --lan` berjalan di PC host.");
+    setLocalizedText(serverMessage, "Server lokal tidak dapat dijangkau. Pastikan Apache di XAMPP atau `node server.js --lan` berjalan.");
     serverMemory.textContent = "—";
     serverUptime.textContent = "—";
   }
 }
 
 document.querySelector("#server-refresh").addEventListener("click", refreshServerStatus);
+
+const tokenLaunchForm = document.querySelector("#token-launch-form");
+const tokenLaunchSummary = document.querySelector("#token-launch-summary");
+const tokenLaunchStatus = document.querySelector("#token-launch-status");
+
+tokenLaunchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!tokenLaunchForm.reportValidity()) return;
+  const name = document.querySelector("#token-name").value.trim();
+  const symbol = document.querySelector("#token-symbol").value.trim().toUpperCase();
+  const description = document.querySelector("#token-description").value.trim();
+  const website = document.querySelector("#token-website").value.trim();
+  tokenLaunchSummary.value = [
+    `Name: ${name}`,
+    `Symbol: ${symbol}`,
+    `Description: ${description}`,
+    ...(website ? [`Website: ${website}`] : []),
+  ].join("\n");
+  setLocalizedText(tokenLaunchStatus, "Ringkasan token dibuat di perangkat ini; token belum diterbitkan.");
+});
+
+document.querySelector("#token-launch-copy").addEventListener("click", async () => {
+  if (!tokenLaunchSummary.value) {
+    setLocalizedText(tokenLaunchStatus, "Isi nama, simbol, dan deskripsi token untuk membuat ringkasan.");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(tokenLaunchSummary.value);
+    setLocalizedText(tokenLaunchStatus, "Ringkasan tersalin. Periksa detail dan transaksi di Pump.fun sebelum menyetujui wallet.");
+  } catch (error) {
+    console.error("Unable to copy token launch summary:", error);
+    tokenLaunchSummary.focus();
+    tokenLaunchSummary.select();
+    setLocalizedText(tokenLaunchStatus, "Penyalinan otomatis gagal. Ringkasan dipilih agar bisa disalin manual.");
+  }
+});
 
 function minimizeWindow(windowElement) {
   windowElement.classList.add("minimized");

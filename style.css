@@ -581,8 +581,36 @@ button { color: inherit; }
 .focus-icon { background: linear-gradient(145deg,#ffb781,#d96b58); color: #fff8f0; }
 .converter-icon { background: linear-gradient(145deg,#9cafff,#5662b5); color: #f7f8ff; }
 .server-icon { background: linear-gradient(145deg,#8bd9ed,#34759b); color: #f1fcff; }
+.token-launch-icon { background: linear-gradient(145deg,#b4a0ff,#6347bb); color: #fff; }
 .utility-window { width: min(570px,calc(100vw - 28px)); }
 .server-window { width: min(650px,calc(100vw - 28px)); }
+.token-launch-window { width: min(650px,calc(100vw - 28px)); }
+.token-launch-content { max-height: calc(100vh - 140px); overflow-y: auto; }
+.token-launch-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.token-launch-form label, .token-summary-label { display: grid; gap: 6px; color: #a9c0c8; font-size: 10px; }
+.token-launch-form input, .token-launch-form textarea, .token-launch-summary {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(153,196,206,.16);
+  border-radius: 7px;
+  outline: 0;
+  background: rgba(1,11,18,.48);
+  color: #dcebee;
+  font: 10px "DM Sans",sans-serif;
+}
+.token-launch-form input { min-height: 38px; padding: 0 10px; }
+.token-launch-form textarea { min-height: 88px; padding: 10px; resize: vertical; }
+.token-launch-form input:focus, .token-launch-form textarea:focus, .token-launch-summary:focus { border-color: rgba(98,228,203,.47); }
+.token-description-field { grid-column: 1 / -1; }
+.token-launch-form button { justify-self: start; }
+.token-summary-label { margin: 18px 0 6px; }
+.token-launch-summary { min-height: 110px; padding: 10px; resize: vertical; }
+.token-launch-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+.token-launch-actions a { display: inline-flex; align-items: center; text-decoration: none; }
+.token-launch-risk { margin-top: 9px; }
+@media (max-width: 520px) {
+  .token-launch-form { grid-template-columns: 1fr; }
+}
 .server-content { max-height: calc(100vh - 140px); }
 .server-status-card { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 20px 0 10px; padding: 15px; border: 1px solid rgba(146,215,225,.14); border-radius: 12px; background: rgba(211,242,245,.035); }
 .server-status-card > div { min-width: 0; }

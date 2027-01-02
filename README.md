@@ -5,6 +5,7 @@ Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pu
 ## Aplikasi
 
 - **Quantum Lab** — simulator edukasi satu qubit dengan gerbang Hadamard, pengukuran, dan reset.
+- **Solana Token Launch** — menyusun ringkasan metadata token lalu membuka Pump.fun agar pengguna melanjutkan dengan wallet sendiri. Aplikasi ini tidak membuat token atau mengirim transaksi; program launch digunakan bersama dan token yang berhasil dibuat memperoleh alamat mint unik. Peluncuran mainnet memakai SOL sungguhan.
 - **Kalkulator Crypto** — konversi BTC, ETH, SOL, BNB, XRP, DOGE, ADA, USDT, USD, dan IDR menggunakan harga CoinGecko. Harga terakhir disimpan di browser untuk kondisi offline.
 - **Quantum Security Center** — checklist kesiapan pascakuantum untuk crypto/aset digital, layanan keuangan, dan data; wallet QCOIN fiktif dengan transfer simulasi lokal; serta demo tanda tangan klasik ECDSA dan enkripsi AES-GCM. Checklist hanya menghitung item yang ditandai secara lokal—tidak memindai atau mengamankan sistem nyata. Demo tidak terhubung ke jaringan; wallet tidak memiliki kunci/alamat blockchain dan saldonya tidak memiliki nilai.
 - **Chrome** — pratinjau web bergaya browser di dalam simulasi, dengan pintasan Wikipedia dan peta OpenStreetMap untuk iframe. Mesin pencari seperti Google dan DuckDuckGo biasanya menolak tampilan tertanam; buka situs tersebut di tab browser perangkat. Ini bukan Google Chrome atau mesin browser mandiri.
@@ -15,7 +16,7 @@ Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pu
 - **Daftar Tugas** — tambah, tandai selesai, filter, dan hapus tugas; tersimpan lokal di browser.
 - **Timer Fokus** — timer Pomodoro dengan sesi fokus 25 menit, istirahat 5 menit, dan jumlah sesi selesai.
 - **Konverter Satuan** — konversi panjang, berat, suhu, dan ukuran data tanpa koneksi API.
-- **Server Lokal** — jalankan situs dari PC dengan Node.js dan akses dari perangkat lain pada Wi-Fi yang sama; menampilkan RAM dan uptime host. Ini bukan penggabungan RAM antarperangkat atau VPS publik.
+- **Server Lokal** — jalankan situs dari PC dengan XAMPP (Apache + PHP) atau Node.js dan akses dari perangkat lain pada Wi-Fi yang sama. Node.js menampilkan RAM dan uptime host; PHP hanya menampilkan status aktif. Ini bukan penggabungan RAM antarperangkat atau VPS publik.
 - **Spesifikasi QPU** — menampilkan konfigurasi simulator perangkat lunak; aplikasi ini tidak tersambung ke perangkat keras quantum.
 - **Catatan** — catatan otomatis disimpan di penyimpanan lokal browser dan dapat diunduh sebagai Word (.docx) atau PDF.
 - **Android Simulator** — mockup layar ponsel virtual dengan home screen dan navigasi demo; tidak menjalankan Android atau mengakses ponsel nyata.
@@ -33,6 +34,19 @@ python3 -m http.server 8000
 Lalu buka `http://localhost:8000`.
 
 ## Akses dari ponsel/PC di jaringan lokal
+
+### Menggunakan XAMPP
+
+1. Salin atau ekstrak seluruh folder repository ke `C:\xampp\htdocs\quantum-desktop`.
+2. Buka XAMPP Control Panel dan mulai **Apache**.
+3. Di PC host, buka `http://localhost/quantum-desktop/`. Pastikan folder `api/status.php` ikut disalin agar panel Server Lokal menampilkan status XAMPP.
+4. Di perangkat lain pada Wi-Fi yang sama, buka `http://ALAMAT-IP-PC/quantum-desktop/` (contoh `http://192.168.1.10/quantum-desktop/`). Izinkan Apache melalui firewall Windows hanya pada jaringan privat jika diminta.
+
+XAMPP menjalankan aplikasi web di PC host; simulator qubit tetap merupakan simulasi perangkat lunak, bukan komputer kuantum fisik. Endpoint PHP hanya melaporkan status aktif dan tidak membuka akses ke file atau shell PC. PHP di XAMPP tidak menyediakan statistik RAM dan uptime sistem host untuk panel.
+
+XAMPP lokal tidak otomatis membuat situs publik di internet. Jangan mengekspos XAMPP ke internet atau mengaktifkan port forwarding. Untuk akses publik, gunakan VPS/hosting terkelola dengan HTTPS, pembaruan keamanan, dan konfigurasi server yang sesuai.
+
+### Menggunakan server Node.js
 
 Pasang Node.js 18 atau lebih baru, lalu dari folder proyek jalankan:
 

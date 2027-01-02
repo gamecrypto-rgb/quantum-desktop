@@ -81,6 +81,10 @@
           <span class="icon-art specs-icon" aria-hidden="true">▧</span>
           <span>Spesifikasi QPU</span>
         </button>
+        <button class="desktop-icon" data-open="token-launch">
+          <span class="icon-art token-launch-icon" aria-hidden="true">◎</span>
+          <span>Solana Token Launch</span>
+        </button>
       </div>
       <div class="desktop-controls">
         <fieldset class="layout-picker">
@@ -660,20 +664,67 @@
         <div class="window-content utility-content server-content">
           <p class="eyebrow">HOST WEB DI PERANGKATMU</p>
           <h1>Jalankan sebagai server lokal</h1>
-          <p class="utility-intro">PC yang menjalankan server memakai RAM dan daya prosesnya untuk menyajikan Quantum Desktop. Ponsel atau PC lain dapat membukanya sebagai klien di jaringan Wi-Fi yang sama.</p>
+          <p class="utility-intro">Jalankan Quantum Desktop dengan XAMPP (Apache + PHP) atau Node.js. Perangkat lain dapat mengaksesnya melalui jaringan Wi-Fi yang sama.</p>
           <div class="server-status-card">
             <div><span>Status server</span><strong id="server-state">Memeriksa server lokal…</strong></div>
             <div><span>RAM host</span><strong id="server-memory">—</strong></div>
             <div><span>Uptime host</span><strong id="server-uptime">—</strong></div>
             <button class="secondary-button" id="server-refresh" type="button">Perbarui status</button>
           </div>
-          <p id="server-message" class="server-message" role="status" aria-live="polite">Status host tersedia saat situs dijalankan melalui server lokal.</p>
+          <p id="server-message" class="server-message" role="status" aria-live="polite">Status server tersedia saat dijalankan melalui XAMPP atau server Node.js.</p>
           <ol class="server-steps">
-            <li>Unduh/klon repository ini ke PC yang akan menjadi host dan pasang Node.js 18 atau lebih baru.</li>
-            <li>Di folder proyek, jalankan <code>node server.js --lan</code>.</li>
-            <li>Buka alamat LAN yang dicetak server, misalnya <code>http://192.168.1.10:8000</code>, di ponsel yang terhubung ke Wi-Fi yang sama.</li>
+            <li>XAMPP: salin folder proyek ke C:\xampp\htdocs\quantum-desktop, nyalakan Apache, lalu buka http://localhost/quantum-desktop/.</li>
+            <li>Atau, untuk Node.js 18+, di folder proyek jalankan <code>node server.js --lan</code>.</li>
+            <li>Di perangkat lain pada Wi-Fi yang sama, buka URL LAN PC host. Untuk XAMPP gunakan /quantum-desktop/; untuk Node.js gunakan port 8000.</li>
           </ol>
-          <div class="server-warning"><strong>Batasan & keamanan</strong> GitHub Pages hanya menyajikan file statis dan tidak memakai RAM perangkat pengunjung sebagai VPS. Mode LAN hanya untuk jaringan privat tepercaya; jangan aktifkan port forwarding router atau mengekspos server ini ke internet. Untuk hosting publik 24/7, gunakan VPS/layanan hosting sungguhan.</div>
+          <div class="server-warning"><strong>Batasan & keamanan</strong> GitHub Pages hanya menyajikan file statis dan tidak menjalankan server di PC-mu. XAMPP/Node.js lokal hanya untuk jaringan privat tepercaya; jangan aktifkan port forwarding atau mengekspos XAMPP ke internet. Hosting publik 24/7 memerlukan VPS/hosting terkelola dengan HTTPS dan konfigurasi keamanan.</div>
+        </div>
+      </section>
+
+      <section class="window utility-window token-launch-window" id="window-token-launch" data-app="token-launch" aria-label="Solana Token Launch" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon token-launch-icon">◎</span>
+          <span class="window-title">Solana Token Launch</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content utility-content token-launch-content">
+          <p class="eyebrow">SIAPKAN PELUNCURAN TOKEN</p>
+          <h1>Siapkan token Solana</h1>
+          <p class="utility-intro">Isi detail token, salin ringkasannya, lalu lanjutkan di Pump.fun dengan wallet-mu.</p>
+          <form class="token-launch-form" id="token-launch-form">
+            <label>Nama token
+              <input id="token-name" type="text" maxlength="32" placeholder="Masukkan nama token" required />
+            </label>
+            <label>Simbol (ticker)
+              <input id="token-symbol" type="text" maxlength="10" pattern="[A-Za-z0-9]{2,10}" placeholder="Contoh: QCOIN" required />
+            </label>
+            <label class="token-description-field">Deskripsi
+              <textarea id="token-description" maxlength="500" placeholder="Ringkas proyek dan kegunaan token..." required></textarea>
+            </label>
+            <label class="token-description-field">Situs resmi (opsional)
+              <input id="token-website" type="url" maxlength="200" placeholder="https://example.com" />
+            </label>
+            <button class="primary-button" type="submit">Buat ringkasan</button>
+          </form>
+          <label class="token-summary-label" for="token-launch-summary">Ringkasan token</label>
+          <textarea id="token-launch-summary" class="token-launch-summary" rows="5" readonly aria-label="Ringkasan token"></textarea>
+          <div class="token-launch-actions">
+            <button class="secondary-button" id="token-launch-copy" type="button">Salin ringkasan</button>
+            <a class="primary-button" href="https://pump.fun/create" target="_blank" rel="noopener noreferrer">Buka Pump.fun untuk melanjutkan</a>
+          </div>
+          <p id="token-launch-status" class="server-message" role="status" aria-live="polite">Isi nama, simbol, dan deskripsi token untuk membuat ringkasan.</p>
+          <div class="server-warning">
+            <strong>Batasan & alamat</strong>
+            <span>Di Pump.fun, program peluncuran digunakan bersama; setiap token yang berhasil dibuat mendapat alamat mint Solana unik. Aplikasi ini hanya menyiapkan ringkasan dan tidak mengirim transaksi.</span>
+          </div>
+          <div class="server-warning token-launch-risk">
+            <strong>Risiko transaksi</strong>
+            <span>Pump.fun adalah layanan pihak ketiga. Peluncuran mainnet memakai SOL sungguhan; tinjau biaya, otoritas token, risiko, dan transaksi wallet. Jangan pernah memasukkan seed phrase atau private key di sini.</span>
+          </div>
         </div>
       </section>
 
@@ -695,6 +746,7 @@
           <button data-open="units"><span class="start-icon converter-icon">⇄</span><span><strong>Konverter Satuan</strong><small>Panjang, berat, suhu, data</small></span></button>
           <button data-open="server"><span class="start-icon server-icon">▣</span><span><strong>Server Lokal</strong><small>Host di PC, akses dari Wi-Fi</small></span></button>
           <button data-open="security"><span class="start-icon security-icon">⌑</span><span><strong>Quantum Security Center</strong><small>Kesiapan pascakuantum edukatif</small></span></button>
+          <button data-open="token-launch"><span class="start-icon token-launch-icon">◎</span><span><strong>Solana Token Launch</strong><small>Persiapkan token untuk Pump.fun</small></span></button>
         </div>
         <div class="start-footer"><span>QUANTUM OS</span><span>v1.0</span></div>
       </div>

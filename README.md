@@ -1,6 +1,6 @@
 # Quantum Desktop
 
-Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pusat edukasi keamanan pascakuantum, Chrome-style browser preview, File Explorer berbasis file picker, terminal virtual, 12 game offline, simulasi paper trading, spesifikasi simulator, dan Catatan. Antarmuka tersedia dalam Bahasa Indonesia, Inggris, Mandarin Sederhana, Korea, dan Jepang; tata letak dapat mengikuti layar otomatis atau dipilih manual dalam mode Desktop/Mobile. Jendela bisa dipindah dengan mouse/sentuh atau fokuskan title bar lalu gunakan tombol panah; keyboard menyediakan `Alt+F4`, `Ctrl+L`, dan `Ctrl+Alt+1–9` untuk pintasan aplikasi.
+Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pusat edukasi keamanan pascakuantum, Chrome-style browser preview, File Explorer berbasis file picker, terminal virtual, 12 game offline, simulasi paper trading, spesifikasi simulator, dan Catatan. Layar login awal memakai kode tantangan demo yang berubah setiap 30 detik; kode terlihat ini bukan autentikasi atau keamanan kriptografi. Menu Start menyediakan restart dan shutdown simulasi; tidak ada kontrol yang mematikan perangkat nyata. Antarmuka tersedia dalam Bahasa Indonesia, Inggris, Mandarin Sederhana, Korea, dan Jepang; tata letak dapat mengikuti layar otomatis atau dipilih manual dalam mode Desktop/Mobile. Jendela bisa dipindah dengan mouse/sentuh atau fokuskan title bar lalu gunakan tombol panah; keyboard menyediakan `Alt+F4`, `Ctrl+L`, dan `Ctrl+Alt+1–9` untuk pintasan aplikasi.
 
 ## Aplikasi
 

@@ -4,6 +4,28 @@ const localeRows = [
   ["Aktif", "Online", "运行中", "온라인", "稼働中"],
   ["Tidak aktif", "Offline", "未运行", "오프라인", "停止中"],
   ["Tidak dapat dijangkau", "Unreachable", "无法连接", "연결할 수 없음", "接続できません"],
+  ["Kode tantangan berubah setiap 30 detik · perbarui dalam {seconds} dtk.", "Challenge code changes every 30 seconds · refreshes in {seconds}s.", "挑战码每 30 秒更换 · {seconds} 秒后刷新。", "인증 코드는 30초마다 변경됩니다 · {seconds}초 후 갱신.", "チャレンジコードは30秒ごとに更新 · あと{seconds}秒。"],
+  ["Kode tersalin. Tempel di kolom login.", "Code copied. Paste it into the login field.", "代码已复制，请粘贴到登录栏。", "코드를 복사했습니다. 로그인 칸에 붙여넣으세요.", "コードをコピーしました。ログイン欄に貼り付けてください。"],
+  ["Penyalinan otomatis gagal; kode dipilih agar bisa disalin manual.", "Automatic copy failed; the code is selected for manual copying.", "自动复制失败；已选中代码，可手动复制。", "자동 복사에 실패했습니다. 수동 복사를 위해 코드를 선택했습니다.", "自動コピーに失敗しました。手動コピーできるようコードを選択しました。"],
+  ["Kode salah atau kedaluwarsa. Salin kode terbaru dan coba lagi.", "The code is incorrect or expired. Copy the latest code and try again.", "代码错误或已过期。请复制最新代码并重试。", "코드가 틀렸거나 만료되었습니다. 최신 코드를 복사해 다시 시도하세요.", "コードが間違っているか期限切れです。最新のコードをコピーして再試行してください。"],
+  ["Kode tantangan tidak tersedia karena generator acak aman browser tidak didukung.", "Challenge code unavailable because this browser does not support secure randomness.", "此浏览器不支持安全随机数，无法生成挑战码。", "브라우저가 안전한 난수를 지원하지 않아 인증 코드를 만들 수 없습니다.", "ブラウザーが安全な乱数に対応していないため、チャレンジコードを生成できません。"],
+  ["Tampilan", "Display", "显示", "화면", "表示"],
+  ["Masuk ke Quantum Desktop", "Sign in to Quantum Desktop", "登录 Quantum Desktop", "Quantum Desktop 로그인", "Quantum Desktopにログイン"],
+  ["Masukkan nama dan kode tantangan yang ditampilkan. Kode baru dibuat setiap 30 detik.", "Enter your name and the displayed challenge code. A new code is generated every 30 seconds.", "输入姓名和显示的挑战码。每 30 秒生成一个新代码。", "이름과 표시된 인증 코드를 입력하세요. 코드는 30초마다 새로 생성됩니다.", "名前と表示されたチャレンジコードを入力してください。コードは30秒ごとに更新されます。"],
+  ["Nama pengguna", "User name", "用户名", "사용자 이름", "ユーザー名"],
+  ["Kode tantangan aktif", "Active challenge code", "当前挑战码", "현재 인증 코드", "現在のチャレンジコード"],
+  ["Salin kode", "Copy code", "复制代码", "코드 복사", "コードをコピー"],
+  ["Tempel kode di sini", "Paste code here", "在此粘贴代码", "여기에 코드를 붙여넣으세요", "ここにコードを貼り付け"],
+  ["Masuk", "Sign in", "登录", "로그인", "ログイン"],
+  ["Demo edukasi: kode terlihat ini bukan password, autentikasi, atau bukti keamanan tahan-kuantum.", "Educational demo: this visible code is not a password, authentication, or proof of quantum-resistant security.", "教育演示：此可见代码不是密码、身份验证或抗量子安全证明。", "교육용 데모: 표시된 코드는 비밀번호나 인증 수단, 양자내성 보안 증명이 아닙니다.", "教育用デモです。この表示コードはパスワード、認証、耐量子セキュリティの証明ではありません。"],
+  ["Komputer simulasi dimatikan", "Simulation is shut down", "模拟器已关闭", "시뮬레이션이 종료되었습니다", "シミュレーションを終了しました"],
+  ["Perangkat fisik tidak dimatikan. Nyalakan kembali simulasi untuk kembali ke layar login.", "Your physical device is unaffected. Turn the simulation back on to return to the login screen.", "实体设备不会关机。重新开启模拟器即可返回登录页面。", "실제 기기는 꺼지지 않습니다. 시뮬레이션을 다시 켜면 로그인 화면으로 돌아갑니다.", "実際の端末はシャットダウンされません。シミュレーションを再開するとログイン画面に戻ります。"],
+  ["Nyalakan simulasi", "Power on simulation", "启动模拟器", "시뮬레이션 켜기", "シミュレーションを起動"],
+  ["Mulai ulang simulasi", "Restart simulation", "重启模拟器", "시뮬레이션 다시 시작", "シミュレーションを再起動"],
+  ["Matikan simulasi", "Shut down simulation", "关闭模拟器", "시뮬레이션 종료", "シミュレーションをシャットダウン"],
+  ["Sistem simulasi dimulai ulang. Masuk kembali dengan kode terbaru.", "Simulation restarted. Sign in again with the latest code.", "模拟器已重启。请使用最新代码重新登录。", "시뮬레이션이 다시 시작되었습니다. 최신 코드로 다시 로그인하세요.", "シミュレーションを再起動しました。最新のコードで再度ログインしてください。"],
+  ["Restart", "Restart", "重新启动", "다시 시작", "再起動"],
+  ["Shut down", "Shut down", "关机", "종료", "シャットダウン"],
   ["HOST WEB DI PERANGKATMU", "HOST THE WEB APP ON YOUR DEVICE", "在你的设备上托管网页", "기기에서 웹 앱 호스팅", "デバイスでウェブアプリをホスト"],
   ["Jalankan sebagai server lokal", "Run as a local server", "作为本地服务器运行", "로컬 서버로 실행", "ローカルサーバーとして実行"],
   ["Jalankan Quantum Desktop dengan XAMPP (Apache + PHP) atau Node.js. Perangkat lain dapat mengaksesnya melalui jaringan Wi-Fi yang sama.", "Run Quantum Desktop with XAMPP (Apache + PHP) or Node.js. Other devices can access it over the same Wi-Fi network.", "使用 XAMPP（Apache + PHP）或 Node.js 运行量子桌面。同一 Wi-Fi 网络中的其他设备可以访问。", "XAMPP(Apache + PHP) 또는 Node.js로 Quantum Desktop을 실행하세요. 같은 Wi-Fi 네트워크의 다른 기기에서 접속할 수 있습니다.", "XAMPP（Apache + PHP）またはNode.jsでQuantum Desktopを実行します。同じWi-Fiネットワーク上の他の端末からアクセスできます。"],
@@ -572,6 +594,111 @@ languageSelect.addEventListener("change", () => {
   applyLocale();
 });
 
+const loginOverlay = document.querySelector("#login-overlay");
+const loginForm = document.querySelector("#login-form");
+const loginNameInput = document.querySelector("#login-name");
+const loginCodeInput = document.querySelector("#login-code");
+const loginChallengeInput = document.querySelector("#login-challenge");
+const loginCountdown = document.querySelector("#login-countdown");
+const loginStatus = document.querySelector("#login-status");
+const powerScreen = document.querySelector("#power-screen");
+let activeLoginChallenge = "";
+let previousLoginChallenge = "";
+let loginChallengeExpiresAt = 0;
+
+function rotateLoginChallenge() {
+  if (!window.crypto?.getRandomValues) {
+    activeLoginChallenge = "";
+    loginChallengeInput.value = "";
+    loginCodeInput.disabled = true;
+    loginForm.querySelector('button[type="submit"]').disabled = true;
+    setLocalizedText(loginStatus, "Kode tantangan tidak tersedia karena generator acak aman browser tidak didukung.");
+    return;
+  }
+  let nextChallenge;
+  do {
+    const randomBytes = new Uint8Array(4);
+    window.crypto.getRandomValues(randomBytes);
+    nextChallenge = [...randomBytes].map((byte) => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+  } while (nextChallenge === previousLoginChallenge);
+  activeLoginChallenge = nextChallenge;
+  previousLoginChallenge = nextChallenge;
+  loginChallengeInput.value = activeLoginChallenge;
+  loginChallengeExpiresAt = Date.now() + 30_000;
+  loginCodeInput.disabled = false;
+  loginForm.querySelector('button[type="submit"]').disabled = false;
+  loginStatus.textContent = "";
+  updateLoginCountdown();
+}
+
+function updateLoginCountdown() {
+  if (loginOverlay.hidden || !activeLoginChallenge) return;
+  const seconds = Math.max(0, Math.ceil((loginChallengeExpiresAt - Date.now()) / 1000));
+  if (seconds === 0) {
+    rotateLoginChallenge();
+    return;
+  }
+  setLocalizedText(loginCountdown, "Kode tantangan berubah setiap 30 detik · perbarui dalam {seconds} dtk.", { seconds });
+}
+
+rotateLoginChallenge();
+window.setInterval(updateLoginCountdown, 1000);
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!loginForm.reportValidity()) return;
+  if (Date.now() >= loginChallengeExpiresAt || loginCodeInput.value.trim().toUpperCase() !== activeLoginChallenge) {
+    if (Date.now() >= loginChallengeExpiresAt) rotateLoginChallenge();
+    loginCodeInput.value = "";
+    loginCodeInput.focus();
+    setLocalizedText(loginStatus, "Kode salah atau kedaluwarsa. Salin kode terbaru dan coba lagi.");
+    return;
+  }
+  document.querySelector(".start-user strong").textContent = loginNameInput.value.trim();
+  activeLoginChallenge = "";
+  loginOverlay.hidden = true;
+  desktop.hidden = false;
+  document.querySelector("#start-button").focus();
+});
+
+document.querySelector("#copy-login-code").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(activeLoginChallenge);
+    loginCodeInput.focus();
+    setLocalizedText(loginStatus, "Kode tersalin. Tempel di kolom login.");
+  } catch (error) {
+    console.error("Unable to copy login challenge:", error);
+    loginChallengeInput.focus();
+    loginChallengeInput.select();
+    setLocalizedText(loginStatus, "Penyalinan otomatis gagal; kode dipilih agar bisa disalin manual.");
+  }
+});
+
+document.querySelector("#power-on-computer").addEventListener("click", () => {
+  powerScreen.hidden = true;
+  desktop.hidden = true;
+  loginCodeInput.value = "";
+  loginOverlay.hidden = false;
+  rotateLoginChallenge();
+  loginNameInput.focus();
+});
+
+document.querySelector("#restart-computer").addEventListener("click", () => {
+  const restartLocation = new URL(location.href);
+  restartLocation.hash = "";
+  location.replace(restartLocation.href);
+});
+
+document.querySelector("#shutdown-computer").addEventListener("click", () => {
+  document.querySelector("#start-menu").hidden = true;
+  omenfireCleanup();
+  desktop.hidden = true;
+  loginOverlay.hidden = true;
+  powerScreen.hidden = false;
+  activeLoginChallenge = "";
+});
+
+loginNameInput.focus();
+
 const appDetails = {
   quantum: { title: "Quantum Lab", icon: "✦", iconClass: "quantum-icon" },
   crypto: { title: "Kalkulator Crypto", icon: "₿", iconClass: "crypto-icon" },
@@ -934,6 +1061,7 @@ windows.forEach((windowElement) => {
 });
 
 document.addEventListener("keydown", (event) => {
+  if (desktop.hidden) return;
   const activeElement = document.activeElement;
   const isEditing = activeElement instanceof HTMLElement
     && (activeElement.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(activeElement.tagName));

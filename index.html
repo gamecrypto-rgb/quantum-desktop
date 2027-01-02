@@ -9,10 +9,10 @@
       content="Quantum desktop dengan simulator kuantum dan pusat kesiapan keamanan pascakuantum edukatif."
     />
     <title>Quantum Desktop</title>
-    <link rel="stylesheet" href="style.css?v=android-sim-2" />
+    <link rel="stylesheet" href="style.css?v=quantum-login-3" />
   </head>
   <body>
-    <main class="desktop" id="desktop">
+    <main class="desktop" id="desktop" hidden>
       <div class="wallpaper-art" aria-hidden="true">
         <span class="wallpaper-sun"></span>
         <span class="wallpaper-ridge ridge-far"></span>
@@ -826,7 +826,13 @@
           <button data-open="token-launch"><span class="start-icon token-launch-icon">◎</span><span><strong>Solana Token Launch</strong><small>Persiapkan token untuk Pump.fun</small></span></button>
           <button data-open="bep20"><span class="start-icon bep20-icon">◆</span><span><strong>BNB Token Creator</strong><small>Generator kontrak BEP-20 Solidity</small></span></button>
         </div>
-        <div class="start-footer"><span>QUANTUM OS</span><span>v1.0</span></div>
+        <div class="start-footer">
+          <span>QUANTUM OS · v1.0</span>
+          <div class="start-power-actions">
+            <button id="restart-computer" type="button">Restart</button>
+            <button id="shutdown-computer" type="button">Shut down</button>
+          </div>
+        </div>
       </div>
 
       <footer class="taskbar">
@@ -840,6 +846,35 @@
         </div>
       </footer>
     </main>
-    <script src="app.js?v=android-sim-2"></script>
+    <section class="login-overlay" id="login-overlay" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <form class="login-card" id="login-form">
+        <div class="login-emblem" aria-hidden="true">✦</div>
+        <p class="eyebrow">QUANTUM DESKTOP · SIMULASI</p>
+        <h1 id="login-title">Masuk ke Quantum Desktop</h1>
+        <p class="login-intro">Masukkan nama dan kode tantangan yang ditampilkan. Kode baru dibuat setiap 30 detik.</p>
+        <label for="login-name">Nama pengguna</label>
+        <input id="login-name" type="text" maxlength="32" autocomplete="username" placeholder="Quantum User" required />
+        <label for="login-code">Kode tantangan aktif</label>
+        <div class="login-challenge-row">
+          <input id="login-challenge" class="login-challenge-display" type="text" readonly aria-label="Kode tantangan aktif" />
+          <button id="copy-login-code" type="button" class="secondary-button">Salin kode</button>
+        </div>
+        <input id="login-code" type="text" maxlength="8" pattern="[A-Fa-f0-9]{8}" autocomplete="one-time-code" placeholder="Tempel kode di sini" required />
+        <p class="login-countdown" id="login-countdown" aria-live="polite"></p>
+        <p class="login-status" id="login-status" role="status" aria-live="polite"></p>
+        <button class="primary-button login-submit" type="submit">Masuk</button>
+        <p class="login-disclaimer">Demo edukasi: kode terlihat ini bukan password, autentikasi, atau bukti keamanan tahan-kuantum.</p>
+      </form>
+    </section>
+    <section class="power-screen" id="power-screen" hidden role="dialog" aria-modal="true" aria-labelledby="power-title">
+      <div class="power-card">
+        <div class="login-emblem" aria-hidden="true">✦</div>
+        <p class="eyebrow">QUANTUM DESKTOP</p>
+        <h1 id="power-title">Komputer simulasi dimatikan</h1>
+        <p>Perangkat fisik tidak dimatikan. Nyalakan kembali simulasi untuk kembali ke layar login.</p>
+        <button class="primary-button" id="power-on-computer" type="button">Nyalakan simulasi</button>
+      </div>
+    </section>
+    <script src="app.js?v=quantum-login-3"></script>
   </body>
 </html>

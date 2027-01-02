@@ -762,8 +762,12 @@
         <div class="window-content utility-content bep20-content">
           <p class="eyebrow">KONTRAK SOLIDITY UNTUK BNB SMART CHAIN</p>
           <h1>Buat kontrak BEP-20</h1>
-          <p class="utility-intro">Masukkan nama, simbol, dan jumlah supply awal. Aplikasi membuat sumber Solidity; deployment dilakukan melalui Remix dan wallet-mu.</p>
+          <p class="utility-intro">Masukkan nama kontrak, nama token, simbol, dan supply awal. Source Solidity memuat metadata token; deployment dilakukan sendiri melalui Remix dan wallet.</p>
           <form class="bep20-form" id="bep20-form">
+            <label>Nama kontrak Solidity
+              <input id="bep20-contract-name" type="text" maxlength="64" pattern="[A-Za-z_][A-Za-z0-9_]{0,63}" value="QuantumBEP20" required />
+              <small>Identifier kontrak bisa diubah; ini bukan alamat blockchain.</small>
+            </label>
             <label>Nama token
               <input id="bep20-name" type="text" maxlength="32" placeholder="Nama token..." required />
             </label>
@@ -778,21 +782,21 @@
           </form>
           <label class="bep20-code-label" for="bep20-code">Source Solidity</label>
           <textarea id="bep20-code" class="bep20-code" rows="12" readonly spellcheck="false" aria-label="Source Solidity"></textarea>
-          <p class="bep20-arguments" id="bep20-arguments">Parameter constructor muncul setelah kode dibuat.</p>
+          <p class="bep20-arguments" id="bep20-arguments">Klik Buat kontrak Solidity untuk menghasilkan source dengan semua metadata token tertanam.</p>
           <div class="bep20-actions">
             <button class="secondary-button" id="bep20-copy" type="button">Salin kode Solidity</button>
             <button class="secondary-button" id="bep20-download" type="button">Unduh file .sol</button>
             <a class="primary-button" href="https://remix.ethereum.org/" target="_blank" rel="noopener noreferrer">Buka Remix</a>
           </div>
           <ol class="bep20-steps">
-            <li>Buat lalu unduh file QuantumBEP20.sol.</li>
+            <li>Buat dan unduh file Solidity dengan nama kontrak yang dipilih.</li>
             <li>Buka Remix, impor file .sol, pilih compiler Solidity 0.8.24, lalu compile.</li>
-            <li>Di Remix pilih Injected Provider wallet dan jaringan BNB Chain, cek parameter constructor, lalu setujui deployment di wallet.</li>
+            <li>Di Remix pilih Injected Provider wallet dan jaringan BNB Chain, compile, lalu setujui deployment di wallet. Constructor tidak memerlukan input.</li>
           </ol>
           <p id="bep20-status" class="server-message" role="status" aria-live="polite">Belum ada kontrak. Isi semua kolom lalu buat kode Solidity.</p>
           <div class="server-warning">
             <strong>BNB Smart Chain</strong>
-            <span>BNB adalah aset native; token yang dibuat di BNB Smart Chain adalah kontrak BEP-20 dengan alamat kontrak baru. Supply ini tetap dan tidak memiliki fungsi mint/admin. Deployment sungguhan memerlukan wallet dan BNB untuk gas.</span>
+            <span>Nama token, simbol, dan supply awal tertanam di source. Alamat smart contract dibuat oleh blockchain saat deployment dan tidak bisa dipilih bebas. Supply ini tetap dan tidak memiliki fungsi mint/admin. Deployment sungguhan memerlukan wallet dan BNB untuk gas.</span>
           </div>
           <div class="server-warning bep20-risk">
             <strong>Risiko deployment</strong>

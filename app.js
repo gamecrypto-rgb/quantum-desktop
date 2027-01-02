@@ -40,7 +40,11 @@ const localeRows = [
   ["BEP-20 Token Creator", "BEP-20 Token Creator", "BEP-20 代币创建器", "BEP-20 토큰 생성기", "BEP-20トークン作成"],
   ["KONTRAK SOLIDITY UNTUK BNB SMART CHAIN", "SOLIDITY CONTRACT FOR BNB SMART CHAIN", "BNB Smart Chain 的 Solidity 合约", "BNB 스마트 체인용 Solidity 컨트랙트", "BNB Smart Chain用Solidityコントラクト"],
   ["Buat kontrak BEP-20", "Create a BEP-20 contract", "创建 BEP-20 合约", "BEP-20 컨트랙트 만들기", "BEP-20コントラクトを作成"],
-  ["Masukkan nama, simbol, dan jumlah supply awal. Aplikasi membuat sumber Solidity; deployment dilakukan melalui Remix dan wallet-mu.", "Enter a name, symbol, and initial supply. The app creates Solidity source; deployment is performed through Remix and your wallet.", "输入名称、符号和初始供应量。本应用生成 Solidity 源码；通过 Remix 和你的钱包进行部署。", "이름, 심볼, 초기 공급량을 입력하세요. 앱은 Solidity 소스를 만들며 Remix와 지갑으로 배포합니다.", "名前、シンボル、初期供給量を入力します。アプリがSolidityソースを生成し、Remixとウォレットでデプロイします。"],
+  ["Masukkan nama kontrak, nama token, simbol, dan supply awal. Source Solidity memuat metadata token; deployment dilakukan sendiri melalui Remix dan wallet.", "Enter a contract name, token name, symbol, and initial supply. The Solidity source includes the token metadata; deploy it yourself with Remix and your wallet.", "输入合约名称、代币名称、符号和初始供应量。Solidity 源码会包含代币元数据；请通过 Remix 和钱包自行部署。", "컨트랙트 이름, 토큰 이름, 심볼, 초기 공급량을 입력하세요. Solidity 소스에 토큰 메타데이터가 포함되며 Remix와 지갑으로 직접 배포합니다.", "コントラクト名、トークン名、シンボル、初期供給量を入力します。Solidityソースにトークン情報が含まれ、Remixとウォレットで自分でデプロイします。"],
+  ["Nama kontrak Solidity", "Solidity contract name", "Solidity 合约名称", "Solidity 컨트랙트 이름", "Solidityコントラクト名"],
+  ["Identifier kontrak bisa diubah; ini bukan alamat blockchain.", "The contract identifier is customizable; this is not a blockchain address.", "合约标识符可自定义；这不是区块链地址。", "컨트랙트 식별자는 변경할 수 있지만 블록체인 주소는 아닙니다.", "コントラクト識別子は変更できますが、ブロックチェーンアドレスではありません。"],
+  ["Nama kontrak harus menjadi identifier Solidity yang valid dan bukan keyword khusus.", "The contract name must be a valid Solidity identifier, not a reserved keyword.", "合约名称必须是有效的 Solidity 标识符，且不能是保留字。", "컨트랙트 이름은 유효한 Solidity 식별자여야 하며 예약어는 사용할 수 없습니다.", "コントラクト名は有効なSolidity識別子で、予約語以外にしてください。"],
+  ["Nama token tidak boleh berisi karakter kontrol.", "Token name cannot contain control characters.", "代币名称不能包含控制字符。", "토큰 이름에는 제어 문자를 포함할 수 없습니다.", "トークン名に制御文字は使用できません。"],
   ["Nama token...", "Token name...", "代币名称...", "토큰 이름...", "トークン名..."],
   ["Simbol", "Symbol", "代币符号", "심볼", "シンボル"],
   ["Supply awal (token)", "Initial supply (tokens)", "初始供应量（代币）", "초기 공급량 (토큰)", "初期供給量（トークン）"],
@@ -51,16 +55,17 @@ const localeRows = [
   ["Unduh file .sol", "Download .sol file", "下载 .sol 文件", ".sol 파일 다운로드", ".solファイルをダウンロード"],
   ["Buka Remix", "Open Remix", "打开 Remix", "Remix 열기", "Remixを開く"],
   ["Source Solidity", "Solidity source", "Solidity 源码", "Solidity 소스", "Solidityソース"],
-  ["Parameter constructor muncul setelah kode dibuat.", "Constructor parameters appear after the code is generated.", "生成代码后会显示构造函数参数。", "코드를 생성하면 생성자 매개변수가 표시됩니다.", "コード生成後にコンストラクター引数が表示されます。"],
-  ["Buat lalu unduh file QuantumBEP20.sol.", "Generate and download QuantumBEP20.sol.", "生成并下载 QuantumBEP20.sol。", "QuantumBEP20.sol을 생성하고 다운로드하세요.", "QuantumBEP20.solを生成してダウンロードします。"],
+  ["Klik Buat kontrak Solidity untuk menghasilkan source dengan semua metadata token tertanam.", "Click Generate Solidity contract to create source with all token metadata embedded.", "点击“生成 Solidity 合约”以创建包含所有代币元数据的源码。", "Solidity 컨트랙트 만들기를 눌러 토큰 메타데이터가 포함된 소스를 생성하세요.", "Solidityコントラクトを作成をクリックして、すべてのトークン情報を含むソースを生成します。"],
+  ["Nama token, simbol, dan supply sudah tertanam di source; constructor tidak membutuhkan input.", "The token name, symbol, and supply are embedded in the source; the constructor needs no inputs.", "代币名称、符号和供应量已写入源码；构造函数无需输入。", "토큰 이름, 심볼, 공급량이 소스에 포함되어 컨스트럭터 입력이 필요하지 않습니다.", "トークン名、シンボル、供給量はソースに含まれているため、コンストラクター入力は不要です。"],
+  ["Buat dan unduh file Solidity dengan nama kontrak yang dipilih.", "Generate and download the Solidity file using the chosen contract name.", "使用所选合约名称生成并下载 Solidity 文件。", "선택한 컨트랙트 이름으로 Solidity 파일을 만들고 다운로드하세요.", "選択したコントラクト名でSolidityファイルを作成してダウンロードします。"],
   ["Buka Remix, impor file .sol, pilih compiler Solidity 0.8.24, lalu compile.", "Open Remix, import the .sol file, select Solidity compiler 0.8.24, then compile.", "打开 Remix，导入 .sol 文件，选择 Solidity 0.8.24 编译器并编译。", "Remix를 열고 .sol 파일을 가져와 Solidity 컴파일러 0.8.24를 선택한 뒤 컴파일하세요.", "Remixを開き、.solファイルを読み込み、Solidityコンパイラー0.8.24を選択してコンパイルします。"],
-  ["Di Remix pilih Injected Provider wallet dan jaringan BNB Chain, cek parameter constructor, lalu setujui deployment di wallet.", "In Remix, choose an injected wallet provider and BNB Chain network, verify constructor values, then approve deployment in your wallet.", "在 Remix 中选择注入的钱包提供程序和 BNB Chain 网络，核对构造参数，然后在钱包中批准部署。", "Remix에서 Injected Provider 지갑과 BNB Chain 네트워크를 선택하고 생성자 값을 확인한 뒤 지갑에서 배포를 승인하세요.", "RemixでInjected ProviderウォレットとBNB Chainネットワークを選び、コンストラクター値を確認してからウォレットでデプロイを承認します。"],
+  ["Di Remix pilih Injected Provider wallet dan jaringan BNB Chain, compile, lalu setujui deployment di wallet. Constructor tidak memerlukan input.", "In Remix, choose an injected wallet provider and BNB Chain, compile, then approve deployment in your wallet. The constructor has no inputs.", "在 Remix 中选择注入的钱包提供程序和 BNB Chain，编译后在钱包中批准部署。构造函数无需输入。", "Remix에서 Injected Provider 지갑과 BNB Chain을 선택하고 컴파일한 다음 지갑에서 배포를 승인하세요. 생성자 입력은 필요하지 않습니다.", "RemixでInjected ProviderウォレットとBNB Chainを選び、コンパイルしてからウォレットでデプロイを承認します。コンストラクター入力は不要です。"],
   ["Belum ada kontrak. Isi semua kolom lalu buat kode Solidity.", "No contract yet. Complete all fields and generate the Solidity code.", "尚无合约。填写所有字段并生成 Solidity 代码。", "컨트랙트가 없습니다. 모든 항목을 입력하고 Solidity 코드를 생성하세요.", "コントラクトはまだありません。すべての項目を入力してSolidityコードを生成してください。"],
-  ["Kontrak BEP-20 dibuat di browser. Belum di-deploy ke blockchain.", "BEP-20 contract generated in the browser. It has not been deployed to a blockchain.", "已在浏览器中生成 BEP-20 合约，尚未部署到区块链。", "브라우저에서 BEP-20 컨트랙트를 생성했습니다. 블록체인에는 아직 배포되지 않았습니다.", "ブラウザーでBEP-20コントラクトを生成しました。ブロックチェーンにはまだデプロイされていません。"],
+  ["Source BEP-20 dibuat di browser dengan nama, simbol, dan supply tertanam. Belum di-deploy ke blockchain.", "BEP-20 source generated in the browser with the name, symbol, and supply embedded. It has not been deployed to a blockchain.", "已在浏览器中生成包含名称、符号和供应量的 BEP-20 源码，尚未部署到区块链。", "이름, 심볼, 공급량이 포함된 BEP-20 소스를 브라우저에서 만들었습니다. 블록체인에는 아직 배포되지 않았습니다.", "名前、シンボル、供給量を含むBEP-20ソースをブラウザーで作成しました。ブロックチェーンにはまだデプロイされていません。"],
   ["Kode tersalin. Buka Remix untuk kompilasi dan deployment setelah memeriksa kode.", "Code copied. Open Remix to compile and deploy after reviewing the code.", "代码已复制。检查代码后打开 Remix 进行编译和部署。", "코드를 복사했습니다. 코드를 검토한 후 Remix에서 컴파일하고 배포하세요.", "コードをコピーしました。コードを確認してからRemixでコンパイル・デプロイしてください。"],
   ["Penyalinan otomatis gagal; kode dipilih agar bisa disalin manual.", "Automatic copy failed; the code is selected for manual copying.", "自动复制失败；已选中代码，可手动复制。", "자동 복사 실패. 수동 복사를 위해 코드를 선택했습니다.", "自動コピーに失敗しました。手動コピーできるようコードを選択しました。"],
   ["File Solidity berhasil diunduh.", "Solidity file downloaded.", "Solidity 文件已下载。", "Solidity 파일을 다운로드했습니다.", "Solidityファイルをダウンロードしました。"],
-  ["BNB adalah aset native; token yang dibuat di BNB Smart Chain adalah kontrak BEP-20 dengan alamat kontrak baru. Supply ini tetap dan tidak memiliki fungsi mint/admin. Deployment sungguhan memerlukan wallet dan BNB untuk gas.", "BNB is the native asset; a token created on BNB Smart Chain is a BEP-20 contract with a new contract address. This supply is fixed with no mint/admin function. Real deployment requires a wallet and BNB for gas.", "BNB 是原生资产；在 BNB Smart Chain 创建的代币是具有新合约地址的 BEP-20 合约。此供应量固定且没有增发/管理员功能。实际部署需要钱包和 BNB 支付 gas。", "BNB는 네이티브 자산이며 BNB Smart Chain에서 만드는 토큰은 새 컨트랙트 주소를 가진 BEP-20 컨트랙트입니다. 공급량은 고정이고 민트/관리자 기능이 없습니다. 실제 배포에는 지갑과 가스비용 BNB가 필요합니다.", "BNBはネイティブ資産です。BNB Smart Chainで作成するトークンは新しいコントラクトアドレスを持つBEP-20コントラクトです。供給量は固定で、追加発行/管理者機能はありません。実際のデプロイにはウォレットとガス用BNBが必要です。"],
+  ["Nama token, simbol, dan supply awal tertanam di source. Alamat smart contract dibuat oleh blockchain saat deployment dan tidak bisa dipilih bebas. Supply ini tetap dan tidak memiliki fungsi mint/admin. Deployment sungguhan memerlukan wallet dan BNB untuk gas.", "The token name, symbol, and initial supply are embedded in the source. The blockchain generates the smart contract address at deployment; it cannot be freely chosen. The supply is fixed with no mint/admin function. Real deployment requires a wallet and BNB for gas.", "代币名称、符号和初始供应量已写入源码。智能合约地址由区块链在部署时生成，不能自由指定。供应量固定且没有增发/管理员功能。实际部署需要钱包和 BNB 支付 gas。", "토큰 이름, 심볼, 초기 공급량이 소스에 포함됩니다. 스마트 컨트랙트 주소는 배포 시 블록체인이 생성하므로 임의로 선택할 수 없습니다. 공급량은 고정이고 민트/관리자 기능이 없습니다. 실제 배포에는 지갑과 가스용 BNB가 필요합니다.", "トークン名、シンボル、初期供給量はソースに含まれます。スマートコントラクトアドレスはデプロイ時にブロックチェーンが生成するため、自由には選べません。供給量は固定で、追加発行/管理者機能はありません。実際のデプロイにはウォレットとガス用BNBが必要です。"],
   ["Remix adalah layanan pihak ketiga. Periksa source, network (BNB Chain mainnet atau testnet), supply, alamat wallet, dan estimasi gas sebelum menyetujui transaksi. Kode ini contoh sederhana, bukan audit keamanan.", "Remix is a third-party service. Verify the source, network (BNB Chain mainnet or testnet), supply, wallet address, and gas estimate before approving. This code is a simple example, not a security audit.", "Remix 是第三方服务。批准前请核对源码、网络（BNB Chain 主网或测试网）、供应量、钱包地址和 gas 估算。此代码仅为简单示例，未经安全审计。", "Remix는 타사 서비스입니다. 승인 전에 소스, 네트워크(BNB Chain 메인넷 또는 테스트넷), 공급량, 지갑 주소 및 가스 추정치를 확인하세요. 이 코드는 보안 감사가 아닌 간단한 예시입니다.", "Remixはサードパーティサービスです。承認前にソース、ネットワーク（BNB Chainメインネットまたはテストネット）、供給量、ウォレットアドレス、ガス見積もりを確認してください。このコードは監査済みではない簡単な例です。"],
   ["Pilih permainan", "Choose a game", "选择游戏", "게임 선택", "ゲームを選択"],
   ["Reaction Test", "Reaction Test", "反应测试", "반응 테스트", "反応テスト"],
@@ -734,16 +739,32 @@ document.querySelector("#token-launch-copy").addEventListener("click", async () 
 });
 
 const bep20Form = document.querySelector("#bep20-form");
+const bep20ContractNameInput = document.querySelector("#bep20-contract-name");
 const bep20NameInput = document.querySelector("#bep20-name");
 const bep20Code = document.querySelector("#bep20-code");
 const bep20Status = document.querySelector("#bep20-status");
 const bep20Arguments = document.querySelector("#bep20-arguments");
-const bep20Source = `// SPDX-License-Identifier: MIT
+const solidityReservedWords = new Set("abstract after alias apply auto case catch constant copyof constructor contract default define delete do else enum event external false final for function if implements import in inline interface internal is let library macro mapping match memory modifier mutable new null of override partial payable promise private public pure receive reference relocatable return returns sealed sizeof static storage string struct super supports switch this throw true try typedef type typeof unchecked using view virtual while calldata immutable indexed assembly break continue pragma solidity".split(" "));
+function solidityStringLiteral(value) {
+  if (/[\u0000-\u001f\u007f]/.test(value)) throw new Error("Token name contains unsupported control characters.");
+  return `"${value.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
+}
+
+bep20Form.addEventListener("input", () => {
+  if (!bep20Code.value) return;
+  bep20Code.value = "";
+  setLocalizedText(bep20Arguments, "Klik Buat kontrak Solidity untuk menghasilkan source dengan semua metadata token tertanam.");
+  setLocalizedText(bep20Status, "Belum ada kontrak. Isi semua kolom lalu buat kode Solidity.");
+});
+
+function createBep20Source(contractName, tokenName, symbol, supply) {
+  const baseUnitSupply = (supply * 10n ** 18n).toString();
+  return `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-contract QuantumBEP20 {
-    string public name;
-    string public symbol;
+contract ${contractName} {
+    string public constant name = ${solidityStringLiteral(tokenName)};
+    string public constant symbol = ${solidityStringLiteral(symbol)};
     uint8 public constant decimals = 18;
     uint256 public totalSupply;
 
@@ -753,16 +774,8 @@ contract QuantumBEP20 {
     event Transfer(address indexed from, address indexed to, uint256 value);
     event Approval(address indexed owner, address indexed spender, uint256 value);
 
-    constructor(string memory name_, string memory symbol_, uint256 initialSupply_) {
-        require(bytes(name_).length > 0, "name required");
-        require(bytes(symbol_).length > 0, "symbol required");
-        require(initialSupply_ > 0, "supply required");
-        uint256 scale = 10 ** uint256(decimals);
-        require(initialSupply_ <= type(uint256).max / scale, "supply too large");
-
-        name = name_;
-        symbol = symbol_;
-        totalSupply = initialSupply_ * scale;
+    constructor() {
+        totalSupply = ${baseUnitSupply};
         balanceOf[msg.sender] = totalSupply;
         emit Transfer(address(0), msg.sender, totalSupply);
     }
@@ -798,6 +811,7 @@ contract QuantumBEP20 {
         emit Transfer(from, to, value);
     }
 }`;
+}
 
 bep20Form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -807,13 +821,27 @@ bep20Form.addEventListener("submit", (event) => {
     return;
   }
   bep20NameInput.setCustomValidity("");
+  const contractName = bep20ContractNameInput.value.trim();
+  bep20ContractNameInput.setCustomValidity("");
+  if (!/^[A-Za-z_][A-Za-z0-9_]{0,63}$/.test(contractName) || solidityReservedWords.has(contractName)) {
+    const message = "Nama kontrak harus menjadi identifier Solidity yang valid dan bukan keyword khusus.";
+    bep20ContractNameInput.setCustomValidity(translate(message));
+    bep20ContractNameInput.reportValidity();
+    setLocalizedText(bep20Status, message);
+    return;
+  }
   if (!bep20Form.reportValidity()) return;
   const name = bep20NameInput.value.trim();
+  if (/[\u0000-\u001f\u007f]/.test(name)) {
+    setLocalizedText(bep20Status, "Nama token tidak boleh berisi karakter kontrol.");
+    bep20NameInput.focus();
+    return;
+  }
   const symbol = document.querySelector("#bep20-symbol").value.trim().toUpperCase();
   const supply = BigInt(document.querySelector("#bep20-supply").value);
-  bep20Code.value = bep20Source;
-  bep20Arguments.textContent = `Remix constructor inputs (name, symbol, initialSupply in whole tokens): ${JSON.stringify([name, symbol, supply.toString()])}`;
-  setLocalizedText(bep20Status, "Kontrak BEP-20 dibuat di browser. Belum di-deploy ke blockchain.");
+  bep20Code.value = createBep20Source(contractName, name, symbol, supply);
+  setLocalizedText(bep20Arguments, "Nama token, simbol, dan supply sudah tertanam di source; constructor tidak membutuhkan input.");
+  setLocalizedText(bep20Status, "Source BEP-20 dibuat di browser dengan nama, simbol, dan supply tertanam. Belum di-deploy ke blockchain.");
 });
 
 document.querySelector("#bep20-copy").addEventListener("click", async () => {
@@ -840,7 +868,7 @@ document.querySelector("#bep20-download").addEventListener("click", () => {
   const blobUrl = URL.createObjectURL(new Blob([bep20Code.value], { type: "text/plain;charset=utf-8" }));
   const downloadLink = document.createElement("a");
   downloadLink.href = blobUrl;
-  downloadLink.download = "QuantumBEP20.sol";
+  downloadLink.download = `${bep20ContractNameInput.value.trim()}.sol`;
   downloadLink.click();
   setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
   setLocalizedText(bep20Status, "File Solidity berhasil diunduh.");

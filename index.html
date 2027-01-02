@@ -85,6 +85,10 @@
           <span class="icon-art token-launch-icon" aria-hidden="true">◎</span>
           <span>Solana Token Launch</span>
         </button>
+        <button class="desktop-icon" data-open="bep20">
+          <span class="icon-art bep20-icon" aria-hidden="true">◆</span>
+          <span>BNB Token Creator</span>
+        </button>
       </div>
       <div class="desktop-controls">
         <fieldset class="layout-picker">
@@ -401,10 +405,26 @@
         </header>
         <div class="window-content game-content">
           <div class="game-heading">
-            <div><p class="eyebrow">MINI GAME · LOCAL</p><h1>Qubit Pairs</h1><p>Temukan semua pasangan simbol. Mainkan dengan mouse, sentuhan, atau keyboard.</p></div>
+            <div><p class="eyebrow">MINI GAME · LOCAL</p><h1 id="game-title">Qubit Pairs</h1><p id="game-description">Temukan semua pasangan simbol. Mainkan dengan mouse, sentuhan, atau keyboard.</p></div>
             <button class="secondary-button" id="restart-game">Main lagi</button>
           </div>
-          <div class="game-score"><span>Langkah <strong id="game-moves">0</strong></span><span>Pasangan <strong id="game-pairs">0/8</strong></span></div>
+          <label class="game-picker-label" for="game-mode-select">Pilih permainan
+            <select id="game-mode-select" class="game-mode-select">
+              <option value="pairs">Qubit Pairs</option>
+              <option value="reaction">Reaction Test</option>
+              <option value="guess">Tebak Angka</option>
+              <option value="math">Math Sprint</option>
+              <option value="rps">Batu Gunting Kertas</option>
+              <option value="tictactoe">Tic-Tac-Toe</option>
+              <option value="memory">Memori Angka</option>
+              <option value="binary">Tantangan Biner</option>
+              <option value="scramble">Acak Kata</option>
+              <option value="simon">Urutan Warna</option>
+              <option value="trivia">Kuis Quantum</option>
+            </select>
+          </label>
+          <div id="mini-game-panel" class="mini-game-panel" hidden></div>
+          <div id="game-score" class="game-score"><span>Langkah <strong id="game-moves">0</strong></span><span>Pasangan <strong id="game-pairs">0/8</strong></span></div>
           <div id="game-board" class="game-board" aria-label="Papan permainan Qubit Pairs"></div>
           <p id="game-status" class="game-status" role="status" aria-live="polite">Pilih dua kartu untuk mencocokkan simbol.</p>
         </div>
@@ -728,6 +748,58 @@
         </div>
       </section>
 
+      <section class="window utility-window bep20-window" id="window-bep20" data-app="bep20" aria-label="BEP-20 Token Creator" hidden>
+        <header class="window-titlebar">
+          <span class="title-app-icon bep20-icon">◆</span>
+          <span class="window-title">BEP-20 Token Creator</span>
+          <div class="window-controls">
+            <button class="window-control minimize" aria-label="Minimalkan">−</button>
+            <button class="window-control maximize" aria-label="Perbesar">□</button>
+            <button class="window-control close" aria-label="Tutup">×</button>
+          </div>
+        </header>
+        <div class="window-content utility-content bep20-content">
+          <p class="eyebrow">KONTRAK SOLIDITY UNTUK BNB SMART CHAIN</p>
+          <h1>Buat kontrak BEP-20</h1>
+          <p class="utility-intro">Masukkan nama, simbol, dan jumlah supply awal. Aplikasi membuat sumber Solidity; deployment dilakukan melalui Remix dan wallet-mu.</p>
+          <form class="bep20-form" id="bep20-form">
+            <label>Nama token
+              <input id="bep20-name" type="text" maxlength="32" placeholder="Nama token..." required />
+            </label>
+            <label>Simbol
+              <input id="bep20-symbol" type="text" maxlength="10" pattern="[A-Za-z0-9]{2,10}" placeholder="Contoh: QCOIN" required />
+            </label>
+            <label class="bep20-supply-field">Supply awal (token)
+              <input id="bep20-supply" type="number" min="1" max="1000000000000000000" step="1" value="1000000" required />
+              <small>Supply harus bilangan bulat antara 1 dan 1.000.000.000.000.000.000 token.</small>
+            </label>
+            <button class="primary-button" type="submit">Buat kontrak Solidity</button>
+          </form>
+          <label class="bep20-code-label" for="bep20-code">Source Solidity</label>
+          <textarea id="bep20-code" class="bep20-code" rows="12" readonly spellcheck="false" aria-label="Source Solidity"></textarea>
+          <p class="bep20-arguments" id="bep20-arguments">Parameter constructor muncul setelah kode dibuat.</p>
+          <div class="bep20-actions">
+            <button class="secondary-button" id="bep20-copy" type="button">Salin kode Solidity</button>
+            <button class="secondary-button" id="bep20-download" type="button">Unduh file .sol</button>
+            <a class="primary-button" href="https://remix.ethereum.org/" target="_blank" rel="noopener noreferrer">Buka Remix</a>
+          </div>
+          <ol class="bep20-steps">
+            <li>Buat lalu unduh file QuantumBEP20.sol.</li>
+            <li>Buka Remix, impor file .sol, pilih compiler Solidity 0.8.24, lalu compile.</li>
+            <li>Di Remix pilih Injected Provider wallet dan jaringan BNB Chain, cek parameter constructor, lalu setujui deployment di wallet.</li>
+          </ol>
+          <p id="bep20-status" class="server-message" role="status" aria-live="polite">Belum ada kontrak. Isi semua kolom lalu buat kode Solidity.</p>
+          <div class="server-warning">
+            <strong>BNB Smart Chain</strong>
+            <span>BNB adalah aset native; token yang dibuat di BNB Smart Chain adalah kontrak BEP-20 dengan alamat kontrak baru. Supply ini tetap dan tidak memiliki fungsi mint/admin. Deployment sungguhan memerlukan wallet dan BNB untuk gas.</span>
+          </div>
+          <div class="server-warning bep20-risk">
+            <strong>Risiko deployment</strong>
+            <span>Remix adalah layanan pihak ketiga. Periksa source, network (BNB Chain mainnet atau testnet), supply, alamat wallet, dan estimasi gas sebelum menyetujui transaksi. Kode ini contoh sederhana, bukan audit keamanan.</span>
+          </div>
+        </div>
+      </section>
+
       <div class="start-menu" id="start-menu" hidden>
         <div class="start-user"><div class="user-avatar">Q</div><div><strong>Quantum User</strong><small>Selamat datang kembali</small></div></div>
         <div class="start-apps">
@@ -747,6 +819,7 @@
           <button data-open="server"><span class="start-icon server-icon">▣</span><span><strong>Server Lokal</strong><small>Host di PC, akses dari Wi-Fi</small></span></button>
           <button data-open="security"><span class="start-icon security-icon">⌑</span><span><strong>Quantum Security Center</strong><small>Kesiapan pascakuantum edukatif</small></span></button>
           <button data-open="token-launch"><span class="start-icon token-launch-icon">◎</span><span><strong>Solana Token Launch</strong><small>Persiapkan token untuk Pump.fun</small></span></button>
+          <button data-open="bep20"><span class="start-icon bep20-icon">◆</span><span><strong>BNB Token Creator</strong><small>Generator kontrak BEP-20 Solidity</small></span></button>
         </div>
         <div class="start-footer"><span>QUANTUM OS</span><span>v1.0</span></div>
       </div>

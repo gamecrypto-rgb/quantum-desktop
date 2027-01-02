@@ -37,6 +37,52 @@ const localeRows = [
   ["Batasan & alamat", "Limits & addresses", "限制与地址", "제한 및 주소", "制限とアドレス"],
   ["Risiko transaksi", "Transaction risks", "交易风险", "거래 위험", "取引リスク"],
   ["Pump.fun adalah layanan pihak ketiga. Peluncuran mainnet memakai SOL sungguhan; tinjau biaya, otoritas token, risiko, dan transaksi wallet. Jangan pernah memasukkan seed phrase atau private key di sini.", "Pump.fun is a third-party service. Mainnet launches use real SOL; review fees, token authorities, risks, and wallet transactions. Never enter a seed phrase or private key here.", "Pump.fun 是第三方服务。主网发行会使用真实 SOL；请检查费用、代币权限、风险和钱包交易。请勿在此输入助记词或私钥。", "Pump.fun은 타사 서비스입니다. 메인넷 출시에는 실제 SOL이 사용됩니다. 수수료, 토큰 권한, 위험 및 지갑 거래를 확인하세요. 시드 구문이나 개인 키를 여기에 입력하지 마세요.", "Pump.funはサードパーティサービスです。メインネットでの発行には実際のSOLを使用します。手数料、トークン権限、リスク、ウォレット取引を確認してください。シードフレーズや秘密鍵をここに入力しないでください。"],
+  ["BEP-20 Token Creator", "BEP-20 Token Creator", "BEP-20 代币创建器", "BEP-20 토큰 생성기", "BEP-20トークン作成"],
+  ["KONTRAK SOLIDITY UNTUK BNB SMART CHAIN", "SOLIDITY CONTRACT FOR BNB SMART CHAIN", "BNB Smart Chain 的 Solidity 合约", "BNB 스마트 체인용 Solidity 컨트랙트", "BNB Smart Chain用Solidityコントラクト"],
+  ["Buat kontrak BEP-20", "Create a BEP-20 contract", "创建 BEP-20 合约", "BEP-20 컨트랙트 만들기", "BEP-20コントラクトを作成"],
+  ["Masukkan nama, simbol, dan jumlah supply awal. Aplikasi membuat sumber Solidity; deployment dilakukan melalui Remix dan wallet-mu.", "Enter a name, symbol, and initial supply. The app creates Solidity source; deployment is performed through Remix and your wallet.", "输入名称、符号和初始供应量。本应用生成 Solidity 源码；通过 Remix 和你的钱包进行部署。", "이름, 심볼, 초기 공급량을 입력하세요. 앱은 Solidity 소스를 만들며 Remix와 지갑으로 배포합니다.", "名前、シンボル、初期供給量を入力します。アプリがSolidityソースを生成し、Remixとウォレットでデプロイします。"],
+  ["Nama token...", "Token name...", "代币名称...", "토큰 이름...", "トークン名..."],
+  ["Simbol", "Symbol", "代币符号", "심볼", "シンボル"],
+  ["Supply awal (token)", "Initial supply (tokens)", "初始供应量（代币）", "초기 공급량 (토큰)", "初期供給量（トークン）"],
+  ["Supply harus bilangan bulat antara 1 dan 1.000.000.000.000.000.000 token.", "Supply must be a whole number from 1 to 1,000,000,000,000,000,000 tokens.", "供应量必须是 1 到 1,000,000,000,000,000,000 之间的整数。", "공급량은 1부터 1,000,000,000,000,000,000 사이의 정수여야 합니다.", "供給量は1から1,000,000,000,000,000,000までの整数にしてください。"],
+  ["Nama token tidak boleh kosong.", "Token name cannot be blank.", "代币名称不能为空。", "토큰 이름은 비워 둘 수 없습니다.", "トークン名は空欄にできません。"],
+  ["Buat kontrak Solidity", "Generate Solidity contract", "生成 Solidity 合约", "Solidity 컨트랙트 생성", "Solidityコントラクトを生成"],
+  ["Salin kode Solidity", "Copy Solidity code", "复制 Solidity 代码", "Solidity 코드 복사", "Solidityコードをコピー"],
+  ["Unduh file .sol", "Download .sol file", "下载 .sol 文件", ".sol 파일 다운로드", ".solファイルをダウンロード"],
+  ["Buka Remix", "Open Remix", "打开 Remix", "Remix 열기", "Remixを開く"],
+  ["Source Solidity", "Solidity source", "Solidity 源码", "Solidity 소스", "Solidityソース"],
+  ["Parameter constructor muncul setelah kode dibuat.", "Constructor parameters appear after the code is generated.", "生成代码后会显示构造函数参数。", "코드를 생성하면 생성자 매개변수가 표시됩니다.", "コード生成後にコンストラクター引数が表示されます。"],
+  ["Buat lalu unduh file QuantumBEP20.sol.", "Generate and download QuantumBEP20.sol.", "生成并下载 QuantumBEP20.sol。", "QuantumBEP20.sol을 생성하고 다운로드하세요.", "QuantumBEP20.solを生成してダウンロードします。"],
+  ["Buka Remix, impor file .sol, pilih compiler Solidity 0.8.24, lalu compile.", "Open Remix, import the .sol file, select Solidity compiler 0.8.24, then compile.", "打开 Remix，导入 .sol 文件，选择 Solidity 0.8.24 编译器并编译。", "Remix를 열고 .sol 파일을 가져와 Solidity 컴파일러 0.8.24를 선택한 뒤 컴파일하세요.", "Remixを開き、.solファイルを読み込み、Solidityコンパイラー0.8.24を選択してコンパイルします。"],
+  ["Di Remix pilih Injected Provider wallet dan jaringan BNB Chain, cek parameter constructor, lalu setujui deployment di wallet.", "In Remix, choose an injected wallet provider and BNB Chain network, verify constructor values, then approve deployment in your wallet.", "在 Remix 中选择注入的钱包提供程序和 BNB Chain 网络，核对构造参数，然后在钱包中批准部署。", "Remix에서 Injected Provider 지갑과 BNB Chain 네트워크를 선택하고 생성자 값을 확인한 뒤 지갑에서 배포를 승인하세요.", "RemixでInjected ProviderウォレットとBNB Chainネットワークを選び、コンストラクター値を確認してからウォレットでデプロイを承認します。"],
+  ["Belum ada kontrak. Isi semua kolom lalu buat kode Solidity.", "No contract yet. Complete all fields and generate the Solidity code.", "尚无合约。填写所有字段并生成 Solidity 代码。", "컨트랙트가 없습니다. 모든 항목을 입력하고 Solidity 코드를 생성하세요.", "コントラクトはまだありません。すべての項目を入力してSolidityコードを生成してください。"],
+  ["Kontrak BEP-20 dibuat di browser. Belum di-deploy ke blockchain.", "BEP-20 contract generated in the browser. It has not been deployed to a blockchain.", "已在浏览器中生成 BEP-20 合约，尚未部署到区块链。", "브라우저에서 BEP-20 컨트랙트를 생성했습니다. 블록체인에는 아직 배포되지 않았습니다.", "ブラウザーでBEP-20コントラクトを生成しました。ブロックチェーンにはまだデプロイされていません。"],
+  ["Kode tersalin. Buka Remix untuk kompilasi dan deployment setelah memeriksa kode.", "Code copied. Open Remix to compile and deploy after reviewing the code.", "代码已复制。检查代码后打开 Remix 进行编译和部署。", "코드를 복사했습니다. 코드를 검토한 후 Remix에서 컴파일하고 배포하세요.", "コードをコピーしました。コードを確認してからRemixでコンパイル・デプロイしてください。"],
+  ["Penyalinan otomatis gagal; kode dipilih agar bisa disalin manual.", "Automatic copy failed; the code is selected for manual copying.", "自动复制失败；已选中代码，可手动复制。", "자동 복사 실패. 수동 복사를 위해 코드를 선택했습니다.", "自動コピーに失敗しました。手動コピーできるようコードを選択しました。"],
+  ["File Solidity berhasil diunduh.", "Solidity file downloaded.", "Solidity 文件已下载。", "Solidity 파일을 다운로드했습니다.", "Solidityファイルをダウンロードしました。"],
+  ["BNB adalah aset native; token yang dibuat di BNB Smart Chain adalah kontrak BEP-20 dengan alamat kontrak baru. Supply ini tetap dan tidak memiliki fungsi mint/admin. Deployment sungguhan memerlukan wallet dan BNB untuk gas.", "BNB is the native asset; a token created on BNB Smart Chain is a BEP-20 contract with a new contract address. This supply is fixed with no mint/admin function. Real deployment requires a wallet and BNB for gas.", "BNB 是原生资产；在 BNB Smart Chain 创建的代币是具有新合约地址的 BEP-20 合约。此供应量固定且没有增发/管理员功能。实际部署需要钱包和 BNB 支付 gas。", "BNB는 네이티브 자산이며 BNB Smart Chain에서 만드는 토큰은 새 컨트랙트 주소를 가진 BEP-20 컨트랙트입니다. 공급량은 고정이고 민트/관리자 기능이 없습니다. 실제 배포에는 지갑과 가스비용 BNB가 필요합니다.", "BNBはネイティブ資産です。BNB Smart Chainで作成するトークンは新しいコントラクトアドレスを持つBEP-20コントラクトです。供給量は固定で、追加発行/管理者機能はありません。実際のデプロイにはウォレットとガス用BNBが必要です。"],
+  ["Remix adalah layanan pihak ketiga. Periksa source, network (BNB Chain mainnet atau testnet), supply, alamat wallet, dan estimasi gas sebelum menyetujui transaksi. Kode ini contoh sederhana, bukan audit keamanan.", "Remix is a third-party service. Verify the source, network (BNB Chain mainnet or testnet), supply, wallet address, and gas estimate before approving. This code is a simple example, not a security audit.", "Remix 是第三方服务。批准前请核对源码、网络（BNB Chain 主网或测试网）、供应量、钱包地址和 gas 估算。此代码仅为简单示例，未经安全审计。", "Remix는 타사 서비스입니다. 승인 전에 소스, 네트워크(BNB Chain 메인넷 또는 테스트넷), 공급량, 지갑 주소 및 가스 추정치를 확인하세요. 이 코드는 보안 감사가 아닌 간단한 예시입니다.", "Remixはサードパーティサービスです。承認前にソース、ネットワーク（BNB Chainメインネットまたはテストネット）、供給量、ウォレットアドレス、ガス見積もりを確認してください。このコードは監査済みではない簡単な例です。"],
+  ["Pilih permainan", "Choose a game", "选择游戏", "게임 선택", "ゲームを選択"],
+  ["Reaction Test", "Reaction Test", "反应测试", "반응 테스트", "反応テスト"],
+  ["Tebak Angka", "Number Guess", "猜数字", "숫자 맞히기", "数字当て"],
+  ["Math Sprint", "Math Sprint", "数学冲刺", "수학 스프린트", "計算スプリント"],
+  ["Batu Gunting Kertas", "Rock Paper Scissors", "石头剪刀布", "가위바위보", "じゃんけん"],
+  ["Tic-Tac-Toe", "Tic-Tac-Toe", "井字棋", "틱택토", "三目並べ"],
+  ["Memori Angka", "Number Memory", "数字记忆", "숫자 기억", "数字記憶"],
+  ["Tantangan Biner", "Binary Challenge", "二进制挑战", "2진수 챌린지", "2進数チャレンジ"],
+  ["Acak Kata", "Word Scramble", "单词重排", "단어 맞추기", "単語並べ替え"],
+  ["Urutan Warna", "Color Sequence", "颜色序列", "색상 순서", "色の順番"],
+  ["Kuis Quantum", "Quantum Quiz", "量子测验", "양자 퀴즈", "量子クイズ"],
+  ["Tunggu sinyal lalu klik secepat mungkin.", "Wait for the signal, then click as quickly as you can.", "等待信号，然后尽快点击。", "신호를 기다렸다가 최대한 빨리 클릭하세요.", "合図を待って、できるだけ早くクリックします。"],
+  ["Tebak angka rahasia dari 1 sampai 100.", "Guess the secret number from 1 to 100.", "猜出 1 到 100 之间的秘密数字。", "1부터 100 사이의 비밀 숫자를 맞히세요.", "1から100までの秘密の数字を当てます。"],
+  ["Jawab sepuluh soal hitung secepat mungkin.", "Answer ten arithmetic questions as quickly as you can.", "尽快回答十道算术题。", "열 개의 계산 문제를 최대한 빨리 푸세요.", "10問の計算問題にできるだけ早く答えます。"],
+  ["Pilih batu, gunting, atau kertas untuk melawan komputer.", "Choose rock, paper, or scissors to play against the computer.", "选择石头、剪刀或布与电脑对战。", "컴퓨터를 상대로 바위, 가위, 보를 선택하세요.", "コンピューターとじゃんけんをします。"],
+  ["Bergiliran pasang X dan O untuk mendapat tiga simbol sejajar.", "Take turns placing X and O to get three in a row.", "轮流放置 X 和 O，先连成一线者获胜。", "X와 O를 번갈아 놓아 세 개를 한 줄로 만드세요.", "XとOを交互に置き、3つ並べた方が勝ちです。"],
+  ["Ingat urutan angka yang makin panjang.", "Remember an increasingly longer sequence of digits.", "记住越来越长的数字序列。", "점점 길어지는 숫자 순서를 기억하세요.", "少しずつ長くなる数字の順番を覚えます。"],
+  ["Ubah angka desimal menjadi bilangan biner.", "Convert decimal numbers to binary.", "将十进制数字转换为二进制。", "10진수를 2진수로 변환하세요.", "10進数を2進数に変換します。"],
+  ["Susun kembali huruf untuk menemukan kata.", "Rearrange the letters to find the word.", "重新排列字母以找出单词。", "글자를 재배열해 단어를 찾으세요.", "文字を並べ替えて単語を見つけます。"],
+  ["Ulangi urutan warna yang ditampilkan.", "Repeat the displayed color sequence.", "重复显示的颜色序列。", "표시된 색상 순서를 반복하세요.", "表示された色の順番を繰り返します。"],
+  ["Jawab pertanyaan singkat seputar sains kuantum.", "Answer short questions about quantum science.", "回答量子科学简答题。", "양자 과학에 관한 짧은 질문에 답하세요.", "量子科学に関する短い質問に答えます。"],
   ["RAM host", "Host RAM", "主机内存", "호스트 RAM", "ホストRAM"],
   ["Uptime host", "Host uptime", "主机运行时间", "호스트 가동 시간", "ホスト稼働時間"],
   ["Tidak tersedia oleh PHP", "Not exposed by PHP", "PHP 未提供", "PHP에서 제공하지 않음", "PHPでは取得できません"],
@@ -535,6 +581,7 @@ const appDetails = {
   specs: { title: "Spesifikasi QPU", icon: "▧", iconClass: "specs-icon" },
   android: { title: "Android Simulator", icon: "◉", iconClass: "android-icon" },
   "token-launch": { title: "Solana Token Launch", icon: "◎", iconClass: "token-launch-icon" },
+  bep20: { title: "BEP-20 Token Creator", icon: "◆", iconClass: "bep20-icon" },
 };
 
 const windows = [...document.querySelectorAll(".window")];
@@ -681,6 +728,119 @@ document.querySelector("#token-launch-copy").addEventListener("click", async () 
     tokenLaunchSummary.select();
     setLocalizedText(tokenLaunchStatus, "Penyalinan otomatis gagal. Ringkasan dipilih agar bisa disalin manual.");
   }
+});
+
+const bep20Form = document.querySelector("#bep20-form");
+const bep20NameInput = document.querySelector("#bep20-name");
+const bep20Code = document.querySelector("#bep20-code");
+const bep20Status = document.querySelector("#bep20-status");
+const bep20Arguments = document.querySelector("#bep20-arguments");
+const bep20Source = `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+contract QuantumBEP20 {
+    string public name;
+    string public symbol;
+    uint8 public constant decimals = 18;
+    uint256 public totalSupply;
+
+    mapping(address => uint256) public balanceOf;
+    mapping(address => mapping(address => uint256)) public allowance;
+
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    event Approval(address indexed owner, address indexed spender, uint256 value);
+
+    constructor(string memory name_, string memory symbol_, uint256 initialSupply_) {
+        require(bytes(name_).length > 0, "name required");
+        require(bytes(symbol_).length > 0, "symbol required");
+        require(initialSupply_ > 0, "supply required");
+        uint256 scale = 10 ** uint256(decimals);
+        require(initialSupply_ <= type(uint256).max / scale, "supply too large");
+
+        name = name_;
+        symbol = symbol_;
+        totalSupply = initialSupply_ * scale;
+        balanceOf[msg.sender] = totalSupply;
+        emit Transfer(address(0), msg.sender, totalSupply);
+    }
+
+    function transfer(address to, uint256 value) external returns (bool) {
+        _transfer(msg.sender, to, value);
+        return true;
+    }
+
+    function approve(address spender, uint256 value) external returns (bool) {
+        allowance[msg.sender][spender] = value;
+        emit Approval(msg.sender, spender, value);
+        return true;
+    }
+
+    function transferFrom(address from, address to, uint256 value) external returns (bool) {
+        uint256 approved = allowance[from][msg.sender];
+        require(approved >= value, "allowance exceeded");
+        if (approved != type(uint256).max) {
+            allowance[from][msg.sender] = approved - value;
+            emit Approval(from, msg.sender, allowance[from][msg.sender]);
+        }
+        _transfer(from, to, value);
+        return true;
+    }
+
+    function _transfer(address from, address to, uint256 value) internal {
+        require(to != address(0), "invalid recipient");
+        uint256 balance = balanceOf[from];
+        require(balance >= value, "balance exceeded");
+        balanceOf[from] = balance - value;
+        balanceOf[to] += value;
+        emit Transfer(from, to, value);
+    }
+}`;
+
+bep20Form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!bep20NameInput.value.trim()) {
+    bep20NameInput.setCustomValidity("Nama token tidak boleh kosong.");
+    bep20NameInput.reportValidity();
+    return;
+  }
+  bep20NameInput.setCustomValidity("");
+  if (!bep20Form.reportValidity()) return;
+  const name = bep20NameInput.value.trim();
+  const symbol = document.querySelector("#bep20-symbol").value.trim().toUpperCase();
+  const supply = BigInt(document.querySelector("#bep20-supply").value);
+  bep20Code.value = bep20Source;
+  bep20Arguments.textContent = `Remix constructor inputs (name, symbol, initialSupply in whole tokens): ${JSON.stringify([name, symbol, supply.toString()])}`;
+  setLocalizedText(bep20Status, "Kontrak BEP-20 dibuat di browser. Belum di-deploy ke blockchain.");
+});
+
+document.querySelector("#bep20-copy").addEventListener("click", async () => {
+  if (!bep20Code.value) {
+    setLocalizedText(bep20Status, "Belum ada kontrak. Isi semua kolom lalu buat kode Solidity.");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(bep20Code.value);
+    setLocalizedText(bep20Status, "Kode tersalin. Buka Remix untuk kompilasi dan deployment setelah memeriksa kode.");
+  } catch (error) {
+    console.error("Unable to copy Solidity source:", error);
+    bep20Code.focus();
+    bep20Code.select();
+    setLocalizedText(bep20Status, "Penyalinan otomatis gagal; kode dipilih agar bisa disalin manual.");
+  }
+});
+
+document.querySelector("#bep20-download").addEventListener("click", () => {
+  if (!bep20Code.value) {
+    setLocalizedText(bep20Status, "Belum ada kontrak. Isi semua kolom lalu buat kode Solidity.");
+    return;
+  }
+  const blobUrl = URL.createObjectURL(new Blob([bep20Code.value], { type: "text/plain;charset=utf-8" }));
+  const downloadLink = document.createElement("a");
+  downloadLink.href = blobUrl;
+  downloadLink.download = "QuantumBEP20.sol";
+  downloadLink.click();
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+  setLocalizedText(bep20Status, "File Solidity berhasil diunduh.");
 });
 
 function minimizeWindow(windowElement) {
@@ -1694,8 +1854,436 @@ function revealGameCard(card) {
   }, 700);
 }
 
-document.querySelector("#restart-game").addEventListener("click", startPairsGame);
-startPairsGame();
+const gameModeSelect = document.querySelector("#game-mode-select");
+const gameTitle = document.querySelector("#game-title");
+const gameDescription = document.querySelector("#game-description");
+const gameWindowTitle = document.querySelector("#window-game .window-title");
+const gameTitlebar = document.querySelector("#window-game .window-titlebar");
+const gameScore = document.querySelector("#game-score");
+const miniGamePanel = document.querySelector("#mini-game-panel");
+let currentGameMode = "pairs";
+let miniGameTimeout;
+
+const gameModes = {
+  pairs: { title: "Qubit Pairs", description: "Temukan semua pasangan simbol. Mainkan dengan mouse, sentuhan, atau keyboard." },
+  reaction: { title: "Reaction Test", description: "Tunggu sinyal lalu klik secepat mungkin." },
+  guess: { title: "Tebak Angka", description: "Tebak angka rahasia dari 1 sampai 100." },
+  math: { title: "Math Sprint", description: "Jawab sepuluh soal hitung secepat mungkin." },
+  rps: { title: "Batu Gunting Kertas", description: "Pilih batu, gunting, atau kertas untuk melawan komputer." },
+  tictactoe: { title: "Tic-Tac-Toe", description: "Bergiliran pasang X dan O untuk mendapat tiga simbol sejajar." },
+  memory: { title: "Memori Angka", description: "Ingat urutan angka yang makin panjang." },
+  binary: { title: "Tantangan Biner", description: "Ubah angka desimal menjadi bilangan biner." },
+  scramble: { title: "Acak Kata", description: "Susun kembali huruf untuk menemukan kata." },
+  simon: { title: "Urutan Warna", description: "Ulangi urutan warna yang ditampilkan." },
+  trivia: { title: "Kuis Quantum", description: "Jawab pertanyaan singkat seputar sains kuantum." },
+};
+
+function setMiniGameStatus(message, replacements = {}) {
+  setLocalizedText(gameStatus, message, replacements);
+}
+
+function makeMiniGameButton(label, handler, className = "secondary-button") {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = className;
+  button.textContent = label;
+  button.addEventListener("click", handler);
+  return button;
+}
+
+function makeMiniGameQuestion(question) {
+  const element = document.createElement("p");
+  element.className = "mini-game-question";
+  element.textContent = question;
+  return element;
+}
+
+function createMiniGameInput(placeholder, onSubmit, { min, max, inputMode } = {}) {
+  const form = document.createElement("form");
+  form.className = "mini-game-form";
+  const input = document.createElement("input");
+  input.type = min !== undefined || max !== undefined ? "number" : "text";
+  input.placeholder = placeholder;
+  input.required = true;
+  if (min !== undefined) input.min = String(min);
+  if (max !== undefined) input.max = String(max);
+  if (inputMode) input.inputMode = inputMode;
+  const submit = document.createElement("button");
+  submit.type = "submit";
+  submit.className = "primary-button";
+  submit.textContent = "Periksa";
+  form.append(input, submit);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (form.reportValidity()) onSubmit(input.value.trim(), input);
+  });
+  return form;
+}
+
+function renderReactionGame() {
+  miniGamePanel.replaceChildren();
+  let state = "ready";
+  let startedAt = 0;
+  const button = makeMiniGameButton("Mulai", () => {
+    if (state === "ready") {
+      state = "waiting";
+      button.textContent = "Tunggu sinyal…";
+      setMiniGameStatus("Siap… tunggu sampai tombol berubah.");
+      miniGameTimeout = setTimeout(() => {
+        state = "go";
+        startedAt = performance.now();
+        button.textContent = "KLIK SEKARANG!";
+        button.classList.add("reaction-ready");
+      }, 1500 + Math.random() * 2500);
+    } else if (state === "waiting") {
+      clearTimeout(miniGameTimeout);
+      state = "ready";
+      button.textContent = "Mulai";
+      setMiniGameStatus("Terlalu cepat! Tekan mulai dan tunggu sinyal.");
+    } else {
+      const reactionTime = Math.round(performance.now() - startedAt);
+      state = "ready";
+      button.textContent = "Mulai lagi";
+      button.classList.remove("reaction-ready");
+      setMiniGameStatus("Waktu reaksimu: {time} ms.", { time: reactionTime });
+    }
+  }, "primary-button reaction-button");
+  miniGamePanel.append(button);
+  setMiniGameStatus("Tekan mulai, lalu jangan klik sebelum sinyal muncul.");
+}
+
+function renderGuessNumberGame() {
+  miniGamePanel.replaceChildren();
+  const target = 1 + Math.floor(Math.random() * 100);
+  let attempts = 0;
+  const form = createMiniGameInput("1–100", (rawValue, input) => {
+    const guess = Number(rawValue);
+    attempts += 1;
+    if (guess === target) {
+      setMiniGameStatus("Benar! Angka ditemukan dalam {attempts} tebakan.", { attempts });
+      input.disabled = true;
+      form.querySelector("button").disabled = true;
+    } else {
+      setMiniGameStatus(guess < target ? "Terlalu rendah. Coba lagi." : "Terlalu tinggi. Coba lagi.");
+      input.value = "";
+      input.focus();
+    }
+  }, { min: 1, max: 100 });
+  miniGamePanel.append(form);
+  setMiniGameStatus("Masukkan tebakan dari 1 sampai 100.");
+}
+
+function renderMathGame() {
+  miniGamePanel.replaceChildren();
+  let round = 0;
+  let score = 0;
+  const showQuestion = () => {
+    if (round === 10) {
+      miniGamePanel.replaceChildren(makeMiniGameQuestion(`Selesai! Skor akhir: ${score}/10.`));
+      setMiniGameStatus("Tekan main lagi untuk mengulang Math Sprint.");
+      return;
+    }
+    round += 1;
+    const left = 2 + Math.floor(Math.random() * 19);
+    const right = 1 + Math.floor(Math.random() * 20);
+    const answer = left + right;
+    const candidates = [...new Set([answer, answer + 1 + Math.floor(Math.random() * 6), answer - 1 - Math.floor(Math.random() * 5), Math.max(0, answer - 2 - Math.floor(Math.random() * 5))])];
+    while (candidates.length < 4) candidates.push(answer + candidates.length + 2);
+    candidates.sort(() => Math.random() - 0.5);
+    miniGamePanel.replaceChildren(makeMiniGameQuestion(`${left} + ${right} = ?  (${round}/10)`));
+    setMiniGameStatus("Pilih jawaban yang benar.");
+    const choices = document.createElement("div");
+    choices.className = "mini-game-choices";
+    candidates.forEach((candidate) => choices.append(makeMiniGameButton(String(candidate), () => {
+      if (candidate === answer) {
+        score += 1;
+        setMiniGameStatus(`Benar! Skor ${score}.`);
+      } else {
+        setMiniGameStatus(`Belum tepat. Jawabannya ${answer}.`);
+      }
+      choices.querySelectorAll("button").forEach((button) => { button.disabled = true; });
+      miniGameTimeout = setTimeout(showQuestion, 650);
+    })));
+    miniGamePanel.append(choices);
+  };
+  showQuestion();
+}
+
+function renderRockPaperScissorsGame() {
+  miniGamePanel.replaceChildren();
+  let wins = 0;
+  let losses = 0;
+  const options = ["Batu", "Gunting", "Kertas"];
+  options.forEach((choice) => miniGamePanel.append(makeMiniGameButton(choice, () => {
+    const computer = options[Math.floor(Math.random() * options.length)];
+    const outcome = choice === computer ? "Seri" : (
+      (choice === "Batu" && computer === "Gunting")
+      || (choice === "Gunting" && computer === "Kertas")
+      || (choice === "Kertas" && computer === "Batu") ? "Menang" : "Kalah"
+    );
+    if (outcome === "Menang") wins += 1;
+    if (outcome === "Kalah") losses += 1;
+    setMiniGameStatus(`Kamu ${choice}, komputer ${computer}: ${outcome}. Skor ${wins} menang, ${losses} kalah.`);
+  })));
+  setMiniGameStatus("Pilih salah satu untuk bermain melawan komputer.");
+}
+
+function renderTicTacToeGame() {
+  miniGamePanel.replaceChildren();
+  const cells = Array(9).fill("");
+  const grid = document.createElement("div");
+  grid.className = "tic-tac-toe-board";
+  let finished = false;
+  const winningLines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  const winner = () => winningLines.find((line) => cells[line[0]] && line.every((index) => cells[index] === cells[line[0]]));
+  const draw = () => cells.every(Boolean);
+  const finish = (message) => {
+    finished = true;
+    setMiniGameStatus(message);
+    grid.querySelectorAll("button").forEach((cell) => { cell.disabled = true; });
+  };
+  cells.forEach((_, index) => {
+    const cell = makeMiniGameButton("", () => {
+      if (finished || cells[index]) return;
+      cells[index] = "X";
+      cell.textContent = "X";
+      if (winner()) return finish("Kamu menang! Tekan main lagi untuk ronde baru.");
+      if (draw()) return finish("Seri! Tekan main lagi untuk ronde baru.");
+      const available = cells.map((value, cellIndex) => value ? -1 : cellIndex).filter((cellIndex) => cellIndex >= 0);
+      const computerIndex = available[Math.floor(Math.random() * available.length)];
+      cells[computerIndex] = "O";
+      grid.children[computerIndex].textContent = "O";
+      if (winner()) return finish("Komputer menang. Tekan main lagi untuk mencoba lagi.");
+      if (draw()) return finish("Seri! Tekan main lagi untuk ronde baru.");
+      setMiniGameStatus("Giliranmu: pilih kotak kosong.");
+    }, "tic-tac-toe-cell");
+    cell.setAttribute("aria-label", `Kotak ${index + 1}`);
+    grid.append(cell);
+  });
+  miniGamePanel.append(grid);
+  setMiniGameStatus("Kamu X, komputer O. Pilih kotak untuk memulai.");
+}
+
+function renderNumberMemoryGame() {
+  miniGamePanel.replaceChildren();
+  let length = 3;
+  let sequence = "";
+  const display = makeMiniGameQuestion("");
+  const form = createMiniGameInput("Ketik urutan angka", (value, input) => {
+    if (value === sequence) {
+      length += 1;
+      setMiniGameStatus(`Benar! Siap untuk urutan sepanjang ${length}.`);
+      input.value = "";
+      miniGameTimeout = setTimeout(showSequence, 700);
+    } else {
+      setMiniGameStatus(`Selesai di level ${length - 1}. Urutannya ${sequence}. Tekan main lagi.`);
+      input.disabled = true;
+      form.querySelector("button").disabled = true;
+    }
+  }, { inputMode: "numeric" });
+  function showSequence() {
+    sequence = Array.from({ length }, () => Math.floor(Math.random() * 10)).join("");
+    display.textContent = sequence;
+    form.hidden = true;
+    setMiniGameStatus("Hafalkan urutan ini…");
+    miniGameTimeout = setTimeout(() => {
+      display.textContent = "••••••";
+      form.hidden = false;
+      form.querySelector("input").focus();
+      setMiniGameStatus("Masukkan angka yang tadi ditampilkan.");
+    }, 1200 + length * 180);
+  }
+  miniGamePanel.append(display, form);
+  showSequence();
+}
+
+function renderBinaryGame() {
+  miniGamePanel.replaceChildren();
+  let questionNumber = 0;
+  let score = 0;
+  const showQuestion = () => {
+    if (questionNumber === 10) {
+      miniGamePanel.replaceChildren(makeMiniGameQuestion(`Selesai! Skor akhir: ${score}/10.`));
+      setMiniGameStatus("Tekan main lagi untuk ronde baru.");
+      return;
+    }
+    questionNumber += 1;
+    const decimal = Math.floor(Math.random() * 32);
+    const answer = decimal.toString(2);
+    const candidates = new Set([answer]);
+    while (candidates.size < 4) candidates.add(Math.floor(Math.random() * 32).toString(2));
+    const options = [...candidates].sort(() => Math.random() - 0.5);
+    miniGamePanel.replaceChildren(makeMiniGameQuestion(`Ubah desimal ${decimal} ke biner (${questionNumber}/10).`));
+    setMiniGameStatus("Pilih representasi biner yang benar.");
+    const choices = document.createElement("div");
+    choices.className = "mini-game-choices";
+    options.forEach((option) => choices.append(makeMiniGameButton(option, () => {
+      if (option === answer) {
+        score += 1;
+        setMiniGameStatus(`Benar! Skor ${score}.`);
+      } else {
+        setMiniGameStatus(`Belum tepat. Jawabannya ${answer}.`);
+      }
+      choices.querySelectorAll("button").forEach((button) => { button.disabled = true; });
+      miniGameTimeout = setTimeout(showQuestion, 650);
+    })));
+    miniGamePanel.append(choices);
+  };
+  showQuestion();
+}
+
+function renderWordScrambleGame() {
+  miniGamePanel.replaceChildren();
+  const words = ["QUANTUM", "QUBIT", "PHOTON", "ENTANGLE", "SUPERPOSITION", "ORBIT"];
+  let currentWord = "";
+  const question = makeMiniGameQuestion("");
+  const form = createMiniGameInput("Ketik kata yang benar", (value, input) => {
+    if (value.toUpperCase() === currentWord) {
+      setMiniGameStatus("Tepat! Kata berikutnya siap.");
+      input.value = "";
+      miniGameTimeout = setTimeout(nextWord, 650);
+    } else {
+      setMiniGameStatus("Belum tepat. Coba lagi.");
+      input.select();
+    }
+  });
+  function nextWord() {
+    currentWord = words[Math.floor(Math.random() * words.length)];
+    let shuffled = [...currentWord].sort(() => Math.random() - 0.5).join("");
+    if (shuffled === currentWord) shuffled = `${currentWord.slice(1)}${currentWord[0]}`;
+    question.textContent = `Susun huruf: ${shuffled}`;
+    setMiniGameStatus("Ketik kata yang benar lalu tekan Periksa.");
+    form.querySelector("input").focus();
+  }
+  miniGamePanel.append(question, form);
+  nextWord();
+}
+
+function renderSimonGame() {
+  miniGamePanel.replaceChildren();
+  const colors = ["Merah", "Biru", "Hijau", "Kuning"];
+  let sequence = [];
+  let progress = 0;
+  let acceptingInput = false;
+  const display = makeMiniGameQuestion("");
+  const buttons = document.createElement("div");
+  buttons.className = "simon-buttons";
+  const showSequence = () => {
+    acceptingInput = false;
+    progress = 0;
+    display.textContent = sequence.join(" · ");
+    setMiniGameStatus("Hafalkan urutan warna…");
+    miniGameTimeout = setTimeout(() => {
+      display.textContent = "Ulangi urutan";
+      acceptingInput = true;
+      setMiniGameStatus("Pilih warna dengan urutan yang sama.");
+    }, 1200 + sequence.length * 250);
+  };
+  colors.forEach((color, index) => {
+    const button = makeMiniGameButton(color, () => {
+      if (!acceptingInput) return;
+      if (sequence[progress] !== color) {
+        acceptingInput = false;
+        setMiniGameStatus(`Salah. Kamu mencapai level ${sequence.length - 1}. Tekan main lagi.`);
+        buttons.querySelectorAll("button").forEach((item) => { item.disabled = true; });
+        return;
+      }
+      progress += 1;
+      if (progress === sequence.length) {
+        sequence.push(colors[Math.floor(Math.random() * colors.length)]);
+        setMiniGameStatus("Benar! Urutannya bertambah.");
+        miniGameTimeout = setTimeout(showSequence, 650);
+      }
+    });
+    button.classList.add(`simon-color-${index}`);
+    buttons.append(button);
+  });
+  miniGamePanel.append(display, buttons);
+  sequence = [colors[Math.floor(Math.random() * colors.length)], colors[Math.floor(Math.random() * colors.length)], colors[Math.floor(Math.random() * colors.length)]];
+  showSequence();
+}
+
+function renderQuantumTriviaGame() {
+  miniGamePanel.replaceChildren();
+  const questions = [
+    { question: "Apa gambaran sederhana superposisi?", options: ["Kombinasi beberapa keadaan", "Qubit selalu bernilai 0", "Qubit mati", "Gerbang klasik"], answer: 0 },
+    { question: "Apa yang terjadi saat qubit diukur?", options: ["Diperoleh hasil pengukuran", "Otomatis menjadi dua qubit", "Tidak ada perubahan apa pun", "Komputer dimatikan"], answer: 0 },
+    { question: "Gerbang Hadamard pada |0⟩ biasanya menghasilkan…", options: ["Superposisi", "Penghapusan qubit", "Bit memori", "Koneksi internet"], answer: 0 },
+    { question: "Apakah aplikasi ini tersambung ke QPU fisik?", options: ["Tidak, ini simulasi browser", "Ya, selalu", "Hanya saat offline", "Hanya di XAMPP"], answer: 0 },
+    { question: "Apa itu keterikatan kuantum secara ringkas?", options: ["Korelasi keadaan antarpartikel", "Jenis kabel komputer", "Nama mata uang", "Pengukuran RAM"], answer: 0 },
+  ];
+  let index = 0;
+  let score = 0;
+  const showQuestion = () => {
+    if (index === questions.length) {
+      miniGamePanel.replaceChildren(makeMiniGameQuestion(`Kuis selesai! Skor: ${score}/${questions.length}.`));
+      setMiniGameStatus("Tekan main lagi untuk mencoba kuis kembali.");
+      return;
+    }
+    const item = questions[index];
+    miniGamePanel.replaceChildren(makeMiniGameQuestion(`${index + 1}/${questions.length}. ${item.question}`));
+    const choices = document.createElement("div");
+    choices.className = "mini-game-choices";
+    const correctAnswer = item.options[item.answer];
+    const shuffledOptions = [...item.options].sort(() => Math.random() - 0.5);
+    setMiniGameStatus("Pilih jawaban yang benar.");
+    shuffledOptions.forEach((option) => choices.append(makeMiniGameButton(option, () => {
+      if (option === correctAnswer) {
+        score += 1;
+        setMiniGameStatus("Benar!");
+      } else {
+        setMiniGameStatus("Belum tepat. Simak penjelasan di Quantum Lab.");
+      }
+      index += 1;
+      choices.querySelectorAll("button").forEach((button) => { button.disabled = true; });
+      miniGameTimeout = setTimeout(showQuestion, 700);
+    })));
+    miniGamePanel.append(choices);
+  };
+  showQuestion();
+}
+
+function startMiniGame(mode) {
+  switch (mode) {
+    case "reaction": renderReactionGame(); break;
+    case "guess": renderGuessNumberGame(); break;
+    case "math": renderMathGame(); break;
+    case "rps": renderRockPaperScissorsGame(); break;
+    case "tictactoe": renderTicTacToeGame(); break;
+    case "memory": renderNumberMemoryGame(); break;
+    case "binary": renderBinaryGame(); break;
+    case "scramble": renderWordScrambleGame(); break;
+    case "simon": renderSimonGame(); break;
+    case "trivia": renderQuantumTriviaGame(); break;
+    default: throw new Error(`Unknown game mode: ${mode}`);
+  }
+}
+
+function activateGame(mode) {
+  if (!gameModes[mode]) return;
+  clearTimeout(gameMismatchTimer);
+  clearTimeout(miniGameTimeout);
+  currentGameMode = mode;
+  gameModeSelect.value = mode;
+  setLocalizedText(gameTitle, gameModes[mode].title);
+  setLocalizedText(gameWindowTitle, gameModes[mode].title);
+  setLocalizedText(gameDescription, gameModes[mode].description);
+  gameTitlebar.setAttribute("aria-label", `${translate(gameModes[mode].title)}. Use arrow keys to move this window.`);
+  const isPairsGame = mode === "pairs";
+  gameBoard.hidden = !isPairsGame;
+  gameScore.hidden = !isPairsGame;
+  miniGamePanel.hidden = isPairsGame;
+  if (isPairsGame) {
+    startPairsGame();
+  } else {
+    miniGamePanel.replaceChildren();
+    startMiniGame(mode);
+  }
+}
+
+gameModeSelect.addEventListener("change", () => activateGame(gameModeSelect.value));
+document.querySelector("#restart-game").addEventListener("click", () => activateGame(currentGameMode));
+activateGame("pairs");
 
 const encoder = new TextEncoder();
 const signatureResult = document.querySelector("#signature-result");

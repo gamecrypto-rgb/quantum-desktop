@@ -1,6 +1,6 @@
 # Quantum Desktop
 
-Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pusat edukasi keamanan pascakuantum, Chrome-style browser preview, File Explorer berbasis file picker, terminal virtual, game pasangan, simulasi paper trading, spesifikasi simulator, dan Catatan. Antarmuka tersedia dalam Bahasa Indonesia, Inggris, Mandarin Sederhana, Korea, dan Jepang; tata letak dapat mengikuti layar otomatis atau dipilih manual dalam mode Desktop/Mobile. Jendela bisa dipindah dengan mouse/sentuh atau fokuskan title bar lalu gunakan tombol panah; keyboard menyediakan `Alt+F4`, `Ctrl+L`, dan `Ctrl+Alt+1–9` untuk pintasan aplikasi.
+Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pusat edukasi keamanan pascakuantum, Chrome-style browser preview, File Explorer berbasis file picker, terminal virtual, 12 game offline, simulasi paper trading, spesifikasi simulator, dan Catatan. Antarmuka tersedia dalam Bahasa Indonesia, Inggris, Mandarin Sederhana, Korea, dan Jepang; tata letak dapat mengikuti layar otomatis atau dipilih manual dalam mode Desktop/Mobile. Jendela bisa dipindah dengan mouse/sentuh atau fokuskan title bar lalu gunakan tombol panah; keyboard menyediakan `Alt+F4`, `Ctrl+L`, dan `Ctrl+Alt+1–9` untuk pintasan aplikasi.
 
 ## Aplikasi
 
@@ -12,7 +12,7 @@ Quantum workstation web interaktif dengan simulator qubit, kalkulator crypto, pu
 - **Chrome** — pratinjau web bergaya browser di dalam simulasi, dengan pintasan Wikipedia dan peta OpenStreetMap untuk iframe. Mesin pencari seperti Google dan DuckDuckGo biasanya menolak tampilan tertanam; buka situs tersebut di tab browser perangkat. Ini bukan Google Chrome atau mesin browser mandiri.
 - **File Explorer** — mencantumkan hanya file yang dipilih manual lewat file picker browser. File tidak diunggah; pratinjau teks aman dibatasi 1 MB.
 - **Terminal** — shell virtual terbatas (`help`, `about`, `status`, `date`, `pwd`, `ls`, `clear`, `echo`). Tidak menjalankan perintah OS atau mengakses file perangkat.
-- **Games** — 11 mini-game offline: Qubit Pairs, Reaction Test, Tebak Angka, Math Sprint, Batu Gunting Kertas, Tic-Tac-Toe, Memori Angka, Tantangan Biner, Acak Kata, Urutan Warna, dan Kuis Quantum.
+- **Games** — 12 game offline, termasuk **Omenfire**, game shooter arcade 2D dengan 100 gelombang, kontrol keyboard dan tombol sentuh. Buka langsung di [Omenfire](https://quantumdeskrip.github.io/quantum-desktop/#omenfire).
 - **Paper Trading** — latihan beli/jual dengan saldo virtual USD 10.000 dan harga pasar publik bila tersedia. Tidak terhubung ke exchange/wallet dan tidak mengirim order.
 - **Daftar Tugas** — tambah, tandai selesai, filter, dan hapus tugas; tersimpan lokal di browser.
 - **Timer Fokus** — timer Pomodoro dengan sesi fokus 25 menit, istirahat 5 menit, dan jumlah sesi selesai.
@@ -59,4 +59,4 @@ Server akan mencetak alamat LAN PC host. Buka alamat tersebut di ponsel/PC lain 
 
 ## GitHub Pages
 
-Workflow pada `.github/workflows/pages.yml` menerbitkan situs secara otomatis setiap ada push ke branch `main`. **Settings → Pages → Build and deployment → Source** diatur ke **GitHub Actions**. Situs repository ini tersedia di `https://quantum-rgb1.github.io/quantum-desktop/`.
+Workflow pada `.github/workflows/pages.yml` menerbitkan situs secara otomatis setiap ada push ke branch `main`. **Settings → Pages → Build and deployment → Source** diatur ke **GitHub Actions**. Situs repository ini tersedia di `https://quantumdeskrip.github.io/quantum-desktop/`. URL langsung Omenfire: `https://quantumdeskrip.github.io/quantum-desktop/#omenfire`.

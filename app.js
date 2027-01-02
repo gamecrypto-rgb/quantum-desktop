@@ -73,6 +73,9 @@ const localeRows = [
   ["Acak Kata", "Word Scramble", "单词重排", "단어 맞추기", "単語並べ替え"],
   ["Urutan Warna", "Color Sequence", "颜色序列", "색상 순서", "色の順番"],
   ["Kuis Quantum", "Quantum Quiz", "量子测验", "양자 퀴즈", "量子クイズ"],
+  ["Omenfire · 2D", "Omenfire · 2D", "Omenfire · 2D", "Omenfire · 2D", "Omenfire · 2D"],
+  ["Omenfire", "Omenfire", "Omenfire", "Omenfire", "Omenfire"],
+  ["Tembak drone, bertahan, dan taklukkan 100 gelombang. Gerak: WASD/panah · Tembak: spasi.", "Shoot drones, survive, and conquer 100 waves. Move: WASD/arrows · Fire: Space.", "击落无人机、坚持生存并征服 100 波。移动：WASD/方向键 · 射击：空格。", "드론을 쏘고 살아남아 100개 웨이브를 정복하세요. 이동: WASD/방향키 · 발사: 스페이스.", "ドローンを撃ち、100ウェーブを生き抜こう。移動: WASD/矢印キー · 発射: Space。"],
   ["Tunggu sinyal lalu klik secepat mungkin.", "Wait for the signal, then click as quickly as you can.", "等待信号，然后尽快点击。", "신호를 기다렸다가 최대한 빨리 클릭하세요.", "合図を待って、できるだけ早くクリックします。"],
   ["Tebak angka rahasia dari 1 sampai 100.", "Guess the secret number from 1 to 100.", "猜出 1 到 100 之间的秘密数字。", "1부터 100 사이의 비밀 숫자를 맞히세요.", "1から100までの秘密の数字を当てます。"],
   ["Jawab sepuluh soal hitung secepat mungkin.", "Answer ten arithmetic questions as quickly as you can.", "尽快回答十道算术题。", "열 개의 계산 문제를 최대한 빨리 푸세요.", "10問の計算問題にできるだけ早く答えます。"],
@@ -1876,6 +1879,7 @@ const gameModes = {
   scramble: { title: "Acak Kata", description: "Susun kembali huruf untuk menemukan kata." },
   simon: { title: "Urutan Warna", description: "Ulangi urutan warna yang ditampilkan." },
   trivia: { title: "Kuis Quantum", description: "Jawab pertanyaan singkat seputar sains kuantum." },
+  omenfire: { title: "Omenfire", description: "Tembak drone, bertahan, dan taklukkan 100 gelombang. Gerak: WASD/panah · Tembak: spasi." },
 };
 
 function setMiniGameStatus(message, replacements = {}) {
@@ -2243,6 +2247,275 @@ function renderQuantumTriviaGame() {
   showQuestion();
 }
 
+let omenfireCleanup = () => {};
+
+function renderOmenfireGame() {
+  omenfireCleanup();
+  miniGamePanel.replaceChildren();
+
+  const shell = document.createElement("div");
+  shell.className = "omenfire-shell";
+  const canvas = document.createElement("canvas");
+  canvas.className = "omenfire-canvas";
+  canvas.width = 720;
+  canvas.height = 390;
+  canvas.tabIndex = 0;
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", "Arena Omenfire: bergerak dengan WASD atau tombol panah, tembak dengan spasi");
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas 2D is not available.");
+
+  const controls = document.createElement("div");
+  controls.className = "omenfire-controls";
+  const status = document.createElement("p");
+  status.className = "omenfire-help";
+  status.textContent = "Tekan Mulai. Gerak: WASD/panah · Tembak: spasi";
+  const startButton = makeMiniGameButton("Mulai Omenfire", () => {}, "primary-button omenfire-start");
+  const pad = document.createElement("div");
+  pad.className = "omenfire-pad";
+  const directionButtons = [
+    ["up", "↑", "Atas"],
+    ["left", "←", "Kiri"],
+    ["down", "↓", "Bawah"],
+    ["right", "→", "Kanan"],
+  ];
+  const held = new Set();
+  let frame = 0;
+  let lastTime = 0;
+  let state;
+  let cleaned = false;
+
+  const makeState = () => ({
+    player: { x: canvas.width / 2, y: canvas.height / 2, hp: 3, invulnerable: 0 },
+    enemies: [],
+    bullets: [],
+    wave: 1,
+    score: 0,
+    spawned: 0,
+    spawnClock: 0,
+    nextWaveClock: 0,
+    running: false,
+    over: false,
+    won: false,
+    fireClock: 0,
+  });
+  state = makeState();
+
+  function draw() {
+    const { width, height } = canvas;
+    context.fillStyle = "#07131d";
+    context.fillRect(0, 0, width, height);
+    context.strokeStyle = "rgba(63, 125, 151, .15)";
+    context.lineWidth = 1;
+    for (let x = 0; x < width; x += 36) {
+      context.beginPath(); context.moveTo(x, 0); context.lineTo(x, height); context.stroke();
+    }
+    for (let y = 0; y < height; y += 36) {
+      context.beginPath(); context.moveTo(0, y); context.lineTo(width, y); context.stroke();
+    }
+    context.fillStyle = "#9be8de";
+    context.font = "bold 14px ui-monospace, monospace";
+    context.fillText(`WAVE ${Math.min(state.wave, 100).toString().padStart(2, "0")} / 100`, 18, 26);
+    context.fillStyle = "#ffd166";
+    context.fillText(`SCORE ${state.score}`, 18, 48);
+    context.fillStyle = "#ff7285";
+    context.fillText(`HP ${"♥".repeat(Math.max(0, state.player.hp))}`, width - 98, 26);
+
+    for (const bullet of state.bullets) {
+      context.fillStyle = "#ffda79";
+      context.fillRect(bullet.x - 3, bullet.y - 3, 6, 6);
+    }
+    for (const enemy of state.enemies) {
+      context.fillStyle = "#ff526e";
+      context.fillRect(enemy.x - 9, enemy.y - 9, 18, 18);
+      context.fillStyle = "#ffb3bf";
+      context.fillRect(enemy.x - 3, enemy.y - 3, 6, 6);
+    }
+    const player = state.player;
+    if (player.invulnerable <= 0 || Math.floor(player.invulnerable * 12) % 2 === 0) {
+      context.fillStyle = "#6df2d5";
+      context.fillRect(player.x - 10, player.y - 10, 20, 20);
+      context.fillStyle = "#e9fffa";
+      context.fillRect(player.x - 3, player.y - 3, 6, 6);
+    }
+    if (!state.running) {
+      context.fillStyle = "rgba(3, 10, 18, .65)";
+      context.fillRect(0, 0, width, height);
+      context.fillStyle = "#f4ffff";
+      context.textAlign = "center";
+      context.font = "bold 25px ui-monospace, monospace";
+      context.fillText(state.won ? "SEKTOR AMAN" : state.over ? "GAME OVER" : "OMENFIRE", width / 2, height / 2 - 8);
+      context.font = "13px ui-monospace, monospace";
+      context.fillStyle = "#a8c3ce";
+      context.fillText(state.won ? "100 gelombang berhasil ditaklukkan" : "Hancurkan drone dan bertahan hidup", width / 2, height / 2 + 20);
+      context.textAlign = "start";
+    }
+  }
+
+  function updateStatus() {
+    if (state.won) status.textContent = `Kemenangan! Kamu menaklukkan 100 gelombang dengan skor ${state.score}.`;
+    else if (state.over) status.textContent = `Game over di gelombang ${state.wave}. Skor: ${state.score}. Tekan mulai untuk mencoba lagi.`;
+    else status.textContent = `Gelombang ${state.wave}/100 · Skor ${state.score} · Nyawa ${state.player.hp}`;
+  }
+
+  function spawnEnemy() {
+    const edge = Math.floor(Math.random() * 4);
+    const x = edge < 2 ? Math.random() * canvas.width : (edge === 2 ? -12 : canvas.width + 12);
+    const y = edge >= 2 ? Math.random() * canvas.height : (edge === 0 ? -12 : canvas.height + 12);
+    state.enemies.push({ x, y, speed: 36 + Math.min(state.wave * 1.2, 90) });
+    state.spawned += 1;
+  }
+
+  function startGame() {
+    state = makeState();
+    state.running = true;
+    held.clear();
+    lastTime = performance.now();
+    startButton.textContent = "Mulai ulang";
+    canvas.focus();
+    updateStatus();
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function handleKeyDown(event) {
+    const key = event.key.toLowerCase();
+    const supported = ["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d", " "];
+    if (!supported.includes(key) || !state.running) return;
+    event.preventDefault();
+    held.add(key);
+  }
+
+  function handleKeyUp(event) {
+    held.delete(event.key.toLowerCase());
+  }
+
+  for (const [direction, label, accessibleName] of directionButtons) {
+    const button = makeMiniGameButton(label, () => {}, "omenfire-direction");
+    button.setAttribute("aria-label", accessibleName);
+    button.dataset.direction = direction;
+    const key = { up: "arrowup", down: "arrowdown", left: "arrowleft", right: "arrowright" }[direction];
+    button.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      held.add(key);
+      button.setPointerCapture(event.pointerId);
+    });
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+      button.addEventListener(type, () => held.delete(key));
+    }
+    pad.append(button);
+  }
+  const fireButton = makeMiniGameButton("TEMBAK", () => {}, "omenfire-fire");
+  fireButton.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    held.add(" ");
+    fireButton.setPointerCapture(event.pointerId);
+  });
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    fireButton.addEventListener(type, () => held.delete(" "));
+  }
+  controls.append(pad, fireButton);
+  shell.append(canvas, controls, status, startButton);
+  miniGamePanel.append(shell);
+
+  function tick(now) {
+    frame = 0;
+    if (cleaned || !state.running) return;
+    const delta = Math.min((now - lastTime) / 1000, 0.04);
+    lastTime = now;
+    const player = state.player;
+    const up = held.has("arrowup") || held.has("w");
+    const down = held.has("arrowdown") || held.has("s");
+    const left = held.has("arrowleft") || held.has("a");
+    const right = held.has("arrowright") || held.has("d");
+    const movement = Math.hypot(Number(right) - Number(left), Number(down) - Number(up)) || 1;
+    player.x = Math.max(12, Math.min(canvas.width - 12, player.x + ((Number(right) - Number(left)) / movement) * 190 * delta));
+    player.y = Math.max(56, Math.min(canvas.height - 12, player.y + ((Number(down) - Number(up)) / movement) * 190 * delta));
+    player.invulnerable = Math.max(0, player.invulnerable - delta);
+    state.fireClock -= delta;
+    state.spawnClock -= delta;
+    state.nextWaveClock = Math.max(0, state.nextWaveClock - delta);
+
+    const enemiesPerWave = Math.min(4 + Math.floor((state.wave - 1) / 8), 10);
+    if (state.spawned < enemiesPerWave && state.spawnClock <= 0) {
+      spawnEnemy();
+      state.spawnClock = 0.6;
+    }
+    if (held.has(" ") && state.fireClock <= 0 && state.enemies.length > 0) {
+      const target = state.enemies.reduce((nearest, enemy) => {
+        const distance = Math.hypot(enemy.x - player.x, enemy.y - player.y);
+        return !nearest || distance < nearest.distance ? { enemy, distance } : nearest;
+      }, null).enemy;
+      const angle = Math.atan2(target.y - player.y, target.x - player.x);
+      state.bullets.push({ x: player.x, y: player.y, vx: Math.cos(angle) * 380, vy: Math.sin(angle) * 380 });
+      state.fireClock = 0.22;
+    }
+
+    for (const enemy of state.enemies) {
+      const angle = Math.atan2(player.y - enemy.y, player.x - enemy.x);
+      enemy.x += Math.cos(angle) * enemy.speed * delta;
+      enemy.y += Math.sin(angle) * enemy.speed * delta;
+      if (player.invulnerable <= 0 && Math.hypot(enemy.x - player.x, enemy.y - player.y) < 18) {
+        player.hp -= 1;
+        player.invulnerable = 1.1;
+        enemy.x = -100;
+        if (player.hp <= 0) {
+          state.running = false;
+          state.over = true;
+          startButton.textContent = "Coba lagi";
+        }
+      }
+    }
+    state.enemies = state.enemies.filter((enemy) => enemy.x > -40);
+    for (const bullet of state.bullets) {
+      bullet.x += bullet.vx * delta;
+      bullet.y += bullet.vy * delta;
+      const targetIndex = state.enemies.findIndex((enemy) => Math.hypot(enemy.x - bullet.x, enemy.y - bullet.y) < 13);
+      if (targetIndex >= 0) {
+        state.enemies.splice(targetIndex, 1);
+        bullet.x = -100;
+        state.score += 10;
+      }
+    }
+    state.bullets = state.bullets.filter((bullet) => bullet.x >= 0 && bullet.x <= canvas.width && bullet.y >= 0 && bullet.y <= canvas.height);
+
+    if (state.spawned === enemiesPerWave && state.enemies.length === 0 && state.nextWaveClock === 0 && state.running) {
+      if (state.wave === 100) {
+        state.running = false;
+        state.won = true;
+        startButton.textContent = "Main lagi";
+      } else {
+        state.wave += 1;
+        state.spawned = 0;
+        state.spawnClock = 0.5;
+        state.nextWaveClock = 0.7;
+      }
+    }
+    updateStatus();
+    draw();
+    if (state.running) frame = requestAnimationFrame(tick);
+  }
+
+  function handleBlur() {
+    held.clear();
+  }
+  startButton.addEventListener("click", startGame);
+  document.addEventListener("keydown", handleKeyDown);
+  document.addEventListener("keyup", handleKeyUp);
+  window.addEventListener("blur", handleBlur);
+  draw();
+
+  omenfireCleanup = () => {
+    cleaned = true;
+    cancelAnimationFrame(frame);
+    document.removeEventListener("keydown", handleKeyDown);
+    document.removeEventListener("keyup", handleKeyUp);
+    window.removeEventListener("blur", handleBlur);
+    held.clear();
+    omenfireCleanup = () => {};
+  };
+}
+
 function startMiniGame(mode) {
   switch (mode) {
     case "reaction": renderReactionGame(); break;
@@ -2255,12 +2528,14 @@ function startMiniGame(mode) {
     case "scramble": renderWordScrambleGame(); break;
     case "simon": renderSimonGame(); break;
     case "trivia": renderQuantumTriviaGame(); break;
+    case "omenfire": renderOmenfireGame(); break;
     default: throw new Error(`Unknown game mode: ${mode}`);
   }
 }
 
 function activateGame(mode) {
   if (!gameModes[mode]) return;
+  omenfireCleanup();
   clearTimeout(gameMismatchTimer);
   clearTimeout(miniGameTimeout);
   currentGameMode = mode;
@@ -2279,11 +2554,20 @@ function activateGame(mode) {
     miniGamePanel.replaceChildren();
     startMiniGame(mode);
   }
+  if (mode === "omenfire") {
+    history.replaceState(null, "", `${location.pathname}${location.search}#omenfire`);
+  } else if (location.hash === "#omenfire") {
+    history.replaceState(null, "", `${location.pathname}${location.search}`);
+  }
 }
 
 gameModeSelect.addEventListener("change", () => activateGame(gameModeSelect.value));
 document.querySelector("#restart-game").addEventListener("click", () => activateGame(currentGameMode));
-activateGame("pairs");
+const directOmenfireRoute = location.hash === "#omenfire";
+activateGame(directOmenfireRoute ? "omenfire" : "pairs");
+if (directOmenfireRoute) {
+  openApp("game");
+}
 
 const encoder = new TextEncoder();
 const signatureResult = document.querySelector("#signature-result");
